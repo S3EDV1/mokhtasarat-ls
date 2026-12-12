@@ -129,9 +129,8 @@ if __name__=='__main__':
     cli.add_argument('--preview-dir',type=Path,help='Optional directory for page PNGs')
     args=cli.parse_args()
     cover()
-    for n in range(2,32):
-        changed[n]()
-        assert n==len(O),n
+    from compact import reflow
+    reflow(globals(),changed)
     O.subset_fonts(); O.save(args.output,garbage=4,deflate=True,use_objstms=1)
     if args.preview_dir:
         args.preview_dir.mkdir(parents=True,exist_ok=True)
