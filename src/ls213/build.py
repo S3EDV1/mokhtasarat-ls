@@ -29,7 +29,7 @@ function fillOne(pg){
   var cs=getComputedStyle(col);
   var limit=col.getBoundingClientRect().bottom-parseFloat(cs.paddingBottom);
   function over(){return f.lastElementChild.getBoundingClientRect().bottom-limit;}
-  var g0=14;
+  var g0=15;
   f.style.rowGap=g0+'px';
   var meaningful=f.querySelectorAll('.rules,.num,.rt,.box,.jv,.note');
   meaningful.forEach(el=>{el.style.removeProperty('padding-block');el.style.removeProperty('row-gap');});
