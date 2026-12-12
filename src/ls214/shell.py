@@ -32,7 +32,7 @@ def doc(pages, title):
     root = Path(__file__).resolve().parent
     sys.path.insert(0, str(root.parent))
     from toc_c import CSS as TOC_CSS
-    css = (root / 'styles.css').read_text(encoding='utf-8') + '\\n' + TOC_CSS
+    css = (root / 'styles.css').read_text(encoding='utf-8') + chr(10) + TOC_CSS
     th = (root / 'theme.css').read_text(encoding='utf-8')
     tpl = (root / 'template.html').read_text(encoding='utf-8')
     return (tpl.replace('{{TITLE}}', title)
