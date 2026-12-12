@@ -34,7 +34,7 @@ html, body { margin:0; padding:0; }
 body { background:#fff; font-family:'Noto Sans Arabic',sans-serif; font-size:7pt; color:#20242B;
        -webkit-font-smoothing:antialiased; }
 .page { position:relative; width:595pt; height:841.4pt; overflow:hidden;
-        background:#FAFAF5; page-break-after:always; break-after:page; }
+        background:#fff; page-break-after:always; break-after:page; }
 .page:last-child { page-break-after:auto; break-after:auto; }
 .band { position:absolute; top:0; left:0; width:595pt; height:52pt; background:#F2E3D4; }
 .badge { position:absolute; top:9pt; left:20pt; width:80pt; padding:4pt 0 4.5pt;
@@ -43,7 +43,7 @@ body { background:#fff; font-family:'Noto Sans Arabic',sans-serif; font-size:7pt
 .badge span { display:block; font-family:'Noto Kufi Arabic',sans-serif; font-weight:400; font-size:7pt; opacity:.92; }
 .cardbg { position:absolute; top:56pt; left:16pt; width:563pt; height:756pt;
           background:#fff; border-radius:2pt; }
-.tab { position:absolute; right:0; top:64pt; width:4.5pt; height:150pt; background:#3C74D6;
+.tab { position:absolute; right:0; top:64pt; width:4.5pt; height:150pt; background:#7A62B3;
        border-radius:2pt 0 0 2pt; opacity:.85; }
 .deco { position:absolute; top:0; left:0; }
 .content { position:absolute; top:58pt; left:30pt; width:535pt; }
@@ -72,7 +72,7 @@ ul.b li::before { content:'-'; position:absolute; right:-10pt; top:0; color:#0F2
 .kv { display:flex; align-items:flex-start; gap:4pt; margin-bottom:1.6pt; line-height:1.42; }
 .kv:last-child { margin-bottom:0; }
 .kv .t { flex:0 0 auto; background:#fff; border:0.5pt solid #DCD3C0; border-radius:3pt;
-         color:#1B4BD8; font-weight:700; padding:0 5pt; }
+         color:#7A62B3; font-weight:700; padding:0 5pt; }
 .kv .d { flex:1 1 auto; }
 .kv .d::before { content:'◀'; color:#1B4BD8; font-size:5.5pt; margin-left:3pt; vertical-align:1pt; }
 
@@ -105,6 +105,10 @@ td.mono, th.mono { direction:ltr; text-align:left; font-family:'Liberation Mono'
 .note { background:#FDF4E8; border-right:2.5pt solid #C08A45; border-radius:2pt;
         padding:2.6pt 7pt 3pt; line-height:1.42; }
 .note b { color:#8A5A1E; }
+ .cards .c { border-top-color:#7A62B3; }
+ .definition { background:#F3F0FA; border-right:2.5pt solid #7A62B3; border-radius:2pt; padding:2.6pt 7pt 3pt; }
+ .example { background:#F5F3FA; border:0.5pt solid #DDD6EB; border-top:2pt solid #7A62B3; border-radius:3pt; padding:3pt 6pt; }
+ .formula,.equation,.math-block,.note.eq { background:#F5F3FA; border:0.7pt solid #DDD6EB; border-right:2.5pt solid #7A62B3; border-radius:3pt; padding:3pt 7pt; direction:ltr; unicode-bidi:plaintext; text-align:center; font-family:'Liberation Serif',serif; font-weight:600; }
 .sub { display:inline-block; background:#E7EEFB; color:#0F2E6B; font-weight:700;
        border-radius:7pt; padding:1pt 8pt 1.4pt; }
 .subln { text-align:right; }
