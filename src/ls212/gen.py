@@ -89,7 +89,7 @@ body { background:#fff; font-family:'Noto Sans Arabic',sans-serif; font-size:7.6
 .head { text-align:right; }
 .line { position:relative; height:1.4pt; margin-top:2pt; background:#0F2E6B; opacity:.9; }
 .line::after { content:''; position:absolute; right:0; top:-2.2pt; width:5pt; height:5.6pt;
-               background:#3C74D6; }
+               background:#2E8B78; }
 .body { display:flex; flex-direction:column; gap:3pt; margin-top:4pt; }
 .blk { margin:0; }
 
@@ -105,7 +105,7 @@ ul.b li::before { content:'-'; position:absolute; right:-10pt; top:0; color:#0F2
 .kv .t { flex:0 0 auto; background:#fff; border:0.5pt solid #DCD3C0; border-radius:3pt;
          color:#2E8B78; font-weight:700; padding:0 5pt; }
 .kv .d { flex:1 1 auto; }
-.kv .d::before { content:'◀'; color:#1B4BD8; font-size:8.5pt; margin-left:3pt; vertical-align:1pt; }
+.kv .d::before { content:'◀'; color:#2E8B78; font-size:8.5pt; margin-left:3pt; vertical-align:1pt; }
 
 table.tb { width:100%; border-collapse:separate; border-spacing:0 1pt; margin:0; }
 table.tb thead th { background:#0F2E6B; color:#fff; border:0.5pt solid #0F2E6B; font-weight:700; font-size:7.6pt;
