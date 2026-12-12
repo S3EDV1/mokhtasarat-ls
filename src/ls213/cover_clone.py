@@ -14,9 +14,15 @@ def mask(text,font,size):
  m=Image.new('L',(2700,520)); f=ImageFont.truetype(str(fonts/font),size); ImageDraw.Draw(m).text((60,20),text,font=f,fill=255,direction='rtl' if any(ord(c)>800 for c in text) else 'ltr'); return m.crop(m.getbbox())
 def place(m,box,color):
  x1,y1,x2,y2=box; m=m.resize((x2-x1,y2-y1),Image.Resampling.LANCZOS);im.paste(color,(x1,y1,x2,y2),m)
-# Match the reference title ink box and baseline.
+# Center the title ink box exactly inside the blue panel, preserving its
+# existing typeface, scale, white color, and vertical baseline.
+panel=(693,1620,2341,1904)
+title_width,title_height=1592,228
+panel_cx=(panel[0]+panel[2])/2
+title_x1=round(panel_cx-title_width/2)
+title_x2=title_x1+title_width
 m=mask('محاسبة الشركات','NotoKufiArabic-Black.ttf',225)
-place(m,(723,1647,2315,1875),WHITE)
+place(m,(title_x1,1647,title_x2,1875),WHITE)
 place(mask('3','NotoSans-Bold.ttf',80),(2297,1501,2330,1552),WHITE)
 place(mask('3','NotoSans-ExtraBold.ttf',140),(401,3131,468,3224),(29,78,215))
 place(mask('محاسبة الشركات','NotoSansArabic-SemiBold.ttf',49),(129,3250,425,3290),(44,51,66))
