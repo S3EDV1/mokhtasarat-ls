@@ -5,8 +5,8 @@ import html, json, re, subprocess
 W, H = 595.0, 842.0
 C_TOP, C_BOT = 58.0, 768.0
 CONTENT_H = C_BOT - C_TOP - 8.0    # 746 (8pt safety above the footer)
-GAP_BLK = 2.0
-SEC_GAP = 5.0
+GAP_BLK = 2.6
+SEC_GAP = 6.0
 PX2PT = 0.75
 OUT = "/downloads/ls212"
 CHROME = "/usr/bin/google-chrome"

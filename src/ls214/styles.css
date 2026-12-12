@@ -40,7 +40,7 @@
   font-family:'Noto Sans Arabic',sans-serif;color:var(--ink)}
 /* yellow fore-edge */
 .edge{position:absolute;top:0;right:0;width:15px;height:100%;
-  background:linear-gradient(90deg,var(--accent2-light),var(--accent) 55%,var(--alert));}
+  background:var(--accent);}
 /* arabesque margin band */
 .orn{position:absolute;top:100px;right:19px;width:44px;bottom:132px;overflow:hidden;opacity:.40;
   display:flex;flex-direction:column;align-items:center;gap:10px}

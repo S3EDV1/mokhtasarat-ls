@@ -9,7 +9,7 @@ from toc_c import CSS as TOC_CSS, render_page
 from content_a import L1, L2, L3
 from content_b import L4, L5, L6
 from content_c import L7
-from content_d import REVIEW
+from content_d import ANCHORS, REVIEW, PAGES as REVIEW_PAGES, build_review
 
 BLOCKS = L1 + L2 + L3 + L4 + L5 + L6 + L7 + REVIEW
 
@@ -37,6 +37,9 @@ for _b in BLOCKS:
     else:
         _SPLIT.append(_b)
 BLOCKS = _SPLIT
+
+# content blocks after table splitting; the review blocks are rebuilt from the real pagination
+CONTENT = BLOCKS[:-len(REVIEW)]
 
 # unify the English definition lead-in and give lecture 1 its Arabic definition line
 _TBL_AR = {}
@@ -274,17 +277,20 @@ for _b in BLOCKS:
     LEC.append(_cur)
 
 
-def main():
+PX_MM = 96 / 25.4
+
+
+def paginate(blocks):
+    """Measure the blocks in Chrome, pack them into A4 pages, return the pages."""
     probe = {"t": "sec", "lec": 1, "text": "المحاضرة ١ (تكملة): " + sub_title(1)}
-    H = measure(BLOCKS + [probe])
+    H = measure(blocks + [probe])
     SEC_H = H[-1]
     H = H[:-1]
-    PX_MM = 96 / 25.4
     avail = (297 - 21.6 - 11.4 - 1.8) * PX_MM
 
     pages, cur, i = [], None, 0
-    while i < len(BLOCKS):
-        b, h = BLOCKS[i], H[i]
+    while i < len(blocks):
+        b, h = blocks[i], H[i]
         if cur is None:
             cur = {"items": [], "used": 0.0, "lec": LEC[i], "synth": b["t"] != "sec", "sub": None}
             if cur["synth"]:
@@ -309,9 +315,6 @@ def main():
     if cur:
         pages.append(cur)
 
-    n = len(pages) + 2
-    html = [f'<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>{CSS}{cover_css()}{TOC_CSS}</style></head><body>']
-    html.append(cover_html())
     # if the last content page is thin, pull trailing blocks down from the page before
     if len(pages) > 1:
         while (pages[-1]["used"] < 0.62 * avail and len(pages[-2]["items"]) > 1
@@ -322,11 +325,49 @@ def main():
             pages[-1]["used"] += H[i]
             pages[-1]["synth"] = True
             pages[-1]["lec"] = LEC[i]
-        while len(pages[-2]["items"]) > 1 and BLOCKS[pages[-2]["items"][-1]]["t"] in ("sec", "pill"):
+        while len(pages[-2]["items"]) > 1 and blocks[pages[-2]["items"][-1]]["t"] in ("sec", "pill"):
             i = pages[-2]["items"].pop()
             pages[-2]["used"] -= H[i]
             pages[-1]["items"].insert(0, i)
             pages[-1]["used"] += H[i]
+
+    return pages, avail
+
+
+def anchor_pages(blocks, pages):
+    """Map every review key to the physical page its anchor term actually landed on."""
+    out = {}
+    for key, title in ANCHORS.items():
+        idx = next((j for j, b in enumerate(blocks) if b.get("ar") == title), None)
+        if idx is None:
+            raise SystemExit(f"build stopped: review anchor '{key}' not found in content: {title}")
+        page = next((p for p, pg in enumerate(pages, start=3) if idx in pg["items"]), None)
+        if page is None:
+            raise SystemExit(f"build stopped: review anchor '{key}' ({title}) landed on no page")
+        out[key] = page
+    return out
+
+
+def main():
+    pages, avail = paginate(BLOCKS)
+    actual = anchor_pages(BLOCKS, pages)
+    if actual != REVIEW_PAGES:
+        # rebuild the review table from the real pagination, then re-check it is stable
+        BLOCKS[:] = CONTENT + build_review(actual)
+        pages, avail = paginate(BLOCKS)
+        again = anchor_pages(BLOCKS, pages)
+        if again != actual:
+            raise SystemExit("build stopped: review page numbers are unstable between passes: "
+                             f"{actual} -> {again}")
+        diff = {k: {"review_pages.json": REVIEW_PAGES.get(k), "actual": actual[k]}
+                for k in actual if REVIEW_PAGES.get(k) != actual[k]}
+        raise SystemExit("build stopped: review_pages.json does not match the real pagination. "
+                         f"Mismatched keys: {json.dumps(diff, ensure_ascii=False)}. "
+                         f"Set review_pages.json to {json.dumps(actual, ensure_ascii=False)} and rebuild.")
+
+    n = len(pages) + 2
+    html = [f'<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>{CSS}{cover_css()}{TOC_CSS}</style></head><body>']
+    html.append(cover_html())
 
     # TOC-C page 2, with page numbers taken from the final in-memory pagination.
     rng = {}

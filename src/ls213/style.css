@@ -51,7 +51,7 @@ html,body{background:#fff}
   background:var(--peach3);opacity:.55}
  .blobA,.blobB,.blobC{display:none}
 .edge{position:absolute;top:0;right:0;width:13px;height:100%;
-  background:linear-gradient(180deg,var(--accent),var(--alert))}
+  background:var(--accent)}  /* flat secondary colour, no gradient outside the cover */
 .rail{position:absolute;top:112px;right:196px;width:6px;bottom:78px;background:var(--accent);
   border-radius:3px;opacity:.9}
 .orn{position:absolute;top:120px;right:214px;bottom:96px;width:34px;overflow:hidden;opacity:.75;
