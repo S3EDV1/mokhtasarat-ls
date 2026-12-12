@@ -67,7 +67,7 @@ CSS = f"""
 @page {{ size: A4; margin: 0; }}
 * {{ box-sizing: border-box; }}
 html, body {{ margin:0; padding:0; }}
-body {{ font-family:'Noto Naskh Arabic','Noto Sans Arabic',sans-serif; color:{INK};
+body {{ font-family:'Noto Sans Arabic',sans-serif; color:{INK};
         -webkit-font-smoothing:antialiased; }}
 .page {{ position:relative; width:210mm; height:297mm; overflow:hidden; background:#FAFAF5;
          page-break-after:always; break-after:page; }}
@@ -89,7 +89,7 @@ body {{ font-family:'Noto Naskh Arabic','Noto Sans Arabic',sans-serif; color:{IN
 .rail {{ position:absolute; right:6.4mm; top:26mm; width:1.5mm; height:250mm; background:{BLUE};
          border-radius:1mm; z-index:1; }}
 .railtxt {{ position:absolute; left:203.4mm; top:276mm; transform:rotate(-90deg); transform-origin:0 0;
-            white-space:nowrap; font-family:'Noto Naskh Arabic'; font-size:7pt; color:#A2A8B6;
+            white-space:nowrap; font-family:'Noto Sans Arabic'; font-size:7pt; color:#A2A8B6;
             letter-spacing:0.2mm; z-index:1; }}
 .blob {{ position:absolute; border-radius:50%; z-index:0; }}
 .secwrap {{ border-bottom:0.75pt solid {NAVY}; padding-bottom:1.6mm; margin:0 0 3.4mm 0; text-align:right; }}
@@ -142,6 +142,10 @@ ul.b li:before {{ content:"–"; position:absolute; right:0.6mm; color:{BLUE}; f
 .content.idx .note {{ margin-top:7mm; padding:4mm 2.8mm; }}
 .meas {{ width:178.5mm; background:#FAFAF5; padding:0; }}
 .blk {{ display:flow-root; }}
+/* Unified Arabic typography: Sans body, Kufi headings. */
+body, .railtxt { font-family:'Noto Sans Arabic',sans-serif !important; }
+.sec, .pill, table.t th, table.t td.term, .tar, .kvt .cap, .cv-head .h1, .cv-mid .title, .cv-mid .title2 { font-family:'Noto Kufi Arabic',sans-serif !important; }
+
 """
 
 
