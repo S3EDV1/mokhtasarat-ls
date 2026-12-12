@@ -18,12 +18,14 @@ https://drive.google.com/file/d/16ghDrlaePlJLW-DznyEnOYXTKUnGmIZQ/view
 - `toc/toc_c.py` : نسخة محلية من قالب C المشترك لضمان توفره مع مجلد بناء المادة.
 - `toc/gen.py` : التصميمات التلاتة A/B/C اللي اتعرضت على ياسين (معاينات PNG).
 - `toc-C-template/` : قالب الفهرس C قابل لإعادة الاستخدام لمادة تانية (سكربت + صيغة الصفوف + شرح).
-- `cover_clone.pdf` : صفحة الغلاف جاهزة (مستخرجة من LS211). `cover_clone.py` + `cover.html` بيعيدوا بناءها من ملف `ls211_old.pdf` الأصلي، وهو مش مرفق.
+- `cover_clone.pdf` : صفحة الغلاف الناتجة. `cover_clone.py` بيبنيها من `cover_reference.png` + خطوط `fonts/`، وبيوسّط العنوان في البانل الأزرق. لازم يتشغل قبل `merge2.py` لأن الأخير بيقرا `out/cover_clone.pdf`.
+- `fonts/` : الخطوط الأربعة اللي `cover_clone.py` بيستخدمها.
 - `style.css` + `base.css` : تنسيق LS213 (٧ pt، شرايط كحلي، فوتر).
 - `apply_corrections.py` : فحص ملفات `dedup2/` للتأكد من عدم رجوع أسطر التنبيه؛ التصحيحات مدمجة داخل المحتوى.
 
 ## ترتيب البناء
 ```
+python3 cover_clone.py               # 0) يبني صفحة الغلاف -> out/cover_clone.pdf (محتاج fonts/ و cover_reference.png)
 python3 run_build.py dedup2          # 1) dedup2/ -> out/whole_body.pdf (توزيع مبدئي)
 BODY_CH=dedup2 python3 paginate.py   # 2) إعادة التوزيع -> paginated/
 python3 run_build.py paginated       # 3) المتن النهائي (الترقيم يبدأ 3)

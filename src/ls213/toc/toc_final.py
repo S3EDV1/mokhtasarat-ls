@@ -21,13 +21,14 @@ groups = [
 markup = render_page(groups, "LS213 · محاسبة الشركات", "محاسبة الشركات · LS213", page_number=2)
 doc = ("<!DOCTYPE html><html dir='rtl' lang='ar'><head><meta charset='utf-8'>"
        "<style>" + CSS + "</style></head><body>" + markup + "</body></html>")
+pathlib.Path('out').mkdir(exist_ok=True)
 p = pathlib.Path('toc-final.html')
 p.write_text(doc, encoding='utf-8')
 subprocess.run(['google-chrome','--headless=new','--disable-gpu','--no-sandbox','--hide-scrollbars',
                 '--no-pdf-header-footer','--force-device-scale-factor=1','--window-size=1240,1754',
-                '--print-to-pdf=/downloads/build/out/toc.pdf', p.resolve().as_uri()],check=True,capture_output=True)
+                '--print-to-pdf='+str(pathlib.Path('out/toc.pdf').resolve()), p.resolve().as_uri()],check=True,capture_output=True)
 import pymupdf as fitz
-d=fitz.open('/downloads/build/out/toc.pdf')
+d=fitz.open('out/toc.pdf')
 if d.page_count != 1:
     raise RuntimeError(f"TOC-C must be one page, got {d.page_count}")
 print('TOC-C pages', d.page_count)
