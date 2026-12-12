@@ -136,16 +136,16 @@ html,body{background:#fff}
 /* ---------- plain table ---------- */
 .tb{display:flex;flex-direction:column;gap:4px}
 .tb .tr{display:grid;gap:0;align-items:stretch}
-.tb .th{background:var(--deep);border-radius:8px;color:#fff;
+.tb .th{background:#0F2E6B;border:0.5px solid #0F2E6B;border-radius:3px;color:#fff;
   font-family:'Noto Sans Arabic',sans-serif;font-weight:800;font-size:13.2px;padding:4px 10px;
   display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.4}
-.tb .td{background:var(--card);border-radius:8px;padding:4px 10px;font-size:14.11px;line-height:1.7;
+.tb .td{background:#F5F1EA;border:0.5px solid #DCD3C0;border-radius:3px;padding:3pt 6pt;font-size:14.11px;line-height:1.7;
   display:flex;align-items:center;text-align:center;justify-content:center}
 .tb .td.r{justify-content:flex-start;text-align:right}
 .tb .td b{font-family:'Noto Sans Arabic',sans-serif;font-weight:700;font-size:13.2px;color:var(--deep2)}
 
 /* ---------- journal entry ---------- */
-.jv{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 14px;
+.jv{background:#F5F1EA;border:0.5px solid #DCD3C0;border-radius:3px;padding:3pt 6pt;
   font-size:14.11px;line-height:1.85}
 .jv .hd{font-family:'Noto Sans Arabic',sans-serif;font-weight:800;font-size:13.2px;color:var(--accent);
   margin-bottom:2px}
