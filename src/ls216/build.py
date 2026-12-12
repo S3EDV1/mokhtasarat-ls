@@ -106,7 +106,7 @@ table.t {{ width:100%; border-collapse:collapse; margin:0 0 2.6mm 0; }}
 table.t th {{ background:{NAVY}; color:#fff; font-family:'Noto Sans Arabic'; font-weight:700; font-size:7pt;
               padding:1.15mm 2mm; text-align:right; }}
 table.t th.c {{ text-align:center; }}
-table.t td {{ font-size:7pt; line-height:1.58; padding:0.9mm 2mm; background:{PANEL}; vertical-align:middle; }}
+table.t td {{ font-size:7pt; line-height:1.62; padding:0.9mm 2mm; background:{PANEL}; vertical-align:middle; }}
 table.t tr.alt td {{ background:#FBFAF6; }}
 table.t.big td {{ padding:4.2mm 2.4mm; }}
 table.t.big th {{ padding:2.4mm 2.4mm; }}
@@ -120,8 +120,8 @@ table.t td.num {{ text-align:center; font-family:'Noto Sans Arabic'; font-weight
 .ten {{ font-family:'Liberation Serif'; font-weight:bold; font-size:7pt; color:{BLUE}; direction:ltr;
         white-space:nowrap; }}
 .ten-def {{ font-family:'Liberation Serif'; font-size:7pt; color:#374151; direction:ltr; text-align:left;
-            background:#F1EEE6; border-radius:0.8mm; padding:0.85mm 2mm; margin:0.9mm 0 0 0; line-height:1.5; }}
-.tar-def {{ font-size:7pt; line-height:1.6; margin-top:0.5mm; }}
+            background:#F1EEE6; border-radius:0.8mm; padding:0.85mm 2mm; margin:0.9mm 0 0 0; line-height:1.58; }}
+.tar-def {{ font-size:7pt; line-height:1.62; margin-top:0.5mm; }}
 .eg {{ font-size:7pt; line-height:1.62; }}
 .eg b, .tar-def b {{ font-family:'Noto Sans Arabic'; font-weight:800; color:{BLUE}; font-size:7pt; }}
 ul.b {{ margin:0 0 2.4mm 0; padding:0; list-style:none; }}
@@ -132,7 +132,7 @@ ul.b li:before {{ content:"–"; position:absolute; right:0.6mm; color:{BLUE}; f
          font-size:7pt; line-height:1.62; margin:0 0 2.4mm 0; }}
 .kvt {{ width:100%; border-collapse:collapse; margin:0 0 2.4mm 0; }}
 .kvt .cap {{ font-family:'Noto Sans Arabic'; font-weight:800; font-size:7pt; color:{NAVY}; padding:0 0 1mm 0; }}
-.kvt td {{ font-size:7pt; line-height:1.58; padding:0.85mm 2mm; background:{PANEL}; }}
+.kvt td {{ font-size:7pt; line-height:1.62; padding:0.85mm 2mm; background:{PANEL}; }}
 .kvt tr.alt td {{ background:#FBFAF6; }}
 .kvt td.n {{ width:9%; white-space:nowrap; text-align:center; color:{BLUE}; font-family:'Noto Sans Arabic'; font-weight:800; }}
 .kvt td.e {{ width:38%; font-family:'Liberation Serif'; direction:ltr; text-align:left; color:#374151; white-space:nowrap; }}
