@@ -36,23 +36,7 @@ python3 build.py            # يطلع LS216.pdf جنب الملفات
 
 ## صفحة الفهرس (تصميم C)
 
-الفهرس بيتولد بأداة القالب `toc_c.py` (تصميم الكروت) من ملف `rows-ls216.json`، وبعدين بيتحط مكان صفحة ٢:
-
-```bash
-python3 toc_c.py --rows rows-ls216.json --out toc.pdf --png toc.png --card-height 100 --gap 106
-python3 - <<'PY'
-import pymupdf
-doc = pymupdf.open('LS216.pdf'); toc = pymupdf.open('toc.pdf')
-out = pymupdf.open()
-out.insert_pdf(doc, from_page=0, to_page=0)
-out.insert_pdf(toc)
-out.insert_pdf(doc, from_page=2, to_page=doc.page_count-1)
-out.save('LS216-final.pdf')
-PY
-```
-
-- `--gap` مش في القالب الأصلي؛ `toc_local.py` هو نفس `toc_c.py` بزيادة خيار `--gap` بس.
-- أرقام الصفحات في `rows-ls216.json` لازم تتظبط على ترقيم الملف النهائي بعد إدخال الفهرس (المتن بيبدأ من صفحة ٣).
+صفحة ٢ بتتولد تلقائيًا داخل `build.py` من نفس قالب C المشترك في `src/toc_c.py`. أرقام الصفحات بتتسحب من تقسيم الصفحات النهائي بعد ضبط آخر صفحة، وصفحات المحتوى بتبدأ من ٣. ملف `rows-ls216.json` محتفظ بيه كمرجع للبيانات السابقة، لكن البناء الحالي بيولّد الأرقام مباشرة من `pages` عشان مايبقاش فيه أرقام ثابتة قديمة.
 
 ## مراجعة سريعة
 
