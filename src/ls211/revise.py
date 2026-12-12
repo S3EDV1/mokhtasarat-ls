@@ -3,7 +3,7 @@ from pathlib import Path
 import pymupdf as f
 ROOT=Path(__file__).resolve().parent
 S=json.loads((ROOT/'spec/all.json').read_text(encoding='utf-8')); O=f.open(); R=f.Rect
-A=f.Archive(os.environ.get('NOTO_FONT_DIR','/usr/share/fonts/truetype/noto')); ARB='NotoNaskhArabic-Regular.ttf'; BOLD='NotoSansArabic-Bold.ttf'; BLACK='NotoSansArabic-Black.ttf';
+A=f.Archive(os.environ.get('NOTO_FONT_DIR','/usr/share/fonts/truetype/noto')); ARB='NotoSansArabic-Regular.ttf'; BOLD='NotoSansArabic-Bold.ttf'; BLACK='NotoSansArabic-Black.ttf'; KUF='NotoKufiArabic-Black.ttf';
 P=(.980392,.980392,.960784); N=(.060,.180,.420); Sand=(.95,.89,.83); foot=(.8667,.9098,.9882); blue=(.78,.83,.96); tan=(.947,.93,.89); ink='152842'; num=str.maketrans('٠١٢٣٤٥٦٧٨٩','0123456789')
 def rect(p,box,fill):p.draw_rect(R(box),fill=fill,color=None)
 def txt(p,box,t,size=8,align='right',font=ARB,c=ink,rtl=True,markup=False):
@@ -26,7 +26,7 @@ def head(p,y,t,main=False,cold=False):
     x=37 if main else 49; edge=553; h=29 if main else 21
     if main:rect(p,(x,y,edge,y+h),blue if cold else Sand); rect(p,(x+8,y+2,edge,y+h-2),N)
     else:rect(p,(x,y,edge,y+h),N)
-    txt(p,(x+14,y+2,edge-10,y+h-1),t,12 if main else 8,'right',BOLD,'ffffff'); return y+h+8
+    txt(p,(x+14,y+2,edge-10,y+h-1),t,12 if main else 8,'right',KUF,'ffffff'); return y+h+8
 
 def para(p,y,t,size=8,gap=7.5):
     used=txt(p,(46,y,551,y+66),re.sub(r'<br\s*/?>',' ',html.unescape(t)).strip(),size);return y+used+gap
