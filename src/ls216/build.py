@@ -92,7 +92,7 @@ body {{ font-family:'Noto Sans Arabic',sans-serif; color:{INK};
             white-space:nowrap; font-family:'Noto Sans Arabic'; font-size:7pt; color:#A2A8B6;
             letter-spacing:0.2mm; z-index:1; }}
 .blob {{ position:absolute; border-radius:50%; z-index:0; }}
-.secwrap {{ border-bottom:0.75pt solid {NAVY}; padding-bottom:1.6mm; margin:0 0 3.8mm 0; text-align:right; }}
+.secwrap {{ border-bottom:0.75pt solid {NAVY}; padding-bottom:1.6mm; margin:0.4mm 0 3.8mm 0; text-align:right; }}
 .sec {{ display:inline-block; max-width:100%; background:{NAVY}; color:#fff; font-family:'Noto Sans Arabic'; font-weight:900;
         font-size:14.2pt; padding:1.4mm 5mm 1.9mm; border-radius:2.4mm; }}
 .pillwrap {{ border-bottom:0.6pt solid #D8C7AC; padding-bottom:1.1mm; margin:0 0 2.2mm 0; text-align:right; }}
