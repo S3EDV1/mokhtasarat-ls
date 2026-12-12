@@ -130,7 +130,7 @@ ul.b {{ margin:0 0 2.4mm 0; padding:0; list-style:none; }}
 ul.b li {{ font-size:7pt; line-height:1.68; padding-right:4.4mm; position:relative; }}
 ul.b li:before {{ content:"–"; position:absolute; right:0.6mm; color:{BLUE}; font-weight:700; }}
 .note.eq {{ text-align:center; direction:ltr; unicode-bidi:plaintext; font-family:'Liberation Serif',serif; font-weight:600; background:#F2F6FC; border:0.5pt solid #DCD3C0; border-right:2pt solid #2D8490; }}
-.note {{ background:#FBF5EC; border-right:1.1mm solid #B98A5A; border-radius:1mm; padding:1.6mm 2.8mm;
+.note {{ background:#F3F8F8; border-right:1.1mm solid #2D8490; border-radius:1mm; padding:1.6mm 2.8mm;
          font-size:7pt; line-height:1.62; margin:0 0 2.4mm 0; }}
 .kvt {{ width:100%; border-collapse:collapse; margin:0 0 2.4mm 0; border:0.5pt solid #DCD3C0; }}
 .kvt .cap {{ font-family:'Noto Sans Arabic'; font-weight:800; font-size:7pt; color:{NAVY}; padding:0 0 1mm 0; }}
@@ -155,6 +155,7 @@ body, .railtxt { font-family:'Noto Sans Arabic',sans-serif !important; }
 .rail{opacity:.55}
 .eg{background:#F5F8FC;border-right:0.7mm solid #2D8490;padding:0.8mm 1.8mm;margin-top:0.8mm}
 .formula,.equation,.math-block{direction:ltr;unicode-bidi:plaintext;text-align:center;font-family:'Liberation Serif',serif;font-weight:600;background:#F2F6FC;border:0.5pt solid #DCD3C0;border-right:2pt solid #2D8490;border-radius:1mm;padding:1.6mm 2.8mm;line-height:1.55}
+.note.eq{background:#F2F6FC;border:0.5pt solid #DCD3C0;border-right:2pt solid #2D8490;text-align:center;direction:ltr;unicode-bidi:plaintext;font-family:'Liberation Serif',serif;font-weight:600}
 .formula-inline,.math-inline{direction:ltr;unicode-bidi:isolate;font-family:'Liberation Serif',serif;font-weight:600;color:#0F2E6B}
 
 """
