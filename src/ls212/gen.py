@@ -65,7 +65,7 @@ body { background:#fff; font-family:'Noto Sans Arabic',sans-serif; font-size:7.6
 .page { position:relative; width:595pt; height:841.4pt; overflow:hidden;
         background:#fff; page-break-after:always; break-after:page; }
 .page:last-child { page-break-after:auto; break-after:auto; }
-.band { position:absolute; top:0; left:0; width:595pt; height:52pt; background:#F2E3D4; }
+.band { position:absolute; top:0; left:0; width:595pt; height:51.84pt; background:#F2E3D3; }
 .badge { position:absolute; top:9pt; left:20pt; width:80pt; padding:4pt 0 4.5pt;
          background:#0F2E6B; border-radius:5pt; text-align:center; color:#fff; line-height:1.40; }
 .badge b { display:block; font-family:'Noto Kufi Arabic',sans-serif; font-weight:700; font-size:7.6pt; }
@@ -206,8 +206,6 @@ body, .out .lbl { font-family:'Noto Sans Arabic',sans-serif !important; }
 """
 
 DECO = """<svg class="deco" width="595" height="842" viewBox="0 0 595 842" xmlns="http://www.w3.org/2000/svg">
-<path d="M0,52 L595,52 L595,0 L0,0 Z" fill="#F2E3D4"/>
-<path d="M0,52 C150,52 210,96 360,96 C470,96 540,78 595,62 L595,52 Z" fill="#EFE0CF" opacity="0.85"/>
 <circle cx="46" cy="742" r="132" fill="#F1E4D2" opacity="0.55"/>
 <circle cx="572" cy="300" r="118" fill="#F5EDDF" opacity="0.55"/>
 </svg>"""
@@ -323,7 +321,7 @@ def page_html(body, lec_label, page_no, cover=False):
         return f'<div class="page cover">{body}</div>'
     foot = (f'<div class="foot"><span class="fr">LS212 · البرمجة الهيكلية المتقدمة</span>'
             f'<span class="fl">{lec_label} | صفحة {ar_num(page_no)}</span></div>')
-    return (f'<div class="page">{DECO}<div class="cardbg"></div><div class="tab"></div>'
+    return (f'<div class="page"><div class="band"></div>{DECO}<div class="cardbg"></div><div class="tab"></div>'
             f'<div class="badge"><b>الملخص</b><span>{lec_label}</span></div>'
             f'<div class="header-meta">LS212 · البرمجة الهيكلية المتقدمة</div>'
             f'<div class="content">{body}</div>{foot}</div>')
