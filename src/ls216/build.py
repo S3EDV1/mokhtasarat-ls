@@ -196,7 +196,7 @@ def render_block(b):
         if b.get("def_ar"):
             lbl = "الشرح والتطبيق العملي" if b.get("lec") == 7 else "التعريف"
             h += f'<div class="tar-def"><b>{lbl}: </b>{esc(b["def_ar"])}</div>'
-        h += f'<div class="eg"><b>بالبلدي: </b>{esc(b["eg"])}</div></div>'
+        h += f'<div class="eg"><b>ببساطة: </b>{esc(b["eg"])}</div></div>'
         return h
     if t == "kv":
         rows = []
@@ -365,82 +365,74 @@ def blob_html(pno):
 
 
 def cover_css():
-    return f"""
-.cover {{ position:relative; width:210mm; height:297mm; overflow:hidden; background:#fff;
-          page-break-after:always; break-after:page; }}
-.cv-side {{ position:absolute; left:0; top:0; width:66mm; height:297mm; background:#fff; z-index:3; }}
-.cv-logo {{ position:absolute; left:8mm; top:10.6mm; width:38mm; }}
-.cv-code {{ position:absolute; left:8mm; top:259.4mm; font-family:'Liberation Serif'; font-weight:bold;
-            font-size:30pt; color:{BLUE}; letter-spacing:0.2mm; line-height:1; }}
-.cv-cname {{ position:absolute; left:0; top:270.8mm; width:66mm; text-align:center; font-family:'Noto Sans Arabic';
-             font-weight:700; font-size:9pt; color:#2B4E8F; line-height:1.3; }}
-.cv-uline {{ position:absolute; left:8mm; top:277.6mm; width:30.6mm; height:0.9pt; background:#8FA9E0; }}
-.cv-blue {{ position:absolute; left:66mm; top:0; width:144mm; height:297mm; background:#1F4FC0; z-index:1; }}
-.cv-frame {{ position:absolute; left:71.1mm; top:5.1mm; width:133.8mm; height:286.8mm;
-             border:0.7pt solid rgba(255,255,255,.62); z-index:6; }}
-.cv-head {{ position:absolute; left:69.6mm; top:19.1mm; width:129.4mm; text-align:center; z-index:4; }}
-.cv-head .h1 {{ font-family:'Noto Sans Arabic'; font-weight:900; font-size:14.6pt; color:#fff; line-height:1.25; }}
-.cv-head .h2 {{ font-family:'Noto Sans Arabic'; font-weight:600; font-size:8.8pt; color:#E6EDFF;
-                margin-top:4.6mm; line-height:1.25; text-align:right; padding-right:1.5mm; }}
-.cv-rule {{ position:absolute; left:87.5mm; top:33.6mm; width:101mm; height:0.4pt;
-            background:rgba(255,255,255,.5); z-index:4; }}
-.cv-mid {{ position:absolute; left:69mm; top:115.1mm; width:128.5mm; text-align:center; z-index:4; }}
-.cv-mid .k {{ font-family:'Noto Sans Arabic'; font-weight:700; font-size:9.7pt; color:#EAF0FF; line-height:1.3; }}
-.cv-mid .code {{ font-family:'Noto Sans Arabic'; font-weight:900; font-size:16.3pt; color:#fff;
-                 margin-top:6.4mm; letter-spacing:0.3mm; line-height:1.2; }}
-.cv-mid .title {{ font-family:'Noto Sans Arabic'; font-weight:900; font-size:43pt; color:#fff;
-                  margin-top:7.4mm; line-height:1.16; }}
-.cv-mid .title2 {{ font-family:'Noto Sans Arabic'; font-weight:900; font-size:24pt; color:#fff;
-                   margin-top:0.4mm; line-height:1.16; }}
-.cv-mid .ul {{ width:29.3mm; height:1pt; background:rgba(255,255,255,.9); margin:3.4mm auto 0; }}
-.cv-cut {{ position:absolute; left:66mm; top:181.7mm; width:144mm; height:115.3mm; background:#E9E9E9; z-index:2;
-           clip-path:polygon(0 27.5mm, 144mm 0, 144mm 115.3mm, 0 115.3mm); }}
-.cv-cut .c1 {{ position:absolute; right:9.5mm; top:52.8mm; font-family:'Noto Sans Arabic'; font-weight:900;
-               font-size:12.8pt; color:#1B2A44; }}
-.cv-cut .c2 {{ position:absolute; right:9.5mm; top:62.3mm; font-family:'Noto Sans Arabic'; font-weight:600;
-               font-size:11.6pt; color:#2B3A55; }}
-.cv-foot {{ position:absolute; left:69mm; top:265.6mm; width:128.5mm; height:0; z-index:5; }}
-.cv-foot .f1 {{ position:absolute; top:3.9mm; right:0; font-family:'Noto Sans Arabic'; font-weight:600;
-                font-size:9.7pt; color:#33415C; white-space:nowrap; }}
-.cv-foot .f2 {{ position:absolute; top:12.7mm; right:0; font-family:'Noto Sans Arabic'; font-weight:900;
-                font-size:13.2pt; color:#12233F; white-space:nowrap; }}
-.cv-foot .line {{ position:absolute; top:0; right:0; width:101mm; height:0.4pt; background:#9AA3B2; }}
+    return """
+.cover { position:relative; width:595.28pt; height:841.89pt; overflow:hidden; background:#fff;
+         page-break-after:always; break-after:page; }
+.cv-grey { position:absolute; left:135pt; top:0; width:460pt; height:842pt; background:#E6E7EB; }
+.cv-panel { position:absolute; left:135pt; top:0; width:460pt; height:842pt; background:#1D4ED7;
+            clip-path: polygon(0 0, 100% 0, 100% 61.08%, 0 71.65%); }
+.cv-f1 { position:absolute; left:14.1pt; top:14.4pt; width:431.5pt; height:700pt;
+         border:0.6pt solid rgba(255,255,255,.22); border-bottom:0; }
+.cv-f2 { position:absolute; left:20.6pt; top:20.6pt; width:418.8pt; height:700pt;
+         border:0.6pt solid rgba(255,255,255,.22); border-bottom:0; }
+.cv-logo { position:absolute; left:20.9pt; top:30.7pt; width:93pt; }
+.cv-inst { position:absolute; top:57.5pt; right:35.6pt; font-family:'Noto Sans Arabic'; font-weight:700;
+           font-size:15.9pt; line-height:1; color:#FFFFFF; white-space:nowrap; }
+.cv-year { position:absolute; top:86pt; right:35.4pt; font-family:'Noto Sans Arabic'; font-weight:400;
+           font-size:11.1pt; line-height:1; color:rgba(255,255,255,.9); white-space:nowrap; }
+.cv-rule1 { position:absolute; top:117.2pt; left:149.1pt; width:431.5pt; height:0.7pt; background:rgba(255,255,255,.42); }
+.cv-pre { position:absolute; top:266.9pt; right:34.6pt; font-family:'Noto Sans Arabic'; font-weight:700;
+          font-size:12pt; line-height:1; color:rgba(255,255,255,.92); white-space:nowrap; }
+.cvcode { position:absolute; top:297.8pt; right:36.8pt; font-family:'Liberation Serif'; font-weight:700;
+          font-size:17.5pt; line-height:1; color:#FFFFFF; white-space:nowrap;
+          background:transparent; border:0; padding:0; }
+.cv-title { position:absolute; top:338pt; left:135pt; width:460pt; font-family:'Noto Kufi Arabic';
+            font-weight:900; font-size:53.5pt; line-height:1.1; color:#FFFFFF; text-align:center;
+            white-space:nowrap; }
+.cv-inc { position:absolute; top:670.7pt; right:34.3pt; font-family:'Noto Sans Arabic'; font-weight:700;
+          font-size:12.9pt; line-height:1; color:#1A2430; white-space:nowrap; }
+.cv-inc2 { position:absolute; top:700.3pt; right:34.3pt; font-family:'Noto Sans Arabic'; font-weight:400;
+           font-size:11.9pt; line-height:1; color:#1A2430; white-space:nowrap; }
+.cv-rule2 { position:absolute; top:724pt; left:170.7pt; width:388.3pt; height:0.65pt; background:#D0D1D5; }
+.cv-sec { position:absolute; top:736pt; right:34.3pt; font-family:'Noto Sans Arabic'; font-weight:400;
+          font-size:10.6pt; line-height:1; color:#393E46; white-space:nowrap; }
+.cv-name { position:absolute; top:758pt; right:34.2pt; font-family:'Noto Sans Arabic'; font-weight:700;
+           font-size:14pt; line-height:1; color:#1A2430; white-space:nowrap; }
+.cv-footcode { position:absolute; top:780pt; left:25pt; text-align:left;
+               font-family:'Liberation Serif'; font-weight:700; font-size:34pt; line-height:1; color:#1D4ED7; }
+.cv-footsub { position:absolute; top:822pt; left:25pt; text-align:left;
+              font-family:'Noto Sans Arabic'; font-weight:600; font-size:7.9pt; color:#0C1425; line-height:1.25; white-space:nowrap; }
+.cv-footrule { position:absolute; top:813.5pt; left:40.15pt; width:61.5pt; height:2.8pt; background:rgba(29,78,215,.47); }
 """
 
 
+TITLE_LINES = ["دراسات اقتصادية", "باللغة الإنجليزية"]
+TITLE_SIZE = 45.5
+TRULE_TOP = 454.0
+
+
 def cover_html():
-    logo = base64.b64encode(open(os.path.join(HERE, "logo.png"), "rb").read()).decode()
+    logo = base64.b64encode(open(os.path.join(HERE, "institute_logo.png"), "rb").read()).decode()
+    title = "<br>".join(TITLE_LINES)
     return f"""
 <div class="cover">
-  <div class="cv-blue"></div>
-  <div class="cv-frame"></div>
-  <div class="cv-head">
-    <div class="h1">المعهد العالي للحاسبات وإدارة الأعمال بالزرقا - دمياط</div>
-    <div class="h2">الفرقة الثانية — الفصل الدراسي الأول (2026 / 2027)</div>
-  </div>
-  <div class="cv-rule"></div>
-  <div class="cv-mid">
-    <div class="k">المراجعة النهائية الشاملة في:</div>
-    <div class="code">{CODE}</div>
-    <div class="title">دراسات اقتصادية</div>
-    <div class="title2">باللغة الإنجليزية</div>
-    <div class="ul"></div>
-  </div>
-  <div class="cv-cut">
-    <div class="c1">تشمل هذه المذكرة:</div>
-    <div class="c2">شرح مبسط للمنهج بالكامل &bull; أمثلة وتطبيقات عملية</div>
-  </div>
-  <div class="cv-foot">
-    <div class="line"></div>
-    <div class="f1">شعبة / قسم: نظم المعلومات الإدارية &nbsp;|&nbsp; الفرقة: الثانية (الفصل الدراسي الأول)</div>
-    <div class="f2">إعداد وتنسيق: الطالب / ياسين عماد محمد رأفت</div>
-  </div>
-  <div class="cv-side">
-    <img class="cv-logo" src="data:image/png;base64,{logo}">
-    <div class="cv-code">{CODE}</div>
-    <div class="cv-cname">دراسات اقتصادية باللغة الإنجليزية</div>
-    <div class="cv-uline"></div>
-  </div>
+  <div class="cv-grey"></div>
+  <div class="cv-panel"><div class="cv-f1"></div><div class="cv-f2"></div></div>
+  <img class="cv-logo" src="data:image/png;base64,{logo}">
+  <div class="cv-inst">المعهد العالي للحاسبات وإدارة الأعمال بالزرقا - دمياط</div>
+  <div class="cv-year">الفرقة الثانية - الفصل الدراسي الأول (<span dir="ltr">2026 / 2027</span>)</div>
+  <div class="cv-rule1"></div>
+  <div class="cv-pre">المراجعة النهائية الشاملة في:</div>
+  <div class="cvcode">{CODE}</div>
+  <div class="cv-title" style="font-size:{TITLE_SIZE}pt">{title}</div>
+  <div class="cv-inc">تشمل هذه المذكرة:</div>
+  <div class="cv-inc2">شرح مبسط للمنهج بالكامل &bull; أمثلة وتطبيقات عملية</div>
+  <div class="cv-rule2"></div>
+  <div class="cv-sec">شعبة / قسم: نظم المعلومات الإدارية &nbsp;|&nbsp; الفرقة: الثانية (الفصل الدراسي الأول)</div>
+  <div class="cv-name">إعداد وتنسيق: الطالب / ياسين عماد محمد رأفت</div>
+  <div class="cv-footcode">{CODE}</div>
+  <div class="cv-footsub">دراسات اقتصادية باللغة الإنجليزية</div>
+  <div class="cv-footrule"></div>
 </div>"""
 
 
