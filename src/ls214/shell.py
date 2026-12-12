@@ -19,7 +19,7 @@ def page(body, foot_r, foot_l, tab_a="الملخص", tab_b="", gap=11):
         '<div class="blob1"></div><div class="blob2"></div><div class="blob3"></div>'
         + ORN +
         f'<div class="mk"><div class="a">{tab_a}</div><div class="b">{tab_b}</div></div>'
-        f'<div class="header-meta">{foot_r}</div>'
+        f'<div class="header-meta">LS214 · {foot_r}</div>'
         + MARKS.replace('class="marks"','class="marks" style="left:168px;top:4px;position:absolute"') +
         f'<div class="in" id="fitw"><div id="fit" style="row-gap:{gap:.2f}px">{body}</div></div>'
         f'<div class="foot"><div class="r">{foot_r}</div><div class="l">{foot_l}</div></div>'
