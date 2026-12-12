@@ -92,21 +92,21 @@ body {{ font-family:'Noto Sans Arabic',sans-serif; color:{INK};
             white-space:nowrap; font-family:'Noto Sans Arabic'; font-size:7pt; color:#A2A8B6;
             letter-spacing:0.2mm; z-index:1; }}
 .blob {{ position:absolute; border-radius:50%; z-index:0; }}
-.secwrap {{ border-bottom:0.75pt solid {NAVY}; padding-bottom:1.6mm; margin:0 0 3.4mm 0; text-align:right; }}
+.secwrap {{ border-bottom:0.75pt solid {NAVY}; padding-bottom:1.6mm; margin:0 0 3.8mm 0; text-align:right; }}
 .sec {{ display:inline-block; max-width:100%; background:{NAVY}; color:#fff; font-family:'Noto Sans Arabic'; font-weight:900;
         font-size:14.2pt; padding:1.4mm 5mm 1.9mm; border-radius:2.4mm; }}
-.pillwrap {{ border-bottom:0.6pt solid #D8C7AC; padding-bottom:1.1mm; margin:0 0 1.9mm 0; text-align:right; }}
+.pillwrap {{ border-bottom:0.6pt solid #D8C7AC; padding-bottom:1.1mm; margin:0 0 2.2mm 0; text-align:right; }}
 .pill {{ display:inline-block; background:{NAVY}; color:#fff; font-family:'Noto Sans Arabic'; font-weight:800;
          font-size:8.2pt; padding:0.7mm 3.4mm 1mm; border-radius:1.6mm; }}
 .intro {{ background:#FBFAF6; border-right:1.1mm solid {NAVY}; border-radius:1mm;
           padding:1.6mm 2.8mm 1.6mm; margin:0 0 2.4mm 0; }}
 .intro p {{ margin:0 0 0.9mm 0; font-size:7pt; line-height:1.62; }}
 .intro p:last-child {{ margin-bottom:0; }}
-table.t {{ width:100%; border-collapse:collapse; margin:0 0 2.6mm 0; }}
+table.t {{ width:100%; border-collapse:collapse; margin:0 0 2.6mm 0; border:0.5pt solid #DCD3C0; }}
 table.t th {{ background:{NAVY}; color:#fff; font-family:'Noto Sans Arabic'; font-weight:700; font-size:7pt;
-              padding:1.15mm 2mm; text-align:right; }}
+              padding:1.15mm 2mm; text-align:right; border:0.5pt solid #0F2E6B; }}
 table.t th.c {{ text-align:center; }}
-table.t td {{ font-size:7pt; line-height:1.62; padding:0.9mm 2mm; background:{PANEL}; vertical-align:middle; }}
+table.t td {{ font-size:7pt; line-height:1.62; padding:1.1mm 2mm; background:#F5F1EA; border:0.5pt solid #DCD3C0; vertical-align:middle; }}
 table.t tr.alt td {{ background:#FBFAF6; }}
 table.t.big td {{ padding:4.2mm 2.4mm; }}
 table.t.big th {{ padding:2.4mm 2.4mm; }}
@@ -130,9 +130,9 @@ ul.b li:before {{ content:"–"; position:absolute; right:0.6mm; color:{BLUE}; f
 .note.eq {{ text-align:right; }}
 .note {{ background:#F3E7D8; border-right:1.1mm solid #B98A5A; border-radius:1mm; padding:1.6mm 2.8mm;
          font-size:7pt; line-height:1.62; margin:0 0 2.4mm 0; }}
-.kvt {{ width:100%; border-collapse:collapse; margin:0 0 2.4mm 0; }}
+.kvt {{ width:100%; border-collapse:collapse; margin:0 0 2.4mm 0; border:0.5pt solid #DCD3C0; }}
 .kvt .cap {{ font-family:'Noto Sans Arabic'; font-weight:800; font-size:7pt; color:{NAVY}; padding:0 0 1mm 0; }}
-.kvt td {{ font-size:7pt; line-height:1.62; padding:0.85mm 2mm; background:{PANEL}; }}
+.kvt td {{ font-size:7pt; line-height:1.62; padding:1.1mm 2mm; background:#F5F1EA; border:0.5pt solid #DCD3C0; }}
 .kvt tr.alt td {{ background:#FBFAF6; }}
 .kvt td.n {{ width:9%; white-space:nowrap; text-align:center; color:{BLUE}; font-family:'Noto Sans Arabic'; font-weight:800; }}
 .kvt td.e {{ width:38%; font-family:'Liberation Serif'; direction:ltr; text-align:left; color:#374151; white-space:nowrap; }}
@@ -142,6 +142,9 @@ ul.b li:before {{ content:"–"; position:absolute; right:0.6mm; color:{BLUE}; f
 .content.idx .note {{ margin-top:7mm; padding:4mm 2.8mm; }}
 .meas {{ width:178.5mm; background:#FAFAF5; padding:0; }}
 .blk {{ display:flow-root; }}
+.code {{ direction:ltr; text-align:left; background:#F3F6FD; border:0.5pt solid #DCD3C0; border-left:2pt solid #0F2E6B; border-radius:3pt; padding:3pt 6pt; font-family:'Liberation Mono',monospace; font-size:7pt; line-height:1.48; color:#1A2233; white-space:pre; }}
+pre {{ margin:0; font-family:'Liberation Mono',monospace; font-size:7pt; line-height:1.48; direction:ltr; text-align:left; white-space:pre; }}
+
 /* Unified Arabic typography: Sans body, Kufi headings. */
 body, .railtxt { font-family:'Noto Sans Arabic',sans-serif !important; }
 .sec, .pill, table.t th, table.t td.term, .tar, .kvt .cap, .cv-head .h1, .cv-mid .title, .cv-mid .title2 { font-family:'Noto Kufi Arabic',sans-serif !important; }
