@@ -64,11 +64,11 @@ body { background:#fff; font-family:'Noto Naskh Arabic'; font-size:7pt; color:#2
 .blk { margin:0; }
 
 ul.b { list-style:none; margin:0; padding:0 10pt 0 0; }
-ul.b li { position:relative; padding:0; margin:0 0 1.2pt 0; line-height:1.52; }
+ul.b li { position:relative; padding:0; margin:0 0 1.2pt 0; line-height:1.58; }
 ul.b li:last-child { margin-bottom:0; }
 ul.b li::before { content:'-'; position:absolute; right:-10pt; top:0; color:#0F2E6B; }
 
-.kv { display:flex; align-items:flex-start; gap:4pt; margin-bottom:1.6pt; line-height:1.52; }
+.kv { display:flex; align-items:flex-start; gap:4pt; margin-bottom:1.6pt; line-height:1.58; }
 .kv:last-child { margin-bottom:0; }
 .kv .t { flex:0 0 auto; background:#fff; border:0.5pt solid #DCD3C0; border-radius:3pt;
          color:#1B4BD8; font-weight:700; padding:0 5pt; }
@@ -81,7 +81,7 @@ table.tb thead th { background:#0F2E6B; color:#fff; font-weight:700; font-size:7
 table.tb thead th:first-child { border-radius:0 4pt 4pt 0; }
 table.tb thead th:last-child { border-radius:4pt 0 0 4pt; }
 table.tb tbody td { background:#F5F1EA; padding:2.2pt 5pt; font-size:7pt; text-align:right;
-                    vertical-align:top; line-height:1.5; }
+                    vertical-align:top; line-height:1.58; }
 table.tb tbody tr td:first-child { border-radius:0 4pt 4pt 0; }
 table.tb tbody tr td:last-child { border-radius:4pt 0 0 4pt; }
 td.ltr, th.ltr { direction:ltr; text-align:left; font-family:'Liberation Serif'; }
@@ -133,8 +133,8 @@ code.ic { font-family:'Liberation Mono'; font-size:7pt; background:#EFF3FB; bord
           font-family:'Noto Sans Arabic'; font-weight:700; font-size:12.06pt; line-height:1; white-space:nowrap; }
 .cv-code { position:absolute; top:358.9pt; right:38.6pt; color:#fff; font-family:'Liberation Serif';
            font-weight:700; font-size:17.0pt; line-height:1; letter-spacing:0; white-space:nowrap; }
-.cv-title { position:absolute; top:387.2pt; right:37.7pt; color:#fff; font-family:'Noto Sans Arabic';
-            font-weight:900; font-size:53.6pt; line-height:1.22; text-align:right; }
+.cv-title { position:absolute; top:387.2pt; left:135pt; right:37.7pt; color:#fff; font-family:'Noto Sans Arabic';
+            font-weight:900; font-size:53.6pt; line-height:1.22; text-align:center; }
 .cv-trule { position:absolute; top:486pt; right:35.3pt; width:84.4pt; height:0.8pt;
             background:rgba(255,255,255,.8); }
 .cv-inc { position:absolute; top:670.8pt; right:35.5pt; color:#12245C; font-family:'Noto Sans Arabic';
@@ -151,8 +151,8 @@ code.ic { font-family:'Liberation Mono'; font-size:7pt; background:#EFF3FB; bord
                letter-spacing:0; white-space:nowrap; }
 .cv-footrule { position:absolute; top:793.2pt; left:37.7pt; width:59.7pt; height:1.7pt;
                background:rgba(29,78,215,.45); }
-.cv-sub { position:absolute; top:797.2pt; left:21.6pt; color:#1F44A8; font-family:'Noto Sans Arabic';
-          font-weight:700; font-size:8.85pt; line-height:1; white-space:nowrap; }
+.cv-sub { position:absolute; top:792.5pt; left:0; width:135pt; text-align:center; color:#1F44A8; font-family:'Noto Sans Arabic';
+          font-weight:700; font-size:10pt; line-height:1.25; white-space:normal; }
 """
 
 DECO = """<svg class="deco" width="595" height="842" viewBox="0 0 595 842" xmlns="http://www.w3.org/2000/svg">
