@@ -15,6 +15,7 @@ ORN = '<div class="orn">' + ('<span>الملخص</span><i></i>' * 9) + '</div>'
 def page(body, foot_r, foot_l, tab_a="الملخص", tab_b="", gap=11):
     return (
         '<div class="sheet"><div class="pg">'
+        '<div class="hband"></div>'
         '<div class="edge"></div>'
         '<div class="blob1"></div><div class="blob2"></div><div class="blob3"></div>'
         + ORN +
