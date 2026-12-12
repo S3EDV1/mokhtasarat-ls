@@ -170,6 +170,7 @@ dict(lec=2, title="المحاضرة ٢: الثوابت (Constants)", blocks=[
 
 dict(lec=2, title="المحاضرة ٢: برنامج محيط الدائرة", blocks=[
     C("#include <iostream>",
+      "using namespace std;",
       "int main()",
       "{",
       "  int r ;",
