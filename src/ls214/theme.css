@@ -34,7 +34,7 @@
 .mk .a{font-family:'Noto Sans Arabic',sans-serif;font-weight:900;font-size:20px;color:#fff;line-height:1.15}
 .mk .b{font-family:'Noto Sans Arabic',sans-serif;font-weight:600;font-size:11.5px;color:#BFD0F8;margin-top:1px}
 .h1+.hair{height:3px;background:var(--deep);width:300px;margin:0 auto;border-radius:2px;opacity:.95}
-.h2{margin-top:2px}
+.h2{margin-top:3px}
 .rt.head .k{display:none}
 .rt.head .v{grid-template-columns:1fr;background:var(--deep);border-radius:11px}
 
