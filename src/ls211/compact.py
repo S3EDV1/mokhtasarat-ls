@@ -110,6 +110,12 @@ def reflow(layout, funcs):
     finally: layout['O'].close();layout['O']=output
     practical=next(i for i,b in enumerate(blocks) if b.label.startswith('سكشن'))
     groups=partitions(blocks[:practical])+partitions(blocks[practical:])
+    # Balance the LS211 boundary between the first two practical sections only.
+    # The opening of Query fits on page 15 with its first two paragraphs.
+    left, right = groups[12:14]
+    if right[0].args[0] != 'سكشن 2: الاستعلام (Query)' or [b.name for b in right[:4]] != ['head','head','para','para']:
+        raise ValueError('The page 15/16 boundary changed; review the local reflow')
+    groups[12:14] = [left+right[:4], right[4:]]
     first_pages={}
     for i,group in enumerate(groups,2):
         labels=list(dict.fromkeys(b.label for b in group))
@@ -130,6 +136,7 @@ def reflow(layout, funcs):
             else: yparam=y
             layout[b.name](p,yparam,*args,**b.kwargs)
             y+=b.height+b.after
+            if b is not group[-1]: y+={15:6}.get(i,0)
         print(f'Reflowed {i}: {[b.original_page for b in (group[0],group[-1])]}, body ends at {y-group[-1].after:.1f} pt')
     scratch.close();layout['table']=original_table
     return first_pages

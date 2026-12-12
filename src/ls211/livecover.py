@@ -8,8 +8,8 @@ from tempfile import TemporaryDirectory
 import pymupdf as f
 
 
-def build(output):
-    template = Path(__file__).resolve().with_name('cover.html')
+def render(template):
+    template = Path(template).resolve()
     chrome = os.environ.get('CHROME') or shutil.which('google-chrome') or shutil.which('chromium')
     if not chrome:
         raise RuntimeError('Install Google Chrome or set CHROME to the browser binary')
@@ -22,7 +22,12 @@ def build(output):
         ], text=True, capture_output=True, timeout=45)
         if run.returncode or not pdf.exists():
             raise RuntimeError(f'Cover rendering failed: {run.stderr}')
-        with f.open(pdf) as source:
-            if len(source) != 1 or len(source[0].get_images()) != 1:
-                raise ValueError('Expected one cover page containing the institute logo')
-            output.insert_pdf(source)
+        return pdf.read_bytes()
+
+
+def build(output):
+    template = Path(__file__).resolve().with_name('cover.html')
+    with f.open('pdf', render(template)) as source:
+        if len(source) != 1 or len(source[0].get_images()) != 1:
+            raise ValueError('Expected one cover page containing the institute logo')
+        output.insert_pdf(source)

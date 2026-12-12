@@ -70,20 +70,11 @@ def keys(n,k):return [S[str(n)][i] for i in k.split()]
 
 def toc_page(page_map):
     """Insert the shared TOC-C card design as physical page 2."""
-    p = O.new_page(pno=1, width=595, height=842)
-    white = (1, 1, 1); navy = (0.106, 0.227, 0.420)
-    pale = (0.969, 0.980, 1.0); border = (0.882, 0.914, 0.957)
-    blue = (0.361, 0.478, 0.659); peach = (0.914, 0.725, 0.541)
-    footc = (0.910, 0.937, 0.984)
-    rect(p, (0, 0, 595, 842), white)
-    txt(p, (30, 30, 320, 78), 'فهرس المحتويات', 25, 'right', KUF, '1B3A6B')
-    p.draw_rect(R((365, 35, 565, 70)), radius=min(0.5, 8/min(R((365, 35, 565, 70)).width,R((365, 35, 565, 70)).height)), color=navy, fill=navy)
-    txt(p, (375, 40, 555, 65), 'LS211 | قواعد البيانات', 9, 'center', KUF, 'ffffff')
     rows = [
         ('المحاضرات', [
             ('1', 'مقدمة عن قواعد البيانات', page_map['محاضرة 1']),
             ('3', 'أنواع المستخدمين ولغات تعريف المنظور', page_map['محاضرة 3']),
-            ('4', 'هيكل نظام قاعدة البيانات والمنظور الثلاثي', page_map['محاضرة 4']),
+            ('4', 'هيكل قاعدة البيانات والمنظور الثلاثي', page_map['محاضرة 4']),
             ('6', 'نظم البيانات العلائقية وأنواع العلاقات', page_map['محاضرة 6']),
             ('7', 'التطبيع', page_map['محاضرة 7']),
             ('8', 'الروابط والعلاقات', page_map['محاضرة 8']),
@@ -96,26 +87,29 @@ def toc_page(page_map):
             ('5', 'العلاقات بين الجداول', page_map['سكشن 5']),
         ]),
     ]
-    y = 94
-    for group_name, items in rows:
-        p.draw_rect(R((34, y, 561, y + 26)), radius=min(0.5, 6/min(R((34, y, 561, y + 26)).width,R((34, y, 561, y + 26)).height)), color=navy, fill=navy)
-        txt(p, (48, y + 3, 548, y + 23), group_name, 10, 'right', KUF, 'ffffff')
-        y += 32
-        for idx, (number, title, page_no) in enumerate(items):
-            bottom = y + 51
-            p.draw_rect(R((34, y, 561, bottom)), radius=min(0.5, 7/min(R((34, y, 561, bottom)).width,R((34, y, 561, bottom)).height)), color=border, fill=pale)
-            strip_color = navy if idx % 2 == 0 else peach
-            p.draw_rect(R((43, y + 5, 50, bottom - 5)), radius=min(0.5, 3/min(R((43, y + 5, 50, bottom - 5)).width,R((43, y + 5, 50, bottom - 5)).height)), color=strip_color, fill=strip_color)
-            txt(p, (59, y + 14, 103, bottom - 6), number, 11, 'center', KUF, '5C7AA8', markup=True)
-            txt(p, (112, y + 13, 475, bottom - 6), title, 10.5, 'right', KUF, '1B3A6B')
-            p.draw_rect(R((487, y + 10, 548, bottom - 10)), radius=min(0.5, 12/min(R((487, y + 10, 548, bottom - 10)).width,R((487, y + 10, 548, bottom - 10)).height)), color=navy, fill=navy)
-            txt(p, (490, y + 14, 545, bottom - 7), str(page_no), 10, 'center', KUF, 'ffffff', markup=True)
-            p.insert_link({'kind': f.LINK_GOTO, 'from': R(34,y,561,bottom), 'page':page_no-1, 'to': f.Point(0,0)})
-            y = bottom + 4
-        y += 9
-    rect(p, (0, 812, 595, 842), footc)
-    txt(p, (34, 817, 300, 837), 'قواعد البيانات (1) | LS211', 7.5, 'right', KUF, '1B3A6B')
-    txt(p, (520, 817, 560, 837), '2', 8, 'center', KUF, '1B3A6B', markup=True)
+    from tempfile import TemporaryDirectory
+    import livecover
+    from toc_c import CSS, render_page
+    markup = render_page(rows, 'LS211 · قواعد البيانات', 'قواعد البيانات · LS211',
+                         page_number=2, card_height=110)
+    with TemporaryDirectory(prefix='ls211-toc-') as tmp:
+        template = Path(tmp) / 'toc.html'
+        template.write_text('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>'
+                            + CSS + '</style></head><body>' + markup + '</body></html>', encoding='utf-8')
+        with f.open('pdf', livecover.render(template)) as source:
+            if len(source) != 1:
+                raise ValueError('Shared TOC must fill exactly one page')
+            O.insert_pdf(source, start_at=1)
+    p = O[1]
+    cards = sorted((d['rect'] for d in p.get_drawings()
+                    if d['fill'] is not None and d['rect'].width>450 and 20<d['rect'].height<60
+                    and all(abs(a-b)<.006 for a,b in zip(d['fill'], (247/255,250/255,1)))),
+                   key=lambda r:r.y0)
+    destinations = [target for _, entries in rows for _, _, target in entries]
+    if len(cards) != len(destinations):
+        raise ValueError(f'Found {len(cards)} cards for {len(destinations)} TOC destinations')
+    for card, target in zip(cards, destinations):
+        p.insert_link({'kind': f.LINK_GOTO, 'from': card, 'page': target-1, 'to': f.Point(0,0)})
 
 def cover():
     import livecover
