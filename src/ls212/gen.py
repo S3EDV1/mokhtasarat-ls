@@ -108,7 +108,7 @@ td.auto, th.auto { direction:ltr; text-align:left; unicode-bidi:isolate; }
 td.mono, th.mono { direction:ltr; text-align:left; font-family:'Liberation Mono'; }
 
 .code { direction:ltr; text-align:left; background:#F3F6FD; border:0.5pt solid #DCD3C0; border-left:2pt solid #0F2E6B;
-        border-radius:3pt; padding:3pt 6pt; font-family:'Liberation Mono',monospace; font-size:7.6pt;
+        border-radius:3pt; padding:3pt 6pt; font-family:'Liberation Mono',monospace; font-size:7pt;
         line-height:1.48; color:#1A2233; }
 .ccont { font-size:7.6pt; color:#0F2E6B; font-weight:700; margin:0 0 1.5pt; }
 .code .ln { white-space:pre; min-height:11.2pt; }
