@@ -17,12 +17,12 @@ class Block:
 
     @property
     def after(self):
-        return {'head':6,'para':4,'table':7,'note':7,'txt':4}[self.name]
+        return {'head':6,'para':4,'table':7,'note':7,'definition':7,'example':7,'formula':7,'txt':4}[self.name]
 
 
 def capture(layout, funcs):
     blocks=[]; label=None; original_page=None; depth=0
-    originals={name:layout[name] for name in ('frame','head','para','table','note','txt')}
+    originals={name:layout[name] for name in ('frame','head','para','table','note','definition','example','formula','txt')}
     def frame(new_label,n,*_,**__):
         nonlocal label, original_page
         label=new_label; original_page=n
@@ -37,8 +37,8 @@ def capture(layout, funcs):
             finally:
                 depth-=1
             if not was:
-                trailing={'head':8,'table':8,'note':9,'txt':0}.get(name)
-                if name=='para': trailing=kwargs.get('gap',args[2] if len(args)>2 else 7)
+                trailing={'head':8,'table':8,'note':9,'definition':9,'example':9,'formula':8,'txt':0}.get(name)
+                if name=='para': trailing=kwargs.get('gap',args[2] if len(args)>2 else layout['GAP_BODY'])
                 h=result if name=='txt' else result-y-trailing
                 if name=='txt':
                     args=(tuple(y),*args)
@@ -115,13 +115,12 @@ def reflow(layout, funcs):
         labels=list(dict.fromkeys(b.label for b in group))
         first=labels[0].split();last=labels[-1].split()
         label=labels[0] if len(labels)==1 else f'{first[0]} {first[1]} / {last[-1]}'
-        for source_label in labels:
-            if source_label.startswith('محاضرة'):
-                for number in layout['re'].findall(r'\d+', source_label):
-                    first_pages.setdefault(f'محاضرة {int(number)}', i + 1)
-            elif source_label.startswith('سكشن'):
-                for number in layout['re'].findall(r'\d+', source_label):
-                    first_pages.setdefault(f'سكشن {int(number)}', i + 1)
+        for block in group:
+            if block.name=='head':
+                match=layout['re'].match(r'^(?:ال)?(محاضرة|سكشن) (\d+):',block.args[0])
+                if match:
+                    kind, number=match.groups()
+                    first_pages.setdefault(f'{kind} {int(number)}',i+1)
         p=layout['frame'](label,i)
         y=TOP
         for b in group:

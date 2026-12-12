@@ -18,9 +18,9 @@ def txt(p,box,t,size=8,align='right',font=ARB,c=ink,rtl=True,markup=False):
 def frame(label,n,cold=False):
     n += 1  # page 2 is reserved for the shared TOC-C page
     p=O.new_page(width=595,height=842); rect(p,p.rect,P); rect(p,(589,52,595,816),(.235,.545,.839)); rect(p,(585,64,589,210),(.235,.545,.839)); rect(p,(0,0,595,52),(0.949,0.890,0.827)); rect(p,(0,816,595,842),(0.867,0.910,0.988))
-    rect(p,(20,9,100,45),(0.059,0.180,0.420));txt(p,(20,12,100,29),'الملخص',9,'center',KUF,'ffffff');txt(p,(20,29,100,42),label,6.5,'center',KUF,'ffffff');txt(p,(330,13,575,34),'LS211 · قواعد البيانات (1)',8,'right',KUF,'0F2E6B')
+    rect(p,(20,9,100,45),(0.059,0.180,0.420));txt(p,(20,12,100,29),'الملخص',9,'center',KUF,'ffffff');txt(p,(20,29,100,42),label,7,'center',KUF,'ffffff');txt(p,(330,13,575,34),'LS211 | قواعد البيانات (1)',8,'right',KUF,'0F2E6B')
     txt(p,(20,819,45,839),str(n).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩')),9,'center',KUF,'0F2E6B');txt(p,(52,819,245,839),label,7,'left',KUF,'0F2E6B')
-    txt(p,(330,819,575,839),'LS211 · قواعد البيانات (1)',7.5,'right',KUF,'0F2E6B')
+    txt(p,(330,819,575,839),'LS211 | قواعد البيانات (1)',7.5,'right',KUF,'0F2E6B')
     return p
 
 def head(p,y,t,main=False,cold=False):
@@ -51,7 +51,7 @@ def example(p,y,t,size=7):
     return _callout(p,y,'مثال',t,size,(.957,.965,.980),(.235,.545,.839))
 
 def note(p,y,t,size=7):
-    return _callout(p,y,'ملاحظة',t,size,tan,(.235,.545,.839))
+    return _callout(p,y,'زي ما هي في السلايد',t,size,tan,(.235,.545,.839))
 
 def formula(p,y,t,size=9):
     rect(p,(48,y,552,y+34),(.949,.965,.988),(.235,.545,.839),.8)
@@ -80,48 +80,49 @@ def toc_page(page_map):
     footc = (0.910, 0.937, 0.984)
     rect(p, (0, 0, 595, 842), white)
     txt(p, (30, 30, 320, 78), 'فهرس المحتويات', 25, 'right', KUF, '1B3A6B')
-    p.draw_round_rect(R((365, 35, 565, 70)), radius=8, color=navy, fill=navy)
-    txt(p, (375, 40, 555, 65), 'LS211 · قواعد البيانات', 9, 'center', KUF, 'ffffff')
+    p.draw_rect(R((365, 35, 565, 70)), radius=min(0.5, 8/min(R((365, 35, 565, 70)).width,R((365, 35, 565, 70)).height)), color=navy, fill=navy)
+    txt(p, (375, 40, 555, 65), 'LS211 | قواعد البيانات', 9, 'center', KUF, 'ffffff')
     rows = [
         ('المحاضرات', [
-            ('١', 'مقدمة عن قواعد البيانات', page_map['محاضرة 1']),
-            ('٣', 'أنواع المستخدمين ولغات تعريف المنظور', page_map['محاضرة 3']),
-            ('٤', 'هيكل نظام قاعدة البيانات والمنظور الثلاثي', page_map['محاضرة 4']),
-            ('٦', 'أنواع العلاقات', page_map['محاضرة 6']),
-            ('٧', 'التطبيع', page_map['محاضرة 7']),
-            ('٨', 'الروابط والعلاقات', page_map['محاضرة 8']),
+            ('1', 'مقدمة عن قواعد البيانات', page_map['محاضرة 1']),
+            ('3', 'أنواع المستخدمين ولغات تعريف المنظور', page_map['محاضرة 3']),
+            ('4', 'هيكل نظام قاعدة البيانات والمنظور الثلاثي', page_map['محاضرة 4']),
+            ('6', 'نظم البيانات العلائقية وأنواع العلاقات', page_map['محاضرة 6']),
+            ('7', 'التطبيع', page_map['محاضرة 7']),
+            ('8', 'الروابط والعلاقات', page_map['محاضرة 8']),
         ]),
         ('السكاشن', [
-            ('١', 'التعريفات والكائنات', page_map['سكشن 1']),
-            ('٢', 'الاستعلامات', page_map['سكشن 2']),
-            ('٣', 'النماذج في Access', page_map['سكشن 3']),
-            ('٤', 'التقارير في Access', page_map['سكشن 4']),
-            ('٥', 'العلاقات بين الجداول', page_map['سكشن 5']),
+            ('1', 'التعريفات والكائنات', page_map['سكشن 1']),
+            ('2', 'الاستعلامات', page_map['سكشن 2']),
+            ('3', 'النماذج في Access', page_map['سكشن 3']),
+            ('4', 'التقارير في Access', page_map['سكشن 4']),
+            ('5', 'العلاقات بين الجداول', page_map['سكشن 5']),
         ]),
     ]
     y = 94
     for group_name, items in rows:
-        p.draw_round_rect(R((34, y, 561, y + 26)), radius=6, color=navy, fill=navy)
+        p.draw_rect(R((34, y, 561, y + 26)), radius=min(0.5, 6/min(R((34, y, 561, y + 26)).width,R((34, y, 561, y + 26)).height)), color=navy, fill=navy)
         txt(p, (48, y + 3, 548, y + 23), group_name, 10, 'right', KUF, 'ffffff')
         y += 32
         for idx, (number, title, page_no) in enumerate(items):
-            bottom = y + 34
-            p.draw_round_rect(R((34, y, 561, bottom)), radius=7, color=border, fill=pale)
+            bottom = y + 51
+            p.draw_rect(R((34, y, 561, bottom)), radius=min(0.5, 7/min(R((34, y, 561, bottom)).width,R((34, y, 561, bottom)).height)), color=border, fill=pale)
             strip_color = navy if idx % 2 == 0 else peach
-            p.draw_round_rect(R((43, y + 5, 50, bottom - 5)), radius=3, color=strip_color, fill=strip_color)
-            txt(p, (59, y + 6, 103, bottom - 5), number, 10, 'center', KUF, '5C7AA8', markup=True)
-            txt(p, (112, y + 5, 475, bottom - 5), title, 8.2, 'right', KUF, '1B3A6B')
-            p.draw_round_rect(R((487, y + 4, 548, bottom - 4)), radius=12, color=navy, fill=navy)
-            txt(p, (490, y + 7, 545, bottom - 7), str(page_no).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩')), 9, 'center', KUF, 'ffffff', markup=True)
+            p.draw_rect(R((43, y + 5, 50, bottom - 5)), radius=min(0.5, 3/min(R((43, y + 5, 50, bottom - 5)).width,R((43, y + 5, 50, bottom - 5)).height)), color=strip_color, fill=strip_color)
+            txt(p, (59, y + 14, 103, bottom - 6), number, 11, 'center', KUF, '5C7AA8', markup=True)
+            txt(p, (112, y + 13, 475, bottom - 6), title, 10.5, 'right', KUF, '1B3A6B')
+            p.draw_rect(R((487, y + 10, 548, bottom - 10)), radius=min(0.5, 12/min(R((487, y + 10, 548, bottom - 10)).width,R((487, y + 10, 548, bottom - 10)).height)), color=navy, fill=navy)
+            txt(p, (490, y + 14, 545, bottom - 7), str(page_no), 10, 'center', KUF, 'ffffff', markup=True)
+            p.insert_link({'kind': f.LINK_GOTO, 'from': R(34,y,561,bottom), 'page':page_no-1, 'to': f.Point(0,0)})
             y = bottom + 4
         y += 9
     rect(p, (0, 812, 595, 842), footc)
-    txt(p, (34, 817, 300, 837), 'قواعد البيانات (1) · LS211', 7.5, 'right', KUF, '1B3A6B')
-    txt(p, (520, 817, 560, 837), '٢', 8, 'center', KUF, '1B3A6B', markup=True)
+    txt(p, (34, 817, 300, 837), 'قواعد البيانات (1) | LS211', 7.5, 'right', KUF, '1B3A6B')
+    txt(p, (520, 817, 560, 837), '2', 8, 'center', KUF, '1B3A6B', markup=True)
 
 def cover():
     import livecover
-    p=livecover.build(O,ROOT/'assets/cover-background.png',A);txt(p,(0,797,135,817),'قواعد البيانات',11,'center',BOLD,'1f44a8')
+    p=livecover.build(O,ROOT/'assets/cover-background.png',A);txt(p,(21.5,797,140,817),'قواعد البيانات',8,'left',BOLD,'1f44a8')
 
 def p2():
     p=frame('محاضرة 1',2); y=head(p,70,'المحاضرة 1: المصطلحات والنقط',True); y=head(p,y,'جدول المصطلحات');
@@ -151,7 +152,7 @@ def p15():
 def p12():
     p=frame('محاضرة 6 / 7',12); y=head(p,71,'أنواع العلاقات (تكملة)'); y=table(p,y,['النوع','English','المثال'],[('علاقة واحد لواحد','One-to-One','الفرد والرقم القومي'),('علاقة واحد لكثير','One-to-Many','المدير والموظفين اللي بيشتغلوا تحت رئاسته'),('علاقة كتير بكتير','Many-to-Many','المدرسين والطلاب')],[128,116,260],[23]*3,8)
     y=head(p,y,S['12']['18']); y=paras(p,y,keys(12,'21'),8.5,6); y=head(p,y,S['12']['23']); y=paras(p,y,keys(12,'24 25'),8.5,6); y=table(p,y,['الفئة','الأسماء'],[('المدرسين','محمد، سناء، مصطفى'),('الطلبة','مروان، شيماء، عمرو، خالد')],[126,378],[23,23],8)
-    y=head(p,y+6,'المحاضرة 7: التطبيع، التعريف والغرض',True);y=head(p,y,'تعريف التطبيع (Normalization)');y=paras(p,y,keys(12,'37'),8,6)
+    y=head(p,y+6,'المحاضرة 7: التطبيع، التعريف والغرض',True);y=head(p,y,'تعريف التطبيع (Normalization)');y=definition(p,y,keys(12,'37')[0],8)
     y=head(p,y,'الغرض من التطبيع');y=paras(p,y,keys(12,'40'),8,6);y=head(p,y,'عملية التطبيع المتقدم');y=paras(p,y,['التطبيع المتقدم (The Process of Further Normalization) هو استكمال التطبيع باستخدام نماذج لها شروط محددة.','عشان نقول إن علاقة في نموذج تطبيع معين، لازم تحقق الشروط المحددة للنموذج. نموذج التطبيع الأول (First Normal Form) رمزه 1NF.'],8,6)
     y=head(p,y,'العلاقة المطبَّعة (Normalized Relation) و 1NF');y=paras(p,y,['العلاقة المطبَّعة بتحقق على الأقل شروط 1NF. كلمة (Normalized) أعمّ، وممكن تتقال على مستويات أعلى زي 3NF (Third Normal Form).'],8,6)
     note(p,y+3,'السلايد 4: «والتي يتم اختصارها إلى Normalization». المقصود استكمال التطبيع، مش اختصار. السلايد 5: «Normalized و1NF لهما نفس المعنى بالضبط»؛ هو بيستخدم الكلمة للمستوى الأول، وبيذكر كمان إنها بتتقال على المستويات الأعلى.')
@@ -165,7 +166,7 @@ def p7():
 
 def p17():
     p=frame('سكشن 1',17);y=head(p,74,'السكشن 1: التعريفات والكائنات',True,True);y=head(p,y,'جدول المصطلحات');
-    ar=['البيانات','قاعدة البيانات','نظام إدارة قواعد البيانات','الجدول','الكائن','الحقل','السجل'];en=['Data','Database','DBMS','Table','Object','Field / Attribute','Record']; defs=keys(17,'38 43 47')+['قاعدة البيانات (Database) فيها جداول، وكل جدول بيخزّن نوع معيّن من البيانات.']+keys(17,'56')+['عمود (Column) بيوصف خاصية معينة من خواص الكائن.','صف كامل (Row) بيمثّل مجموعة خصائص (Attributes) للكيان (Entity) بالكامل.'];y=table(p,y,['المصطلح','English','التعريف'],list(zip(ar,en,defs)),[105,102,297],[71,66,96,62,57,57,57],8.5);y=head(p,y+8,'مثال السلايد: قاعدة بيانات جامعة');paras(p,y,['لو عندنا جامعة، قاعدة البيانات ممكن تضم بيانات أعضاء هيئة التدريس، والطلاب، والمواد، والأقسام.'],8.5)
+    ar=['البيانات','قاعدة البيانات','نظام إدارة قواعد البيانات','الجدول','الكائن','الحقل','السجل'];en=['Data','Database','DBMS','Table','Object','Field / Attribute','Record']; defs=keys(17,'38 43 47')+['قاعدة البيانات (Database) فيها جداول، وكل جدول بيخزّن نوع معيّن من البيانات.']+keys(17,'56')+['عمود (Column) بيوصف خاصية معينة من خواص الكائن.','صف كامل (Row) بيمثّل مجموعة خصائص (Attributes) للكيان (Entity) بالكامل.'];y=table(p,y,['المصطلح','English','التعريف'],list(zip(ar,en,defs)),[105,102,297],[71,66,96,62,57,57,57],8.5);y=head(p,y+8,'مثال السلايد: قاعدة بيانات جامعة');example(p,y,'لو عندنا جامعة، قاعدة البيانات ممكن تضم بيانات أعضاء هيئة التدريس، والطلاب، والمواد، والأقسام.',8.5)
 
 def p26():
     p=frame('سكشن 4',26,True);y=head(p,70,'السكشن 4: التقارير في Access',True,True); y=head(p,y,'التعريف والاستخدامات'); y=paras(p,y,keys(26,'23 25 27 29'),8.5,14); y=head(p,y,'طرق إنشاء الـ Report الأربع');y=paras(p,y,keys(26,'33'),8.5,13); y=head(p,y,'الطرق الأربع');
@@ -201,6 +202,7 @@ if __name__=='__main__':
     from compact import reflow
     page_map = reflow(globals(),changed)
     toc_page(page_map)
+    print("TOC",page_map)
     O.subset_fonts(); O.save(args.output,garbage=4,deflate=True,use_objstms=1)
     if args.preview_dir:
         args.preview_dir.mkdir(parents=True,exist_ok=True)
