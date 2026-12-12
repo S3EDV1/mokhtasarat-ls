@@ -56,8 +56,8 @@ body { background:#fff; font-family:'Noto Sans Arabic',sans-serif; font-size:7.6
 .band { position:absolute; top:0; left:0; width:595pt; height:52pt; background:#F2E3D4; }
 .badge { position:absolute; top:9pt; left:20pt; width:80pt; padding:4pt 0 4.5pt;
          background:#0F2E6B; border-radius:5pt; text-align:center; color:#fff; line-height:1.40; }
-.badge b { display:block; font-weight:700; font-size:7.6pt; }
-.badge span { display:block; font-weight:400; font-size:7.6pt; opacity:.92; }
+.badge b { display:block; font-family:'Noto Kufi Arabic',sans-serif; font-weight:700; font-size:7.6pt; }
+.badge span { display:block; font-family:'Noto Kufi Arabic',sans-serif; font-weight:400; font-size:7.6pt; opacity:.92; }
 .cardbg { position:absolute; top:56pt; left:16pt; width:563pt; height:756pt;
           background:#fff; border-radius:2pt; }
 .tab { position:absolute; right:0; top:64pt; width:4.5pt; height:150pt; background:#3C74D6;
