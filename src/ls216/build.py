@@ -54,7 +54,7 @@ for _b in BLOCKS:
 
 
 NAVY = "#1B3A6B"
-BLUE = "#2968D0"
+BLUE = "#2D8490"
 INK = "#111827"
 PANEL = "#F4F1EA"
 BAND = "#F2E3D4"
