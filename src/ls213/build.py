@@ -61,17 +61,11 @@ window.addEventListener('load',run);
 ORN = ('<div class="orn">' + ''.join(
     '<span>محاسبة الشركات</span><i></i><span>الملخص</span><i></i>' for _ in range(9)) + '</div>')
 
-WAVE = ('<svg class="arc" viewBox="0 0 1200 200" preserveAspectRatio="none">'
-        '<path d="M0,0 H1200 V52 C1080,44 980,42 900,52 C760,68 640,150 470,158 '
-        'C330,164 160,96 0,74 Z" fill="#F3E3D3"/>'
-        '<path d="M0,74 C160,96 330,164 470,158 C560,154 610,120 660,104 '
-        'C560,150 380,180 240,168 C150,160 60,120 0,108 Z" fill="#F7E9DB" opacity=".9"/>'
-        '</svg>')
 
 
 def page(label, blocks, pn, foot_right, cover=False):
     return f'''<div class="sheet"><div class="pg">
-<div class="band"></div>{WAVE}<div class="blobA"></div><div class="blobB"></div><div class="blobC"></div>
+<div class="band"></div><div class="blobA"></div><div class="blobB"></div><div class="blobC"></div>
 {ORN}<div class="edge"></div><div class="rail"></div>
 <div class="tab"><div class="a">الملخص</div><div class="b">{label}</div></div>
 <div class="header-meta">{foot_right}</div>

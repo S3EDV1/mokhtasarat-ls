@@ -245,7 +245,7 @@ html,body{background:#fff}
 
 
 /* Shared running header/footer geometry and palette (A4-scaled canvas). */
-.band{height:79px;background:#F2E3D4}
+.band{height:104.5px;background:#F2E3D4}  /* 51.84pt = 72px @100dpi, matches LS211 */
 .tab{left:30px;top:14px;background:#0F2E6B;border-radius:7px;padding:6px 16px 7px;box-shadow:none}
 .tab .a{font-size:15.3px;line-height:1.2}
 .tab .b{font-size:8.5px;color:#BFD0F8}
