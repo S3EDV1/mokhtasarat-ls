@@ -72,7 +72,7 @@ body { background:#fff; font-family:'Noto Sans Arabic',sans-serif; font-size:7pt
 .head { text-align:right; }
 .line { position:relative; height:1.4pt; margin-top:2pt; background:#0F2E6B; opacity:.9; }
 .line::after { content:''; position:absolute; right:0; top:-2.2pt; width:5pt; height:5.6pt;
-               background:#3C74D6; }
+               background:#7A62B3; }
 .body { display:flex; flex-direction:column; gap:3pt; margin-top:3.5pt; }
 .blk { margin:0; }
 
@@ -86,7 +86,7 @@ ul.b li::before { content:'-'; position:absolute; right:-10pt; top:0; color:#0F2
 .kv .t { flex:0 0 auto; background:#fff; border:0.5pt solid #DCD3C0; border-radius:3pt;
          color:#7A62B3; font-weight:700; padding:0 5pt; }
 .kv .d { flex:1 1 auto; }
-.kv .d::before { content:'◀'; color:#1B4BD8; font-size:5.5pt; margin-left:3pt; vertical-align:1pt; }
+.kv .d::before { content:'◀'; color:#7A62B3; font-size:5.5pt; margin-left:3pt; vertical-align:1pt; }
 
 table.tb { width:100%; border-collapse:separate; border-spacing:0 1pt; margin:0; }
 table.tb thead th { background:#0F2E6B; color:#fff; border:0.5pt solid #0F2E6B; font-weight:700; font-size:7pt;
@@ -179,10 +179,8 @@ body, .out .lbl { font-family:'Noto Sans Arabic',sans-serif !important; }
 """
 
 DECO = """<svg class="deco" width="595" height="842" viewBox="0 0 595 842" xmlns="http://www.w3.org/2000/svg">
-<path d="M0,52 L595,52 L595,0 L0,0 Z" fill="#F2E3D4"/>
-<path d="M0,52 C150,52 210,96 360,96 C470,96 540,78 595,62 L595,52 Z" fill="#EFE0CF" opacity="0.85"/>
-<circle cx="46" cy="742" r="132" fill="#F1E4D2" opacity="0.55"/>
-<circle cx="572" cy="300" r="118" fill="#F5EDDF" opacity="0.55"/>
+<rect x="589" y="52" width="6" height="764" fill="#7A62B3" opacity="0.55"/>
+<rect x="585" y="64" width="4" height="146" fill="#7A62B3" opacity="0.45"/>
 </svg>"""
 
 AR_DIGITS = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
