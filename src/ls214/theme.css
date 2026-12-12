@@ -1,0 +1,53 @@
+/* LS214 theme: fixed 7pt body, faithful LS211 furniture */
+:root{
+  --paper:#FDF7EE;
+  --card:#F3E7D6;
+  --card-line:#E2D3BC;
+  --card2:#FEFBF6;
+  --band:#E7EEFB;
+  --band-line:#B9CBEC;
+  --soft:#EBDCC8;
+  --soft2:#F6EADB;
+}
+/* section title bar centered like the reference */
+.h1{align-self:center;justify-content:center}
+.h1 .bar{font-size:26px;padding:7px 30px 9px}
+.h1+.hair{height:2px;background:var(--deep);width:46%;margin:2px auto 0;border-radius:2px}
+.h2{justify-content:flex-start}
+/* body typography: 14.1px -> 7pt on A4 */
+.lead{font-size:14.1px;line-height:1.72;text-align:right}
+.rule{font-size:14.1px;line-height:1.72}
+.box{font-size:14.1px;line-height:1.72}
+.rt .v span{font-size:13.6px;line-height:1.45}
+.rt .k{font-size:13.4px}
+.pills .p{font-size:13.4px}
+.trap>div{font-size:13.4px}
+.chip b{font-size:13px}
+.chip span{font-size:12px}
+
+/* badge + furniture fixes */
+.blob1{background:#F4E4D2;opacity:.95}
+.blob2{background:#EFDFC9;opacity:.85}
+.blob3{background:#F7EBDD;opacity:.9}
+.mk{position:absolute;left:26px;top:22px;z-index:9;background:var(--deep);border-radius:10px;
+    padding:9px 20px 10px;text-align:center;box-shadow:0 3px 0 rgba(15,46,107,.13)}
+.mk .a{font-family:'Noto Sans Arabic',sans-serif;font-weight:900;font-size:20px;color:#fff;line-height:1.15}
+.mk .b{font-family:'Noto Sans Arabic',sans-serif;font-weight:600;font-size:11.5px;color:#BFD0F8;margin-top:1px}
+.h1+.hair{height:3px;background:var(--deep);width:300px;margin:0 auto;border-radius:2px;opacity:.95}
+.h2{margin-top:2px}
+.rt.head .k{display:none}
+.rt.head .v{grid-template-columns:1fr;background:var(--deep);border-radius:11px}
+
+/* ---- unify every content text run at 14.1px = 7.0pt on A4 ---- */
+.lead,.rule,.box,.dash,.opt,.ans,.why,.chip span,.chip b,.pills .p,
+.rt .v span,.rt .k,.trap>div,.qh .t,.gp,.tf .b{font-size:14.1px !important;line-height:1.62 !important}
+.lead b,.body b,.rule b,.box b{font-size:14.1px !important}
+.h1 .bar{font-size:26px}
+.h2 .bar{font-size:17.5px}
+.rt .v span{text-align:right}
+.rt .k{font-size:14.1px !important}
+
+.pills{flex-wrap:wrap}
+
+/* 7pt floor: no text below 14.1px */
+.mk .b,.orn span,.box .lb,.foot .l{font-size:14.1px !important}
