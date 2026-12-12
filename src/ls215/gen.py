@@ -49,9 +49,10 @@ body { background:#fff; font-family:'Noto Sans Arabic',sans-serif; font-size:7pt
 .content { position:absolute; top:58pt; left:30pt; width:535pt; }
 .foot { position:absolute; bottom:0; left:0; width:595pt; height:26pt; background:#DDE8FC;
         display:flex; align-items:center; justify-content:space-between;
-        padding:0 16pt; font-size:7pt; color:#12336E; }
-.foot .fr { font-weight:700; }
-.foot .fl { font-weight:400; }
+        padding:0 20pt; font-size:7pt; color:#0F2E6B; border-top:0.5pt solid #B9CBEC; }
+.foot .fr { font-family:'Noto Kufi Arabic',sans-serif; font-weight:700; }
+.foot .fl { font-family:'Noto Kufi Arabic',sans-serif; font-weight:600; }
+.header-meta { position:absolute; top:13pt; right:20pt; z-index:5; color:#0F2E6B; font:700 7pt 'Noto Kufi Arabic',sans-serif; }
 
 .sec { margin:0 0 9pt 0; }
 .bar { display:inline-block; background:#0F2E6B; color:#fff; font-weight:700; font-size:7pt;
@@ -263,6 +264,7 @@ def page_html(body, lec_label, page_no, cover=False):
             f'<span class="fl">{lec_label} | صفحة {ar_num(page_no)}</span></div>')
     return (f'<div class="page">{DECO}<div class="cardbg"></div><div class="tab"></div>'
             f'<div class="badge"><b>الملخص</b><span>{lec_label}</span></div>'
+            f'<div class="header-meta">{CODE} · {SUBJ}</div>'
             f'<div class="content">{body}</div>{foot}</div>')
 
 def cover_html():
