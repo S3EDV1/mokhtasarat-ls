@@ -48,7 +48,7 @@ CSS = """
 @page { size: 595pt 842pt; margin: 0; }
 * { box-sizing: border-box; }
 html, body { margin:0; padding:0; }
-body { background:#fff; font-family:'Noto Naskh Arabic'; font-size:7.6pt; color:#20242B;
+body { background:#fff; font-family:'Noto Sans Arabic',sans-serif; font-size:7.6pt; color:#20242B;
        -webkit-font-smoothing:antialiased; }
 .page { position:relative; width:595pt; height:841.4pt; overflow:hidden;
         background:#FAFAF5; page-break-after:always; break-after:page; }
@@ -181,6 +181,10 @@ code.ic { font-family:'Liberation Mono'; font-size:7.6pt; background:#EFF3FB; bo
               line-height:1.25; white-space:normal; }
 .cv-footrule { position:absolute; top:791.4pt; left:36.3pt; width:61.5pt; height:2.8pt;
                background:rgba(29,78,215,.47); }
+/* Unified Arabic typography: Sans body, Kufi headings. */
+body, .out .lbl { font-family:'Noto Sans Arabic',sans-serif !important; }
+.bar, .sub, .cv-title { font-family:'Noto Kufi Arabic',sans-serif !important; }
+
 """
 
 DECO = """<svg class="deco" width="595" height="842" viewBox="0 0 595 842" xmlns="http://www.w3.org/2000/svg">
