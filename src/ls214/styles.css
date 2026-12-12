@@ -289,7 +289,7 @@ pre .n{color:var(--alert)}
 .foot .l b{font-family:'Noto Kufi Arabic',sans-serif!important;font-size:17px!important;font-weight:900!important}
 
 /* Grill-me decisions 8-14: white paper, quiet side rail, material accent and semantic callouts. */
-.pg{background:#fff}
+.pg{background:#fff;--accent:var(--material-accent);--acc2:var(--material-accent)}
 .edge{width:5px;background:var(--material-accent)}
 .blob1,.blob2,.blob3{display:none}
 .orn{opacity:.24}
