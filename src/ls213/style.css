@@ -247,7 +247,7 @@ html,body{background:#fff}
 .tab{left:30px;top:14px;background:#0F2E6B;border-radius:7px;padding:6px 16px 7px;box-shadow:none}
 .tab .a{font-size:15.3px;line-height:1.2}
 .tab .b{font-size:8.5px;color:#BFD0F8}
-.header-meta{position:absolute;top:22px;right:30px;z-index:7;color:#0F2E6B;
+.header-meta{position:absolute;top:26px;right:30px;z-index:7;color:#0F2E6B;
   font-family:'Noto Kufi Arabic',sans-serif;font-size:14.5px;font-weight:700}
 .foot{height:52px;background:#DDE8FC;border-top:1px solid #B9CBEC;
   padding:0 26px 0 30px;right:0}
