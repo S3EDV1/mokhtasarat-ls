@@ -37,14 +37,14 @@
 
 *{box-sizing:border-box;margin:0;padding:0}
 .pg{position:relative;width:1200px;height:1697px;background:var(--paper);overflow:hidden;
-  font-family:'Noto Naskh Arabic',serif;color:var(--ink)}
+  font-family:'Noto Sans Arabic',sans-serif;color:var(--ink)}
 /* yellow fore-edge */
 .edge{position:absolute;top:0;right:0;width:15px;height:100%;
   background:linear-gradient(90deg,var(--accent2-light),var(--accent) 55%,var(--alert));}
 /* arabesque margin band */
 .orn{position:absolute;top:100px;right:19px;width:44px;bottom:132px;overflow:hidden;opacity:.40;
   display:flex;flex-direction:column;align-items:center;gap:10px}
-.orn span{writing-mode:vertical-rl;font-family:'Noto Naskh Arabic',serif;font-size:12px;
+.orn span{writing-mode:vertical-rl;font-family:'Noto Sans Arabic',sans-serif;font-size:12px;
   color:var(--orn);letter-spacing:.05em}
 .orn i{display:block;width:7px;height:7px;border:1.2px solid var(--orn-l);border-radius:50%}
 /* soft blobs */
@@ -356,3 +356,7 @@ pre{font-size:14.9px}
 .ctitle .t{font-size:53.7px}
 .ctitle .s{font-size:17.1px}
 
+
+/* Unified Arabic typography: Sans body, Kufi headings. */
+.pg, .orn span, .cv .inc2 { font-family:'Noto Sans Arabic',sans-serif !important; }
+.tab .a, .h1 .bar, .h2 .bar, .h3, .tb .th, .rt.head .v span, .ctitle .t, .cband, .tgt, .tline .tt { font-family:'Noto Kufi Arabic',sans-serif !important; }
