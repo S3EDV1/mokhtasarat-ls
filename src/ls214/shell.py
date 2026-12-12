@@ -20,7 +20,7 @@ def page(body, foot_r, foot_l, tab_a="الملخص", tab_b="", gap=11):
         '<div class="blob1"></div><div class="blob2"></div><div class="blob3"></div>'
         + ORN +
         f'<div class="mk"><div class="a">{tab_a}</div><div class="b">{tab_b}</div></div>'
-        f'<div class="header-meta">LS214 · {foot_r}</div>'
+        f'<div class="header-meta">LS214 · {foot_r.split("•")[-1].strip()}</div>'
         f'<div class="in" id="fitw"><div id="fit" style="row-gap:{gap:.2f}px">{body}</div></div>'
         f'<div class="foot"><div class="r">{foot_r}</div><div class="l">{foot_l}</div></div>'
         '</div></div>'
@@ -102,7 +102,7 @@ def dash(t):
     return f'<div class="dash note">{t}</div>'
 
 
-def toc_page(entries, num, course=''):
+def toc_page(entries, num, course='', badge=None):
     import sys
     from pathlib import Path
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -113,7 +113,7 @@ def toc_page(entries, num, course=''):
     # grow the cards so the index page does not end in a blank band
     n = len(lec) + len(sec)
     ch = min(76, max(58, int((1606 - 231 - max(0, n - 2) * 7) / max(n, 1))))
-    return render_page(groups, course, course, page_number=num, card_height=ch)
+    return render_page(groups, badge or course, 'فهرس المحتويات', page_number=num, card_height=ch)
 
 
 def table(head, rows, kcol='', w='206px'):

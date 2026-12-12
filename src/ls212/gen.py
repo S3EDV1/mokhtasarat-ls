@@ -26,8 +26,24 @@ def wrap_latin(text):
             return s
         lead = s[:len(s) - len(s.lstrip())]
         trail = s[len(s.rstrip()):]
-        return f"{lead}<bdi>{core}</bdi>{trail}"
+        pre = ""
+        sep = ""
+        mm = re.match(r"^[.:;\u060c]+", core)
+        if mm and re.search(r"[A-Za-z]", core[mm.end():]):
+            pre = mm.group(0)
+            core = core[mm.end():].strip()
+            sep = " "
+        if not core:
+            return s
+        return f'{lead}{pre}{sep}<bdi dir="ltr" style="unicode-bidi:isolate">{core}</bdi>{trail}'
     return RUN.sub(rep, text)
+
+
+AR_DIG = re.compile("[\u0660-\u0669]+:?")
+
+
+def isolate_digits(html):
+    return AR_DIG.sub(lambda m: f'<span dir="rtl" style="unicode-bidi:isolate">{m.group(0)}</span>', html)
 
 def inline(t):
     t = esc(t)
@@ -40,7 +56,7 @@ def inline(t):
         else:
             out.append(f'<code class="ic">{part}</code>')
     t = "".join(out)
-    return t.replace("\x01", "<b>").replace("\x02", "</b>")
+    return isolate_digits(t).replace("\x01", "<b>").replace("\x02", "</b>")
 
 bdi = inline
 
@@ -273,7 +289,7 @@ def r_block(b, a0=0, a1=None):
                         for i, t in enumerate(seg))
         html_ = f'<div class="code">{inner}</div>'
         if a0 > 0:
-            html_ = '<div class="ccont">(تكملة)</div>' + html_
+            html_ = '<div class="ccont" dir="rtl">(تكملة)</div>' + html_
         if a1 > nl:
             if len(b) > 3 and b[3] and "side" in b[3] and a0 == 0:
                 return (f'<div class="codewrap"><div class="codewrap-code">{html_}</div>'
@@ -304,7 +320,7 @@ def r_block(b, a0=0, a1=None):
 
 def r_section(sec, cont=False, parts=None, idx=0):
     """parts: list of (block_idx, a0, a1) to render; None = whole section"""
-    title = sec["title"] + (" (تكليعة)" if False else (" (تكملة)" if cont else ""))
+    title = sec["title"] + (" \u200f(تكملة)\u200f" if cont else "")
     if parts is None:
         parts = [(i, 0, atoms_of(b)) for i, b in enumerate(sec["blocks"])]
     blocks = "".join(

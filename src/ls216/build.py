@@ -63,7 +63,7 @@ PANEL = "#F4F1EA"
 BAND = "#F2E3D4"
 FOOT = "#DDE8FC"
 
-COURSE = "دراسات اقتصادية بالإنجليزي"
+COURSE = "دراسات اقتصادية باللغة الإنجليزية"
 CODE = "LS216"
 
 AR_NUM = {1: "١", 2: "٢", 3: "٣", 4: "٤", 5: "٥", 6: "٦", 7: "٧"}
@@ -161,6 +161,9 @@ body, .railtxt {{ font-family:'Noto Sans Arabic',sans-serif !important; }}
 .note.eq{{background:#F2F6FC;border:0.5pt solid #DCD3C0;border-right:2pt solid #2D8490;text-align:center;direction:ltr;unicode-bidi:plaintext;font-family:'Liberation Serif',serif;font-weight:600}}
 .formula-inline,.math-inline{{direction:ltr;unicode-bidi:isolate;font-family:'Liberation Serif',serif;font-weight:600;color:#0F2E6B}}
 .eqn{{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:'Liberation Serif',serif;font-weight:600;color:#0F2E6B}}
+bdi[dir="ltr"]{{direction:ltr;unicode-bidi:isolate;font-family:'Liberation Serif',serif}}
+bdi.en-nowrap{{white-space:nowrap}}
+.en,.ten,.ten-def,td.en{{direction:ltr;unicode-bidi:isolate}}
 
 """
 
@@ -179,7 +182,49 @@ def esc(s):
     return EQ_RE.sub(_eq, s)
 
 
-def render_block(b):
+_TOK = re.compile(
+    r"\([ \t]*(?:[A-Za-z0-9\u20ac$\u00a3][A-Za-z0-9 \t.,'\u2019\-\u2013/&%\u20ac$\u00a3]*)[ \t]*\)"
+    r"|[A-Za-z][A-Za-z0-9]*(?:[ \t.:;'\u2019\-\u2013/&]*[A-Za-z0-9]+)*"
+    r"|[\u20ac$\u00a3]?\d[\d,.]*%?")
+_SKIPBLK = re.compile(r"(<(?:style|script|pre|code)\b[^>]*>.*?</(?:style|script|pre|code)>)", re.S)
+
+
+def _iso_text(t):
+    if not t.strip():
+        return t
+    items = []
+
+    def stash(m):
+        s0 = m.group(0)
+        words = s0.split()
+        cls = ' class="en-nowrap"' if (len(words) <= 3 and len(s0) <= 30) else ""
+        items.append(f'<bdi dir="ltr"{cls}>{s0}</bdi>')
+        return "\x00%d\x00" % (len(items) - 1)
+
+    t2 = _TOK.sub(stash, t)
+    # لا تترك المصطلح الإنجليزي القصير وحده في بداية/نهاية سطر: الصقه بالكلمة العربية اللي قبله
+    def glue(m):
+        i = int(m.group(1))
+        if 'en-nowrap' in items[i]:
+            return "\u00a0\x00%d\x00" % i
+        return m.group(0)
+    t2 = re.sub(r"(?<=[\u0600-\u06FF])\s+\x00(\d+)\x00", lambda m: glue(m), t2)
+    return re.sub(r"\x00(\d+)\x00", lambda m: items[int(m.group(1))], t2)
+
+
+def iso(html):
+    """يعزل المصطلح الإنجليزي (والأرقام) عن النص العربي باتجاه LTR."""
+    out = []
+    for i, chunk in enumerate(_SKIPBLK.split(html)):
+        if i % 2:
+            out.append(chunk)
+            continue
+        for j, piece in enumerate(re.split(r"(<[^>]*>)", chunk)):
+            out.append(piece if j % 2 else _iso_text(piece))
+    return "".join(out)
+
+
+def _render_block(b):
     t = b["t"]
     if t == "sec":
         return f'<div class="secwrap"><span class="sec">{esc(b["text"])}</span></div>'
@@ -228,6 +273,10 @@ def render_block(b):
         mark = "" if b.get("eq") else "\u200f"
         return f'<div class="{cls}" dir="{direction}">{mark}{esc(b["text"])}</div>'
     raise ValueError(t)
+
+
+def render_block(b):
+    return iso(_render_block(b))
 
 
 def measure(blocks):
@@ -288,13 +337,28 @@ def paginate(blocks):
     H = H[:-1]
     avail = (297 - 21.6 - 11.4 - 1.8) * PX_MM
 
+    # كل شريط "تكملة" ممكن يطلع في صفحة: ارتفاعه بيتغير حسب عدد سطور عنوانه،
+    # فبنقيس كل واحد منهم بدل ما نفترض ارتفاع ثابت (الافتراض ده هو اللي كان
+    # بيخلي جدول آخر الصفحة يتقطع).
+    _keys, _bars = [], []
+    for _lec in sorted({LEC[j] for j in range(len(blocks))}):
+        _subs = [None] + [b["text"] for j, b in enumerate(blocks)
+                          if b["t"] == "pill" and LEC[j] == _lec]
+        for _sub in _subs:
+            _keys.append((_lec, _sub or ""))
+            _bars.append(synth_bar(_lec, _sub))
+    BAR_H = dict(zip(_keys, measure(_bars)))
+
+    def bar_h(lec, sub):
+        return BAR_H.get((lec, sub or ""), SEC_H)
+
     pages, cur, i = [], None, 0
     while i < len(blocks):
         b, h = blocks[i], H[i]
         if cur is None:
             cur = {"items": [], "used": 0.0, "lec": LEC[i], "synth": b["t"] != "sec", "sub": None}
             if cur["synth"]:
-                cur["used"] = SEC_H
+                cur["used"] = bar_h(LEC[i], b["text"] if b["t"] == "pill" else None)
             if b["t"] == "pill":
                 cur["sub"] = b["text"]
                 i += 1
@@ -330,6 +394,38 @@ def paginate(blocks):
             pages[-2]["used"] -= H[i]
             pages[-1]["items"].insert(0, i)
             pages[-1]["used"] += H[i]
+
+    # إعادة حساب ارتفاع كل صفحة من البلوكات الفعلية + شريطها، ودفع أي بلوك
+    # زايد للصفحة اللي بعدها بدل ما يتقطع عند حد الصفحة.
+    def recompute():
+        for pg in pages:
+            first = blocks[pg["items"][0]] if pg["items"] else None
+            pg["sub"] = first["text"] if first is not None and first["t"] == "pill" else None
+            pg["used"] = sum(H[j] for j in pg["items"])
+            if pg["synth"]:
+                pg["used"] += bar_h(pg["lec"], pg["sub"])
+
+    recompute()
+    guard = 0
+    while True:
+        over = next((p for p, pg in enumerate(pages) if pg["used"] > avail + 0.5), None)
+        if over is None:
+            break
+        guard += 1
+        if guard > 200:
+            raise SystemExit("build stopped: could not fit the blocks into pages")
+        pg = pages[over]
+        move = [pg["items"].pop()]
+        while pg["items"] and blocks[move[-1]]["t"] == "pill":
+            move.insert(0, pg["items"].pop())
+        if not pg["items"]:
+            raise SystemExit("build stopped: a single block is taller than a page: "
+                             f"{blocks[move[0]].get('t')} lec={blocks[move[0]].get('lec')}")
+        if over + 1 == len(pages):
+            pages.append({"items": [], "used": 0.0, "lec": LEC[move[0]], "synth": True, "sub": None})
+        for k in move:
+            pages[over + 1]["items"].insert(0, k)
+        recompute()
 
     return pages, avail
 
@@ -376,8 +472,8 @@ def main():
         for lecture in lecs:
             rng.setdefault(lecture, physical_page)
     toc_rows = [(i, sub_title(lecture), rng[lecture]) for i, lecture in enumerate(sorted(rng), 1)]
-    html.append(render_page([("المحاضرات", toc_rows)], f"{CODE} · {COURSE}",
-                            f"{COURSE} · {CODE}", page_number=2, card_height=104, gap=34))
+    html.append(iso(render_page([("المحاضرات", toc_rows)], f"{CODE} · {COURSE}",
+                                f"{COURSE} · {CODE}", page_number=2, card_height=104, gap=34)))
     for pno, pg in enumerate(pages, start=3):
         lec = pg["lec"]
         parts = []

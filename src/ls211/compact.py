@@ -57,6 +57,13 @@ def capture(layout, funcs):
 def partitions(blocks):
     """Minimize page count, then balance clear space, preferring section breaks."""
     n=len(blocks)
+    def kept_after_head(j):
+        """Height of the content that follows the last heading inside the group."""
+        k=j-1; content=0.0
+        while k>=0 and blocks[k].name!='head':
+            content+=blocks[k].height+(blocks[k].after if k>0 else 0)
+            k-=1
+        return (k>=0, content)
     def can_break(j):
         if j==n: return True
         if blocks[j-1].name=='head' or blocks[j].name in ('txt'): return False
@@ -75,6 +82,8 @@ def partitions(blocks):
             gap=BODY-filled
             # A paragraph or table may continue a section, but prefer new headings.
             penalty=0 if j==n or blocks[j].name=="head" else 300
+            has_head,content=kept_after_head(j)
+            if j!=n and has_head and content<46: penalty+=10**6  # avoid stranding a heading
             candidate=(rest+1,cost+gap**4/10000+penalty,(j,)+path)
             if candidate<best: best=candidate
         return best
@@ -112,10 +121,7 @@ def reflow(layout, funcs):
     groups=partitions(blocks[:practical])+partitions(blocks[practical:])
     # Balance the LS211 boundary between the first two practical sections only.
     # The opening of Query fits on page 15 with its first two paragraphs.
-    left, right = groups[12:14]
-    if right[0].args[0] != 'سكشن 2: الاستعلام (Query)' or [b.name for b in right[:4]] != ['head','head','para','para']:
-        raise ValueError('The page 15/16 boundary changed; review the local reflow')
-    groups[12:14] = [left+right[:4], right[4:]]
+    # The general reflow already keeps the Query opening with its first content block.
     first_pages={}
     for i,group in enumerate(groups,2):
         labels=list(dict.fromkeys(b.label for b in group))
@@ -136,7 +142,7 @@ def reflow(layout, funcs):
             else: yparam=y
             layout[b.name](p,yparam,*args,**b.kwargs)
             y+=b.height+b.after
-            if b is not group[-1]: y+={15:6}.get(i,0)
+
         print(f'Reflowed {i}: {[b.original_page for b in (group[0],group[-1])]}, body ends at {y-group[-1].after:.1f} pt')
     scratch.close();layout['table']=original_table
     return first_pages

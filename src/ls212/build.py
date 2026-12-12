@@ -9,6 +9,26 @@ from gen import (r_section, page_html, cover_html, doc, measure, paginate,
 from content_a import PART_A
 from content_b import PART_B
 
+# نفس شريط الهيدر والفوتر بتاع صفحات المتن، عشان صفحة الفهرس تبقى بنفس الإطار
+TOC_SKIN = """
+.toc-c .page{background:linear-gradient(#F2E3D3 0 108px, #fff 108px);padding:0 58px 96px;}
+.toc-c .head{position:relative;height:206px;margin:0;}
+.toc-c .hd-badge{position:absolute;left:-16px;top:19px;width:166px;height:74px;background:#0F2E6B;
+  color:#fff;border-radius:5px;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:2px;}
+.toc-c .hd-badge b{font-size:23px;font-weight:800;line-height:1.15;}
+.toc-c .hd-badge span{font-size:17px;font-weight:700;line-height:1.2;}
+.toc-c .hd-subj{position:absolute;right:-24px;top:26px;font-size:18px;font-weight:800;color:#0F2E6B;}
+.toc-c .titlebar-wrap{position:absolute;left:14px;top:154px;width:22px;height:52px;background:#F2E3D3;}
+.toc-c .titlebar{position:absolute;left:36px;top:154px;width:1057px;height:52px;background:#0F2E6B;
+  color:#fff;font-size:27px;font-weight:800;display:flex;align-items:center;justify-content:flex-start;
+  padding:0 22px;border-radius:2px;}
+.toc-c .foot{position:absolute;bottom:0;left:0;right:0;height:54px;background:#DDE8FC;
+  border-top:1.04px solid #B9CBEC;display:flex;align-items:center;justify-content:space-between;
+  padding:0 42px;font-family:'Noto Kufi Arabic',sans-serif;font-size:15px;color:#0F2E6B;}
+.toc-c .foot span:first-child{font-weight:700;}
+"""
+
 SECTIONS = PART_A + PART_B
 
 def label_of(sec):
@@ -59,7 +79,18 @@ def main():
         target = lectures if name.startswith('محاضرة') else sections
         target.append((len(target) + 1, title_text, physical_page))
     toc_html = render_page([('المحاضرات', lectures), ('السكاشن', sections)],
-                           'LS212 · البرمجة الهيكلية المتقدمة', 'البرمجة الهيكلية المتقدمة · LS212', page_number=2, card_height=110)
+                           'LS212 · البرمجة الهيكلية المتقدمة', 'LS212 · البرمجة الهيكلية المتقدمة',
+                           page_number='فهرس المحتويات | صفحة 2', card_height=110)
+    # نفس بنية هيدر فهرس LS211: بادج «الملخص / فهرس المحتويات» شمال، اسم المادة يمين، وشريط عنوان أزرق تحته
+    old_head = ('<div class="head"><div class="title">فهرس المحتويات</div>'
+                '<div class="badge">LS212 · البرمجة الهيكلية المتقدمة</div></div>')
+    new_head = ('<div class="head">'
+                '<div class="hd-badge"><b>الملخص</b><span>فهرس المحتويات</span></div>'
+                '<div class="hd-subj">LS212 · البرمجة الهيكلية المتقدمة</div>'
+                '<div class="titlebar-wrap"></div><div class="titlebar">فهرس المحتويات</div>'
+                '</div>')
+    assert old_head in toc_html, toc_html[:400]
+    toc_html = toc_html.replace(old_head, new_head)
     main_html = doc(page_html(cover_html(), '', 0, cover=True) + ''.join(body_pages))
     path = f"{OUT}/ls212.html"
     open(path, "w", encoding="utf-8").write(main_html)
@@ -74,7 +105,7 @@ def main():
     toc_path = f"{OUT}/_ls212_toc.html"
     open(toc_path, "w", encoding="utf-8").write(
         '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>'
-        + TOC_CSS + '</style></head><body>' + toc_html + '</body></html>')
+        + TOC_CSS + TOC_SKIN + '</style></head><body>' + toc_html + '</body></html>')
     toc_pdf = f"{OUT}/_ls212_toc.pdf"
     rt = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
                          "--no-pdf-header-footer", "--run-all-compositor-stages-before-draw",

@@ -30,14 +30,14 @@ for name, bs in PARTS:
         blocks.append(b)
         labels.append(name)
 
-COURSE = 'LS214 • إدارة الإنتاج (I)'
+COURSE = 'LS214 • إدارة الإنتاج (١)'
 
 
 def _run(toc=None, render=True, extra_offset=0):
     return build.build(
         blocks, '/downloads/kit214/ls214.pdf', 'LS214 - إدارة الإنتاج', COURSE,
         {i: labels[i] for i in range(len(blocks))},
-        cover_html=cover.cover(code='LS214', title='إدارة الإنتاج', sub='إدارة الإنتاج'),
+        cover_html=cover.cover(code='LS214', title='إدارة الإنتاج', sub='إدارة الإنتاج (١)'),
         toc=toc, render=render, extra_offset=extra_offset)
 
 

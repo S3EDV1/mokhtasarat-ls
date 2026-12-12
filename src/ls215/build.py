@@ -2,7 +2,7 @@
 import json, os, subprocess, sys, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from toc_c import CSS as TOC_CSS, render_page
+import toc_page  # noqa: E402
 
 from gen import (r_section, page_html, cover_html, doc, measure, paginate,
                  block_height, CONTENT_H, H, ar_num, CHROME, OUT, GAP_BLK, SEC_GAP)
@@ -15,7 +15,7 @@ SECTIONS = PART_A + PART_B + PART_C
 def label_of(sec):
     return sec.get("label") or f"محاضرة {ar_num(sec['lec'])}"
 
-TOC_CARD, TOC_GAP = 140, 14
+TOC_CARD, TOC_GAP = 146, 10
 
 def main():
     meas = measure(SECTIONS)
@@ -78,17 +78,9 @@ def main():
         target.append((len(target) + 1, title_text, physical_page))
     # LS215 has a short index (9 lectures, no sections): stretch the cards so the
     # index page fills like every other page instead of leaving half of it blank.
-    toc_gap, toc_card = TOC_GAP, TOC_CARD
-    toc_html = render_page([('المحاضرات', lectures), ('السكاشن', sections)],
-                           'LS215 · القانون التجاري', 'القانون التجاري · LS215', page_number=2,
-                           card_height=toc_card, gap=toc_gap)
+    toc_html = toc_page.page_html(lectures, sections, page_html)
     html = doc(page_html(cover_html(), '', 0, cover=True) + toc_html + ''.join(body_pages))
-    EXTRA = (".toc-c .page{width:1240px!important;height:1754px!important;"
-         "padding:52px 58px 96px!important;overflow:hidden!important;position:relative!important}"
-         ".toc-c .badge{position:static!important;width:auto!important;top:auto!important;left:auto!important}"
-         ".toc-c .scaler{transform:none!important;zoom:0.6403!important;"
-         "width:1240px!important;height:1754px!important;position:absolute!important;top:0!important;right:0!important}")
-    html = html.replace('</style>', TOC_CSS + EXTRA + '</style>', 1)
+    html = html.replace('</style>', toc_page.CSS + '</style>', 1)
     path = f"{OUT}/ls215.html"
     open(path, "w", encoding="utf-8").write(html)
     pdf = f"{OUT}/LS215.pdf"

@@ -99,7 +99,7 @@
 .lead b,.body b{font-family:'Noto Sans Arabic',sans-serif;font-weight:800;font-size:14.5px;color:var(--deep2)}
 .pen{display:inline-block;width:13px;height:13px;vertical-align:-2px;margin-left:4px}
 /* red dashed rule box */
-.dash{border:2px dashed var(--alert);border-radius:14px;padding:11px 20px;text-align:center;
+.dash{border:2px dashed var(--alert);border-radius:14px;padding:15px 20px;text-align:center;
   color:var(--alert);font-size:15px;line-height:1.85}
 .dash b{font-family:'Noto Sans Arabic',sans-serif;font-weight:800;font-size:13.5px}
 /* pale-yellow pills row */
@@ -162,7 +162,7 @@ pre .n{color:var(--alert)}
 .trap .w .m{color:var(--muted3)}
 .trap .c .m{color:var(--accent)}
 /* cream box */
-.box{background:var(--card);border-radius:14px;padding:11px 18px;font-size:15px;line-height:1.85;
+.box{background:var(--card);border-radius:14px;padding:15px 22px;font-size:15px;line-height:1.85;
   text-align:justify}
 .box .lb{font-family:'Noto Sans Arabic',sans-serif;font-weight:800;font-size:13px;color:var(--accent)}
 /* questions */
@@ -307,17 +307,29 @@ pre .n{color:var(--alert)}
 .formula,.equation,.math-block,.eq{direction:ltr;unicode-bidi:plaintext;text-align:center;font-family:'Liberation Serif',serif;font-weight:600;background:#F2F6FC;border:1px solid #DCD3C0;border-right:3px solid var(--material-accent);border-radius:4px;padding:7px 10px;line-height:1.55}
 .formula-inline,.math-inline{direction:ltr;unicode-bidi:isolate;font-family:'Liberation Serif',serif;font-weight:600;color:var(--deep)}
 
+/* isolated Latin runs inside Arabic text (LS213 rule) */
+.en{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+
 
 *{margin:0;padding:0;box-sizing:border-box}
 @page{size:A4;margin:0}
 .toc-c{width:794px;height:1122px;page-break-after:always;break-after:page;overflow:hidden;position:relative;background:#fff;color:#1B3A6B;direction:rtl;font-family:'Noto Kufi Arabic',sans-serif}
 .toc-c .scaler{width:1240px;height:1754px;transform:scale(.6403);transform-origin:top right;position:absolute;top:0;right:0}
-.toc-c .page{width:1240px;height:1754px;padding:52px 58px 96px;position:relative;overflow:hidden}
-.toc-c .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
-.toc-c .title{font-size:48px;font-weight:700}
-.toc-c .badge{background:#1B3A6B;color:#fff;border-radius:16px;padding:12px 26px;font-size:22px}
-.toc-c .grp{background:#1B3A6B;color:#fff;font-size:25px;font-weight:700;border-radius:12px;padding:9px 24px;display:inline-block;margin:14px 0 10px}
-.toc-c .foot{position:absolute;bottom:0;left:0;right:0;height:64px;background:#E8EFFB;display:flex;align-items:center;justify-content:space-between;padding:0 58px;font-size:20px}
+.toc-c .page{width:1240px;height:1754px;position:relative;overflow:hidden}
+/* running header strip, same height as the body pages */
+.toc-c .hstrip{position:absolute;left:0;top:0;right:0;height:108px;background:#F2E3D3}
+.toc-c .mk{position:absolute;left:30px;top:27px;background:#0F2E6B;border-radius:8px;padding:3px 12px 4px;
+  text-align:center;box-shadow:0 3px 0 rgba(15,46,107,.13);z-index:6}
+.toc-c .mk .a{display:block;font-family:'Noto Sans Arabic',sans-serif;font-weight:900;font-size:17px;color:#fff;line-height:1.15}
+.toc-c .mk .b{display:block;font-family:'Noto Sans Arabic',sans-serif;font-weight:600;font-size:9.5px;color:#BFD0F8;margin-top:1px}
+.toc-c .hmeta{position:absolute;top:26px;right:30px;font-family:'Noto Sans Arabic',sans-serif;font-weight:700;
+  font-size:19px;color:#0F2E6B}
+.toc-c .tbar{position:absolute;left:40px;top:168px;width:1159px;height:73px;background:#0F2E6B;
+  border-radius:10px;display:flex;align-items:center;padding:0 50px}
+.toc-c .tbar span{font-family:'Noto Sans Arabic',sans-serif;font-weight:900;font-size:40px;color:#fff}
+.toc-c .body{position:absolute;left:58px;right:58px;top:300px}
+.toc-c .grp{background:#1B3A6B;color:#fff;font-size:25px;font-weight:700;border-radius:12px;padding:9px 24px;display:inline-block;margin:10px 0 10px}
+.toc-c .foot{position:absolute;bottom:0;left:0;right:0;height:64px;background:#E8EFFB;display:flex;align-items:center;justify-content:space-between;padding:0 58px;font-size:20px;font-weight:700;color:#0F2E6B}
 .toc-c .cards{display:flex;flex-direction:column;gap:var(--gap,7px)}
 .toc-c .rc{display:flex;align-items:center;gap:16px;background:#F7FAFF;border:2px solid #E1E9F4;border-radius:16px;height:var(--ch,58px);padding:0 16px}
 .toc-c .strip{width:11px;height:calc(var(--ch,58px) - 14px);border-radius:6px;flex:0 0 11px}
@@ -389,4 +401,4 @@ pre .n{color:var(--alert)}
 
 </style>
 </head>
-<body><div class="toc-c" style="--ch:76px;--gap:7px"><div class="scaler"><div class="page"><div class="head"><div class="title">فهرس المحتويات</div><div class="badge">LS214 • إدارة الإنتاج (I)</div></div><div class="grp">المحاضرات</div><div class="cards"><div class="rc"><span class="strip navy"></span><span class="nm">١</span><span class="t">مدخل إلى إدارة الإنتاج والعمليات</span><span class="pbadge">٣</span></div><div class="rc"><span class="strip peach"></span><span class="nm">٢</span><span class="t">الدور الاستراتيجي لوظيفة الإنتاج</span><span class="pbadge">٧</span></div><div class="rc"><span class="strip navy"></span><span class="nm">٣</span><span class="t">تصميم وتطوير المنتجات وتحديد المزيج الإنتاجي</span><span class="pbadge">٩</span></div><div class="rc"><span class="strip peach"></span><span class="nm">٤</span><span class="t">اختيار الموقع</span><span class="pbadge">١٢</span></div><div class="rc"><span class="strip navy"></span><span class="nm">٥</span><span class="t">الإنتاجية</span><span class="pbadge">١٥</span></div><div class="rc"><span class="strip peach"></span><span class="nm">٦</span><span class="t">التنبؤ بالطلب</span><span class="pbadge">١٩</span></div><div class="rc"><span class="strip navy"></span><span class="nm">٧</span><span class="t">التخطيط الداخلي للمصنع</span><span class="pbadge">٢٣</span></div></div><div class="grp">السكاشن</div><div class="cards"><div class="rc"><span class="strip navy"></span><span class="nm">١</span><span class="t">مراجعة مفاهيم المحاضرة ١</span><span class="pbadge">٢٦</span></div><div class="rc"><span class="strip peach"></span><span class="nm">٢</span><span class="t">نقط مهمة من المحاضرة ١</span><span class="pbadge">٢٧</span></div><div class="rc"><span class="strip navy"></span><span class="nm">٣</span><span class="t">مراجعة مفاهيم المحاضرة ٢</span><span class="pbadge">٢٨</span></div><div class="rc"><span class="strip peach"></span><span class="nm">٤</span><span class="t">نقط مهمة من المحاضرة ٢</span><span class="pbadge">٢٩</span></div><div class="rc"><span class="strip navy"></span><span class="nm">٥</span><span class="t">مراجعة مفاهيم المحاضرة ٣</span><span class="pbadge">٣٠</span></div><div class="rc"><span class="strip peach"></span><span class="nm">٦</span><span class="t">مراجعة مفاهيم المحاضرة ٥</span><span class="pbadge">٣١</span></div><div class="rc"><span class="strip navy"></span><span class="nm">٧</span><span class="t">نقط مهمة في الإنتاجية</span><span class="pbadge">٣٣</span></div><div class="rc"><span class="strip peach"></span><span class="nm">٨</span><span class="t">مراجعة مفاهيم المحاضرة ٦</span><span class="pbadge">٣٣</span></div><div class="rc"><span class="strip navy"></span><span class="nm">٩</span><span class="t">مراجعة مفاهيم المحاضرة ٧</span><span class="pbadge">٣٥</span></div></div><div class="foot"><span>LS214 • إدارة الإنتاج (I)</span><span>٢</span></div></div></div></div></body></html>
+<body><div class="toc-c" style="--ch:69px;--gap:7px"><div class="scaler"><div class="page"><div class="hstrip"></div><div class="mk"><span class="a">الملخص</span><span class="b">فهرس المحتويات</span></div><div class="hmeta">LS214 • إدارة الإنتاج (١)</div><div class="tbar"><span>فهرس المحتويات</span></div><div class="body"><div class="grp">المحاضرات</div><div class="cards"><div class="rc"><span class="strip navy"></span><span class="nm">١</span><span class="t">مدخل إلى إدارة الإنتاج والعمليات</span><span class="pbadge">٣</span></div><div class="rc"><span class="strip peach"></span><span class="nm">٢</span><span class="t">الدور الاستراتيجي لوظيفة الإنتاج</span><span class="pbadge">٧</span></div><div class="rc"><span class="strip navy"></span><span class="nm">٣</span><span class="t">تصميم وتطوير المنتجات وتحديد المزيج الإنتاجي</span><span class="pbadge">٩</span></div><div class="rc"><span class="strip peach"></span><span class="nm">٤</span><span class="t">اختيار الموقع</span><span class="pbadge">١٢</span></div><div class="rc"><span class="strip navy"></span><span class="nm">٥</span><span class="t">الإنتاجية</span><span class="pbadge">١٥</span></div><div class="rc"><span class="strip peach"></span><span class="nm">٦</span><span class="t">التنبؤ بالطلب</span><span class="pbadge">١٩</span></div><div class="rc"><span class="strip navy"></span><span class="nm">٧</span><span class="t">التخطيط الداخلي للمصنع</span><span class="pbadge">٢٤</span></div></div><div class="grp">السكاشن</div><div class="cards"><div class="rc"><span class="strip navy"></span><span class="nm">١</span><span class="t">مراجعة مفاهيم المحاضرة ١</span><span class="pbadge">٢٦</span></div><div class="rc"><span class="strip peach"></span><span class="nm">٢</span><span class="t">نقط مهمة من المحاضرة ١</span><span class="pbadge">٢٨</span></div><div class="rc"><span class="strip navy"></span><span class="nm">٣</span><span class="t">مراجعة مفاهيم المحاضرة ٢</span><span class="pbadge">٢٨</span></div><div class="rc"><span class="strip peach"></span><span class="nm">٤</span><span class="t">نقط مهمة من المحاضرة ٢</span><span class="pbadge">٣٠</span></div><div class="rc"><span class="strip navy"></span><span class="nm">٥</span><span class="t">مراجعة مفاهيم المحاضرة ٣</span><span class="pbadge">٣١</span></div><div class="rc"><span class="strip peach"></span><span class="nm">٦</span><span class="t">مراجعة مفاهيم المحاضرة ٥</span><span class="pbadge">٣٢</span></div><div class="rc"><span class="strip navy"></span><span class="nm">٧</span><span class="t">نقط مهمة في الإنتاجية</span><span class="pbadge">٣٣</span></div><div class="rc"><span class="strip peach"></span><span class="nm">٨</span><span class="t">مراجعة مفاهيم المحاضرة ٦</span><span class="pbadge">٣٤</span></div><div class="rc"><span class="strip navy"></span><span class="nm">٩</span><span class="t">مراجعة مفاهيم المحاضرة ٧</span><span class="pbadge">٣٥</span></div></div></div><div class="foot"><span>فهرس المحتويات</span><span>صفحة ٢</span></div></div></div></div></body></html>

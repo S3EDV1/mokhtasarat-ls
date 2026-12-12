@@ -3,32 +3,74 @@ from pathlib import Path
 import pymupdf as f
 ROOT=Path(__file__).resolve().parent
 S=json.loads((ROOT/'spec/all.json').read_text(encoding='utf-8')); O=f.open(); R=f.Rect
-A=f.Archive(os.environ.get('NOTO_FONT_DIR','/usr/share/fonts/truetype/noto')); ARB='NotoSansArabic-Regular.ttf'; BOLD='NotoSansArabic-Bold.ttf'; BLACK='NotoSansArabic-Black.ttf'; KUF='NotoKufiArabic-Black.ttf';
-P=(1.0,1.0,1.0); N=(.060,.180,.420); Sand=(.95,.89,.83); foot=(.8667,.9098,.9882); blue=(.78,.83,.96); ink='152842'; TABLE_HEAD=(.060,.180,.420); TABLE_BODY=(.961,.945,.918); TABLE_BORDER=(.863,.827,.753); CELL_PAD=5; GAP_MAIN_BEFORE=2; GAP_BODY=8; num=str.maketrans('٠١٢٣٤٥٦٧٨٩','0123456789')
+A=f.Archive(os.environ.get('NOTO_FONT_DIR','/usr/share/fonts/truetype/noto'))
+try: A.add(os.path.join(os.path.dirname(os.environ.get('NOTO_FONT_DIR','/usr/share/fonts/truetype/noto')),'dejavu','DejaVuSans.ttf'),'DejaVuSans.ttf')
+except Exception: pass
+ARB='NotoSansArabic-Regular.ttf'; BOLD='NotoSansArabic-Bold.ttf'; BLACK='NotoSansArabic-Black.ttf'; KUF='NotoKufiArabic-Black.ttf';
+P=(1.0,1.0,1.0); N=(.060,.180,.420); Sand=(.95,.89,.83); foot=(.8667,.9098,.9882); blue=(.78,.83,.96); ink='152842'; TABLE_HEAD=(.060,.180,.420); TABLE_BODY=(.961,.945,.918); TABLE_BORDER=(.863,.827,.753); CELL_PAD=5; GAP_MAIN_BEFORE=2; GAP_BODY=8; num=str.maketrans('٠١٢٣٤٥٦٧٨٩','0123456789'); ARD=str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩')
 def rect(p,box,fill,stroke=None,width=.5):p.draw_rect(R(box),fill=fill,color=stroke,width=width)
-def txt(p,box,t,size=8,align='right',font=ARB,c=ink,rtl=True,markup=False):
+LATRUN=re.compile(r'[A-Za-z0-9&/\\+._\-:;<>=@()\[\]{}]+(?: [A-Za-z0-9&/\\+._\-:;<>=@()\[\]{}]+)*')
+ARABIC=re.compile('[\u0600-\u06ff]')
+def isolate(t):
+    """Keep a multi-word Latin term in one bidi run: its inner spaces never split it."""
+    if not ARABIC.search(t): return html.escape(t)
+    out=[]; last=0
+    for m in LATRUN.finditer(t):
+        s=m.group(0)
+        if ' ' not in s: continue
+        out.append(html.escape(t[last:m.start()]))
+        out.append(html.escape(s).replace(' ','\u00a0'))
+        last=m.end()
+    out.append(html.escape(t[last:]))
+    return ''.join(out)
+WAW=re.compile(r'(?<![\u0621-\u064a])\u0648(?=[A-Za-z])')
+def txt(p,box,t,size=8,align='right',font=ARB,c=ink,rtl=True,markup=False,keep=False,waw_font=None):
     if rtl: align={'left':'right','right':'left'}.get(align,align)
-    rr=R(box); direction='rtl' if rtl else 'ltr'; t=t if markup else html.escape(t.translate(num));
-    css=f'@font-face{{font-family:F;src:url({font})}} body,div{{font-family:F;direction:{direction};text-align:{align};font-size:{size}pt;color:#{c};margin:0;padding:0;line-height:1.24}}'
+    rr=R(box); direction='rtl' if rtl else 'ltr'
+    raw=t  # keep the digits exactly as the source has them (Arabic prose uses Arabic-Indic)
+    if rtl and not markup: raw=WAW.sub('\u0648 ',raw)
+    plain=raw if markup else html.escape(raw)
+    rich=plain if (markup or not rtl) else isolate(raw)
+    dot='@font-face{font-family:D;src:url(DejaVuSans.ttf)}' if '\u00b7' in t else ''
+    wf=(f'@font-face{{font-family:W;src:url({waw_font})}} .wf{{font-family:W}}' if waw_font else '')
+    if waw_font: rich=re.sub('(?<=\u0020)\u0648(?=\u0020)','<span class="wf">\u0648</span>',rich)
+    css=f'@font-face{{font-family:F;src:url({font})}} {dot} {wf} body,div{{font-family:F;direction:{direction};text-align:{align};font-size:{size}pt;color:#{c};margin:0;padding:0;line-height:1.24}} .dot{{font-family:D}}'
     if size < 7: raise ValueError(size)
-    a,sc=p.insert_htmlbox(rr,f'<div dir="{direction}">{t}</div>',css=css,archive=A,scale_low=1)
+    a,sc=p.insert_htmlbox(rr,f'<div dir="{direction}">{rich}</div>',css=css,archive=A,scale_low=1)
+    if (a<0 or sc<.999) and rich!=plain:
+        a,sc=p.insert_htmlbox(rr,f'<div dir="{direction}">{plain}</div>',css=css,archive=A,scale_low=1)
     if a<0 or sc<.999: raise ValueError((box,t,size,a,sc))
     return rr.height-a
 
-def frame(label,n,cold=False):
-    n += 1  # page 2 is reserved for the shared TOC-C page
-    p=O.new_page(width=595,height=842); rect(p,p.rect,P); rect(p,(589,52,595,816),(.235,.545,.839)); rect(p,(585,64,589,210),(.235,.545,.839)); rect(p,(0,0,595,52),(0.949,0.890,0.827)); rect(p,(0,816,595,842),(0.867,0.910,0.988))
-    rect(p,(20,9,100,45),(0.059,0.180,0.420));txt(p,(20,12,100,29),'الملخص',9,'center',KUF,'ffffff');txt(p,(20,29,100,42),label,7,'center',KUF,'ffffff');txt(p,(330,13,575,34),'LS211 | قواعد البيانات (1)',8,'right',KUF,'0F2E6B')
-    txt(p,(20,819,45,839),str(n).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩')),9,'center',KUF,'0F2E6B');txt(p,(52,819,245,839),label,7,'left',KUF,'0F2E6B')
-    txt(p,(330,819,575,839),'LS211 | قواعد البيانات (1)',7.5,'right',KUF,'0F2E6B')
+TITLE='LS211 <span class="dot">·</span> قواعد البيانات (١)'
+def chrome(p,label,n,fill_bg=True):
+    if fill_bg: rect(p,p.rect,P)
+    rect(p,(589,52,595,816),(.235,.545,.839)); rect(p,(585,64,589,210),(.235,.545,.839)); rect(p,(0,0,595,52),(0.949,0.890,0.827)); rect(p,(0,816,595,842),(0.867,0.910,0.988))
+    lbl=label.translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩'))
+    rect(p,(20,9,100,45),(0.059,0.180,0.420));txt(p,(20,12,100,29),'الملخص',9,'center',KUF,'ffffff');txt(p,(20,29,100,42),lbl,7,'center',KUF,'ffffff',keep=True);txt(p,(330,13,575,34),TITLE,8,'right',KUF,'0F2E6B',markup=True)
+    txt(p,(20,819,45,839),str(n).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩')),9,'center',KUF,'0F2E6B',keep=True);txt(p,(52,819,245,839),lbl,7,'left',KUF,'0F2E6B',keep=True)
+    txt(p,(330,819,575,839),TITLE,7.5,'right',KUF,'0F2E6B',markup=True)
     return p
 
+def frame(label,n,cold=False):
+    n += 1  # page 2 is reserved for the shared TOC-C page
+    p=O.new_page(width=595,height=842); chrome(p,label,n)
+    return p
+
+TECH=re.compile(r'[0-9A-Za-z][0-9A-Za-z._:/+\\-]*')
+def ard(t):
+    """Arabic-Indic digits for numbers in Arabic text; Latin tokens keep Latin digits."""
+    def f(m):
+        s=m.group(0)
+        return s if re.search('[A-Za-z:/]',s) else s.translate(ARD)
+    return TECH.sub(f,t)
 def head(p,y,t,main=False,cold=False):
+    if main and os.environ.get('DEBUG_HEADS'): print('MAINHEAD',p.number+1,t)
     if main: y += GAP_MAIN_BEFORE
     x=37 if main else 49; edge=553; h=29 if main else 21
     if main:rect(p,(x,y,edge,y+h),blue if cold else Sand); rect(p,(x+8,y+2,edge,y+h-2),N)
     else:rect(p,(x,y,edge,y+h),N)
-    txt(p,(x+14,y+2,edge-10,y+h-1),t,12 if main else 8,'right',KUF,'ffffff'); return y+h+GAP_BODY
+    txt(p,(x+14,y+2,edge-10,y+h-1),ard(t),12 if main else 8,'right',KUF,'ffffff',waw_font=ARB); return y+h+GAP_BODY
 
 def para(p,y,t,size=8,gap=GAP_BODY):
     used=txt(p,(46,y,551,y+66),re.sub(r'<br\s*/?>',' ',html.unescape(t)).strip(),size);return y+used+gap
@@ -90,17 +132,21 @@ def toc_page(page_map):
     from tempfile import TemporaryDirectory
     import livecover
     from toc_c import CSS, render_page
-    markup = render_page(rows, 'LS211 · قواعد البيانات', 'قواعد البيانات · LS211',
-                         page_number=2, card_height=110)
+    markup = render_page(rows, '', '', page_number=2, card_height=110)
+    # The card list keeps the shared TOC-C design; the page frame is the body chrome.
+    FRAME = ('.toc-c .head,.toc-c .foot{display:none!important}'
+             '.toc-c .page{padding:198px 58px 96px!important}')
     with TemporaryDirectory(prefix='ls211-toc-') as tmp:
         template = Path(tmp) / 'toc.html'
         template.write_text('<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>'
-                            + CSS + '</style></head><body>' + markup + '</body></html>', encoding='utf-8')
+                            + CSS + FRAME + '</style></head><body>' + markup + '</body></html>', encoding='utf-8')
         with f.open('pdf', livecover.render(template)) as source:
             if len(source) != 1:
                 raise ValueError('Shared TOC must fill exactly one page')
             O.insert_pdf(source, start_at=1)
     p = O[1]
+    chrome(p, 'فهرس المحتويات', 2, fill_bg=False)
+    head(p, 70, 'فهرس المحتويات', True)
     cards = sorted((d['rect'] for d in p.get_drawings()
                     if d['fill'] is not None and d['rect'].width>450 and 20<d['rect'].height<60
                     and all(abs(a-b)<.006 for a,b in zip(d['fill'], (247/255,250/255,1)))),
@@ -166,7 +212,7 @@ def p26():
 def p28():
     p=frame('سكشن 4',28,True); y=head(p,70,'السكشن 4 (تكملة): الشكل والمعاينة والطريقتان الثالثة والرابعة',True,True);y=head(p,y,'اختيار اتجاه الصفحة (Orientation)');y=paras(p,y,keys(28,'5 6+8+9+10+11+12+13+14+15+16+17'),8.3,12)
     y=head(p,y,'عنوان التقرير والمعاينة');y=paras(p,y,keys(28,'20+21 23+24+25 26+27'),8.3,10);y=head(p,y,'المعاينة والطباعة والحفظ');y=paras(p,y,keys(28,'31+32 33+34 36+37+38 40+41+42'),8.3,10);y=head(p,y,'الطريقتان الثالثة والرابعة');y=table(p,y,['الطريقة','الخطوات'],[('Blank Report',S['28']['48+49+50+51+52+53+56']),('Report Design',S['28']['58+59+60+61+62+63+64+67'])],[106,398],[73,73],8.3)
-    y=head(p,y,'مراجعة خطوات إنشاء التقرير');ar=['فتح قاعدة البيانات','اختيار طريقة الإنشاء','مصدر البيانات','تحديد الحقول','التجميع والترتيب','الشكل والاتجاه','المعاينة والطباعة والحفظ']; en=['Open > Enable Content','Report / Report Wizard / Blank Report / Report Design','Table أو Query','Available Fields > Selected Fields','Grouping / Sort','Layout / Orientation','Print Preview > Print > Ctrl + S'];y=table(p,y,['#','الاسم','الإجراء'],[(str(i),a,b) for i,(a,b) in enumerate(zip(ar,en),1)],[42,164,298],[20]*7,7.5);print('p28 end',y)
+    y=head(p,y,'مراجعة خطوات إنشاء التقرير');ar=['فتح قاعدة البيانات','اختيار طريقة الإنشاء','مصدر البيانات','تحديد الحقول','التجميع والترتيب','الشكل والاتجاه','المعاينة والطباعة والحفظ']; en=['Open > Enable Content','Report / Report Wizard / Blank Report / Report Design','Table أو Query','Available Fields > Selected Fields','Grouping / Sort','Layout / Orientation','Print Preview > Print > Ctrl + S'];y=table(p,y,['#','الاسم','الإجراء'],[(str(i).translate(ARD),a,b) for i,(a,b) in enumerate(zip(ar,en),1)],[42,164,298],[20]*7,7.5);print('p28 end',y)
 
 def p30():
     p=frame('سكشن 5',30);y=head(p,67,'السكشن 5 (تكملة): أنواع العلاقات والمفاتيح',True);y=head(p,y,'أنواع العلاقات التلاتة');y=table(p,y,['النوع','المعنى','مثال'],[('One-to-One','كل سجل في أول جدول قدامه سجل واحد بس في الجدول التاني.','موظف مع بياناته الشخصية'),('One-to-Many','سجل واحد في جدول الأب بيرتبط بكذا سجل في الابن، وكل سجل في الابن تابع لسجل واحد بس في الأب.','قسم واحد فيه كذا طالب.'),('Many-to-Many',S['30']['6+7'],S['30']['3+5'])],[94,273,137],[30,33,34],7.5)

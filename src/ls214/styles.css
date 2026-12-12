@@ -93,7 +93,7 @@
 .lead b,.body b{font-family:'Noto Sans Arabic',sans-serif;font-weight:800;font-size:14.5px;color:var(--deep2)}
 .pen{display:inline-block;width:13px;height:13px;vertical-align:-2px;margin-left:4px}
 /* red dashed rule box */
-.dash{border:2px dashed var(--alert);border-radius:14px;padding:11px 20px;text-align:center;
+.dash{border:2px dashed var(--alert);border-radius:14px;padding:15px 20px;text-align:center;
   color:var(--alert);font-size:15px;line-height:1.85}
 .dash b{font-family:'Noto Sans Arabic',sans-serif;font-weight:800;font-size:13.5px}
 /* pale-yellow pills row */
@@ -156,7 +156,7 @@ pre .n{color:var(--alert)}
 .trap .w .m{color:var(--muted3)}
 .trap .c .m{color:var(--accent)}
 /* cream box */
-.box{background:var(--card);border-radius:14px;padding:11px 18px;font-size:15px;line-height:1.85;
+.box{background:var(--card);border-radius:14px;padding:15px 22px;font-size:15px;line-height:1.85;
   text-align:justify}
 .box .lb{font-family:'Noto Sans Arabic',sans-serif;font-weight:800;font-size:13px;color:var(--accent)}
 /* questions */
@@ -300,3 +300,6 @@ pre .n{color:var(--alert)}
 .dash,.note{background:#F7F5F1;border:1px solid #E6D7C5;border-right:3px solid var(--material-accent);border-radius:4px}
 .formula,.equation,.math-block,.eq{direction:ltr;unicode-bidi:plaintext;text-align:center;font-family:'Liberation Serif',serif;font-weight:600;background:#F2F6FC;border:1px solid #DCD3C0;border-right:3px solid var(--material-accent);border-radius:4px;padding:7px 10px;line-height:1.55}
 .formula-inline,.math-inline{direction:ltr;unicode-bidi:isolate;font-family:'Liberation Serif',serif;font-weight:600;color:var(--deep)}
+
+/* isolated Latin runs inside Arabic text (LS213 rule) */
+.en{direction:ltr;unicode-bidi:isolate;white-space:nowrap}

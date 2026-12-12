@@ -281,7 +281,7 @@ def page_html(body, lec_label, page_no, cover=False):
         return f'<div class="page sheet cover">{body}</div>'
     foot = (f'<div class="foot"><span class="fr">{CODE} · {SUBJ}</span>'
             f'<span class="fl">{lec_label} | صفحة {ar_num(page_no)}</span></div>')
-    return (f'<div class="page sheet">{DECO}<div class="band"></div><div class="cardbg"></div><div class="tab"></div>'
+    return (f'<div class="page sheet"><div class="band"></div><div class="cardbg"></div><div class="tab"></div>'
             f'<div class="badge"><b>الملخص</b><span>{lec_label}</span></div>'
             f'<div class="header-meta">{CODE} · {SUBJ}</div>'
             f'<div class="content">{body}</div>{foot}</div>')

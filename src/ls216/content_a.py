@@ -182,7 +182,7 @@ L2 = [
     {"t": "term", "lec": 2, "ar": "الدورة المصرفية", "en": "Banking Cycle",
      "def_en": "An economic cycle which results from cyclical changes in the attitudes of banks toward lending risk. When economic times are good, bankers become optimistic that their loans will be repaid, and hence they expand their lending. More credit means even stronger economic times, and so on. The opposite occurs when the economy becomes weaker: bankers begin to fear more defaults on their loans, hence they issue fewer loans, and hence the economy weakens even further.",
      "def_ar": "دورة اقتصادية ناتجة عن التغيرات الدورية في موقف البنوك تجاه مخاطر الإقراض. في الأوقات الاقتصادية الجيدة يتفاءل المصرفيون بشأن استرداد قروضهم فيتوسعون في الإقراض. والعكس صحيح عند ضعف الاقتصاد حيث يقل الإقراض مما يضعف الاقتصاد أكثر.",
-     "eg": "الدورة دي بتيجي من تغيّر مزاج البنوك ناحية مخاطر الإقراض (lending risk). في الوقت الحلو، البنوك بتتفاءل إن القروض هتترجع، فتوسّع في الإقراض، والائتمان الأكتر بيخلي الوقت أحلى وأحلى، وهكذا. والعكس لما الاقتصاد يضعف: البنوك تبدأ تخاف من التعثر (defaults)، فتقرض أقل، فالاقتصاد يضعف أكتر. يعني العلاقة بتلف في حلقة تزوّد نفسها في الاتجاهين."},
+     "eg": "الدورة دي بتيجي من تغيّر مزاج البنوك ناحية مخاطر الإقراض (lending risk). في الأوقات الاقتصادية الجيدة، البنوك بتتوقع إن القروض هتترجع، فبتوسّع في الإقراض، وزيادة الائتمان بتدعم النشاط الاقتصادي أكتر، واللي بيخلّي البنوك توسّع أكتر. والعكس لما الاقتصاد يضعف: البنوك بتخاف من التعثر (defaults)، فبتقرض أقل، فالاقتصاد يضعف أكتر. يعني العلاقة بتلف في حلقة بتقوّي نفسها في الاتجاهين."},
 
     {"t": "term", "lec": 2, "ar": "عجز الموازنة", "en": "Budget deficit",
      "def_en": "Government expenditure greater than government revenue.",

@@ -105,13 +105,15 @@ def pack(blocks, heights):
     for i, (b, h) in enumerate(zip(blocks, heights)):
         add = h + (GAP if cur else 0)
         if cur and used + add > CAP_H:
-            # do not leave a section bar alone at the bottom
-            if any(blocks[j][0] in KEEP for j in cur[-2:]) and len(cur) > 1:
-                moved = []
-                while cur and blocks[cur[-1]][0] in KEEP:
-                    moved.insert(0, cur.pop())
-                if cur:
-                    pages.append(cur)
+            # a section bar needs at least two blocks under it on the same page
+            k = None
+            for idx in range(len(cur) - 1, -1, -1):
+                if blocks[cur[idx]][0] in KEEP:
+                    k = idx
+                    break
+            if k is not None and k > 0 and (len(cur) - 1 - k) < 2:
+                moved = cur[k:]
+                pages.append(cur[:k])
                 cur = moved
                 used = sum(heights[j] for j in cur) + GAP * max(0, len(cur) - 1)
                 add = h + (GAP if cur else 0)
@@ -144,6 +146,19 @@ def build(blocks, out_pdf, title, course, lectures, cover_html=None, verbose=Tru
     if ovf:
         print('OVERFLOW RISK:', ovf)
     pages = pack(blocks, heights)
+    # orphan guard: never end a page with a section bar that has < 2 blocks under it
+    for _n in range(len(pages) - 1):
+        _p = pages[_n]
+        _k = None
+        for _idx in range(len(_p) - 1, -1, -1):
+            if blocks[_p[_idx]][0] in KEEP:
+                _k = _idx
+                break
+        if _k is not None and (len(_p) - 1 - _k) < 2:
+            _moved = _p[_k:]
+            pages[_n] = _p[:_k]
+            pages[_n + 1] = _moved + pages[_n + 1]
+    pages = [p for p in pages if p]
     fills = [fill_pct(p, heights) for p in pages]
     # page label: a part that starts on the page takes the page when it fills a
     # real share of it (>=30%); otherwise the part that fills most of the page wins.

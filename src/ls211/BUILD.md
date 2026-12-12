@@ -17,3 +17,15 @@ After an edit, check all changed page previews for clipping, table breaks, and h
 ## فهرس المحتويات C
 
 صفحة ٢ بتتضاف تلقائيًا بعد الغلاف. `compact.reflow()` بيرجع أول صفحة فعلية لكل محاضرة وسكشن، والفهرس بيستخدم الأرقام دي بدل أرقام ثابتة. أرقام صفحات المتن في الفوتر بتتحرك صفحة واحدة عشان الفهرس ياخد صفحة ٢.
+
+## Mixed direction (Arabic + Latin)
+
+`txt()` wraps every multi-word Latin term inside Arabic text in a non-breaking run, so a term like
+`Form View` or `Data Dictionary` is never split by the line breaker (which used to move the closing
+paren and the full stop into the middle of the term). Terms that are a single word are left as is, and
+if a cell is too narrow for the joined term the call falls back to the plain text so nothing overflows.
+
+## TOC page frame
+
+`toc_page()` renders only the shared TOC-C card list and then draws the same `chrome()` frame as every
+body page (sand header band, badge, footer with page number, right strip) plus a main heading bar.

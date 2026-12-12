@@ -183,7 +183,7 @@ dict(lec=2, title="المحاضرة ٢: برنامج محيط الدائرة", b
       "  return 0;",
       "}"),
     B("بنقرأ نصف القطر r من المستخدم بـ cin.",
-      "وبنحسب المحيط = 2 × PI × r، والـ PI ثابت قيمته 3.14.",
+      "وبنحسب المحيط = 2 × PI × r، و PI ثابت قيمته 3.14.",
       "لو المستخدم كتب 4 بيطلع Circumference of circle = 25.12."),
     O("Enter the radius\n4\nCircumference of circle=25.12"),
 ]),

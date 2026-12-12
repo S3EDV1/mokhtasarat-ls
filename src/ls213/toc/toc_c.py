@@ -7,7 +7,7 @@ CSS = """
 @page{size:A4;margin:0}
 .toc-c{width:794px;height:1122px;page-break-after:always;break-after:page;overflow:hidden;position:relative;background:#fff;color:#1B3A6B;direction:rtl;font-family:'Noto Kufi Arabic',sans-serif}
 .toc-c .scaler{width:1240px;height:1754px;transform:scale(.6403);transform-origin:top right;position:absolute;top:0;right:0}
-.toc-c .page{width:1240px;height:1754px;padding:52px 58px 96px;position:relative;overflow:hidden}
+.toc-c .page{width:1240px;height:1754px;padding:272px 58px 96px;position:relative;overflow:hidden}
 .toc-c .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
 .toc-c .title{font-size:48px;font-weight:700}
 .toc-c .badge{background:#1B3A6B;color:#fff;border-radius:16px;padding:12px 26px;font-size:22px}
@@ -20,6 +20,18 @@ CSS = """
 .toc-c .nm{font-size:calc(var(--ch,58px)*.36);font-weight:700;color:#5C7AA8;min-width:66px;text-align:center}
 .toc-c .rc .t{font-size:calc(var(--ch,58px)*.40);font-weight:600;flex:1}
 .toc-c .pbadge{background:#1B3A6B;color:#fff;font-size:calc(var(--ch,58px)*.38);font-weight:700;border-radius:999px;padding:6px 18px;min-width:80px;text-align:center}
+
+/* LS213: match the body pages - peach header band, badge, title bar */
+.toc-c .band{position:absolute;top:0;left:0;right:0;height:108px;background:#F2E3D4;z-index:0}
+.toc-c .tab{position:absolute;top:26px;left:30px;background:#0F2E6B;border-radius:7px;
+  padding:6px 16px 7px;color:#fff;font-family:'Noto Sans Arabic',sans-serif;font-weight:700;
+  font-size:15.3px;line-height:1.2;z-index:3;text-align:center}
+.toc-c .tab .b{display:block;font-size:8.5px;color:#BFD0F8;font-weight:600;margin-top:2px}
+.toc-c .hmeta{position:absolute;top:30px;right:30px;color:#0F2E6B;font-family:'Noto Kufi Arabic',sans-serif;
+  font-weight:700;font-size:14.5px;z-index:3}
+.toc-c .tbar{position:absolute;top:168px;right:40px;left:40px;height:76px;background:#0F2E6B;
+  border-radius:7px;display:flex;align-items:center;padding:0 26px;z-index:3}
+.toc-c .tbar span{color:#fff;font-family:'Noto Kufi Arabic',sans-serif;font-weight:900;font-size:33px}
 """
 
 def ar(value):
@@ -41,7 +53,9 @@ def render_page(groups, badge, footer, page_number=2, card_height=58, gap=7):
             body.append(f'<div class="rc"><span class="strip {tone}"></span><span class="nm">{ar(number)}</span><span class="t">{title}</span><span class="pbadge">{ar(page)}</span></div>')
         body.append("</div>")
     return (f'<div class="toc-c" style="--ch:{card_height}px;--gap:{gap}px"><div class="scaler"><div class="page">'
-            f'<div class="head"><div class="title">فهرس المحتويات</div><div class="badge">{badge}</div></div>'
+            f'<div class="band"></div><div class="tab">الملخص<span class="b">فهرس المحتويات</span></div>'
+            f'<div class="hmeta">{badge}</div>'
+            f'<div class="tbar"><span>فهرس المحتويات</span></div>'
             + "".join(body) +
-            f'<div class="foot"><span>{footer}</span><span>{ar(page_number)}</span></div>'
+            f'<div class="foot"><span>{footer}</span><span>فهرس المحتويات | صفحة {ar(page_number)}</span></div>'
             '</div></div></div>')
