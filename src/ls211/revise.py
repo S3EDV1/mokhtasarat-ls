@@ -44,7 +44,7 @@ def table(p,y,headings,rows,widths,heights=None,size=8):
         h=height[i];x=552
         for v,w in zip(row,widths):
             l=x-w; c='ffffff' if i==0 else ink; rect(p,(l+1,y,x-1,y+h-2),TABLE_HEAD if i==0 else (TABLE_BODY if i%2 else (.985,.978,.961)),TABLE_BORDER,.5)
-            rtl=bool(re.search('[\u0600-\u06ff]',v));txt(p,(l+CELL_PAD,y+3,x-CELL_PAD,y+h-1),v,size,'center',BOLD if i==0 else ARB,c,rtl=rtl);x=l
+            rtl=bool(re.search('[\u0600-\u06ff]',v));txt(p,(l+CELL_PAD,y+2,x-CELL_PAD,y+h-1),v,size,'center',BOLD if i==0 else ARB,c,rtl=rtl);x=l
         y+=h
     return y+8
 
