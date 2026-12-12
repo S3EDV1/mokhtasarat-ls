@@ -30,8 +30,8 @@ def doc(pages, title):
     from pathlib import Path
     import sys
     root = Path(__file__).resolve().parent
-    sys.path.insert(0, str(root.parent))
-    from toc_c import CSS as TOC_CSS
+    sys.path.insert(0, str(root))
+    from toc_shared import CSS as TOC_CSS
     css = (root / 'styles.css').read_text(encoding='utf-8') + chr(10) + TOC_CSS
     th = (root / 'theme.css').read_text(encoding='utf-8')
     tpl = (root / 'template.html').read_text(encoding='utf-8')
@@ -92,7 +92,7 @@ def toc_page(entries, num, course=''):
     import sys
     from pathlib import Path
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-    from toc_c import render_page
+    from toc_shared import render_page
     lec = [(i + 1, sub or name, pg) for i, (name, sub, pg) in enumerate(e for e in entries if e[0].startswith('محاضرة'))]
     sec = [(i + 1, sub or name, pg) for i, (name, sub, pg) in enumerate(e for e in entries if e[0].startswith('سكشن'))]
     groups = [('المحاضرات', lec), ('السكاشن', sec)]
