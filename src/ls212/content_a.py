@@ -295,7 +295,7 @@ dict(lec=2, title="المحاضرة ٢: تطبيق - حجم متوازي الم�
 dict(lec=2, title="المحاضرة ٢: تطبيق - معادلة Z", blocks=[
     C("#include <iostream>",
       "using namespace std;",
-      "int main(){
+      "int main(){",
       "  int x,y;",
       "  float z;",
       "  cout<<\"x= \";",
