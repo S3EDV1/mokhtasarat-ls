@@ -6,7 +6,7 @@ W, H = 595.0, 842.0
 C_TOP, C_BOT = 58.0, 768.0
 CONTENT_H = C_BOT - C_TOP - 8.0    # 746 (8pt safety above the footer)
 GAP_BLK = 3.0
-SEC_GAP = 8.0
+SEC_GAP = 9.0
 PX2PT = 0.75
 OUT = "/downloads/ls212"
 CHROME = "/usr/bin/google-chrome"
@@ -94,12 +94,12 @@ ul.b li::before { content:'-'; position:absolute; right:-10pt; top:0; color:#0F2
 .kv .d { flex:1 1 auto; }
 .kv .d::before { content:'◀'; color:#1B4BD8; font-size:8.5pt; margin-left:3pt; vertical-align:1pt; }
 
-table.tb { width:100%; border-collapse:separate; border-spacing:0 1.0pt; margin:0; }
-table.tb thead th { background:#0F2E6B; color:#fff; font-weight:700; font-size:7.6pt;
+table.tb { width:100%; border-collapse:separate; border-spacing:0 1pt; margin:0; }
+table.tb thead th { background:#0F2E6B; color:#fff; border:0.5pt solid #0F2E6B; font-weight:700; font-size:7.6pt;
                     padding:2.4pt 5pt; text-align:right; }
 table.tb thead th:first-child { border-radius:0 4pt 4pt 0; }
 table.tb thead th:last-child { border-radius:4pt 0 0 4pt; }
-table.tb tbody td { background:#F5F1EA; padding:1.35pt 5pt; font-size:7.6pt; text-align:right;
+table.tb tbody td { background:#F5F1EA; border:0.5pt solid #DCD3C0; padding:2pt 5pt; font-size:7.6pt; text-align:right;
                     vertical-align:top; line-height:1.55; }
 table.tb tbody tr td:first-child { border-radius:0 4pt 4pt 0; }
 table.tb tbody tr td:last-child { border-radius:4pt 0 0 4pt; }
@@ -107,8 +107,8 @@ td.ltr, th.ltr { direction:ltr; text-align:left; font-family:'Liberation Serif';
 td.auto, th.auto { direction:ltr; text-align:left; unicode-bidi:isolate; }
 td.mono, th.mono { direction:ltr; text-align:left; font-family:'Liberation Mono'; }
 
-.code { direction:ltr; text-align:left; background:#F3F6FD; border-left:2pt solid #0F2E6B;
-        border-radius:3pt; padding:3pt 6pt; font-family:'Liberation Mono'; font-size:7.6pt;
+.code { direction:ltr; text-align:left; background:#F3F6FD; border:0.5pt solid #DCD3C0; border-left:2pt solid #0F2E6B;
+        border-radius:3pt; padding:3pt 6pt; font-family:'Liberation Mono',monospace; font-size:7.6pt;
         line-height:1.48; color:#1A2233; }
 .ccont { font-size:7.6pt; color:#0F2E6B; font-weight:700; margin:0 0 1.5pt; }
 .code .ln { white-space:pre; min-height:11.2pt; }
