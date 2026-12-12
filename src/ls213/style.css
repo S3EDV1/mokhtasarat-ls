@@ -136,16 +136,16 @@ html,body{background:#fff}
 /* ---------- plain table ---------- */
 .tb{display:flex;flex-direction:column;gap:4px}
 .tb .tr{display:grid;gap:0;align-items:stretch}
-.tb .th{background:#0F2E6B;border:0.5px solid #0F2E6B;border-radius:3px;color:#fff;
+.tb .th{background:#0F2E6B;border:1px solid #0F2E6B;border-radius:3px;color:#fff;
   font-family:'Noto Sans Arabic',sans-serif;font-weight:800;font-size:13.2px;padding:2.4pt 5pt;
   display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.4}
-.tb .td{background:#F5F1EA;border:0.5px solid #DCD3C0;border-radius:3px;padding:2pt 5pt;font-size:14.11px;line-height:1.7;
+.tb .td{background:#F5F1EA;border:1px solid #DCD3C0;border-radius:3px;padding:2pt 5pt;font-size:14.11px;line-height:1.7;
   display:flex;align-items:center;text-align:center;justify-content:center}
 .tb .td.r{justify-content:flex-start;text-align:right}
 .tb .td b{font-family:'Noto Sans Arabic',sans-serif;font-weight:700;font-size:13.2px;color:var(--deep2)}
 
 /* ---------- journal entry ---------- */
-.jv{background:#F5F1EA;border:0.5px solid #DCD3C0;border-radius:3px;padding:3pt 6pt;
+.jv{background:#F5F1EA;border:1px solid #DCD3C0;border-radius:3px;padding:3pt 6pt;
   font-size:14.11px;line-height:1.85}
 .jv .hd{font-family:'Noto Sans Arabic',sans-serif;font-weight:800;font-size:13.2px;color:var(--accent);
   margin-bottom:2px}
@@ -212,9 +212,9 @@ html,body{background:#fff}
   font-family:'Noto Sans Arabic',sans-serif;font-weight:800;font-size:22px}
 
 /* Shared table/code treatment across LS211-LS216. */
-.rt .v{border:0.5px solid #DCD3C0;border-radius:3px;padding:2pt 5pt}
+.rt .v{border:1px solid #DCD3C0;border-radius:3px;padding:2pt 5pt}
 .rt.head .v{background:#0F2E6B;border-color:#0F2E6B}
-.code{border:0.5px solid #DCD3C0;border-left:2px solid #0F2E6B;border-radius:3px;background:#F3F6FD;overflow:hidden}
+.code{border:1px solid #DCD3C0;border-left:2px solid #0F2E6B;border-radius:3px;background:#F3F6FD;overflow:hidden}
 .code pre,pre.code{margin:0;padding:3pt 6pt;direction:ltr;text-align:left;font-family:'Liberation Mono',monospace;font-size:7pt;line-height:1.48;color:#1A2233;white-space:pre}
 /* row-level table head */
 .rt .r.head .v{background:var(--deep)}
