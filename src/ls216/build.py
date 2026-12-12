@@ -75,19 +75,19 @@ body {{ font-family:'Noto Sans Arabic',sans-serif; color:{INK};
          page-break-after:always; break-after:page; }}
 .page.last {{ page-break-after:auto; break-after:auto; }}
 .band {{ position:absolute; top:0; left:0; width:210mm; height:19.6mm; background:{BAND}; z-index:3; }}
-.badge {{ position:absolute; z-index:5; top:5.2mm; left:7.5mm; background:#0F2E6B; border-radius:2.6mm;
-          padding:1.7mm 4.2mm 1.9mm; min-width:26mm; text-align:center; }}
-.badge .b1 {{ font-family:'Noto Sans Arabic'; font-weight:900; font-size:11.5pt; color:#fff; line-height:1.05; }}
-.badge .b2 {{ font-family:'Noto Sans Arabic'; font-weight:700; font-size:7pt; color:#fff; opacity:.92; }}
-.badgeright {{ position:absolute; z-index:5; top:7.4mm; right:8mm; font-family:'Noto Sans Arabic';
-               font-weight:700; font-size:7.2pt; color:#8A6B4F; }}
+.badge {{ position:absolute; z-index:5; top:2.3mm; left:5.1mm; background:#0F2E6B; border-radius:1.8mm;
+          padding:1.2mm 3.2mm 1.3mm; min-width:26mm; text-align:center; }}
+.badge .b1 {{ font-family:'Noto Kufi Arabic'; font-weight:900; font-size:8.5pt; color:#fff; line-height:1.05; }}
+.badge .b2 {{ font-family:'Noto Kufi Arabic'; font-weight:700; font-size:6pt; color:#fff; opacity:.92; }}
+.badgeright {{ position:absolute; z-index:5; top:4.0mm; right:7mm; font-family:'Noto Kufi Arabic';
+               font-weight:700; font-size:7.2pt; color:#0F2E6B; }}
 .content {{ position:absolute; top:21.6mm; left:16mm; right:15.5mm; bottom:11.4mm; z-index:2; }}
-.foot {{ position:absolute; bottom:0; left:0; width:210mm; height:9.6mm; background:{FOOT}; z-index:3; }}
-.foot .fl {{ position:absolute; left:8mm; top:1.9mm; font-family:'Noto Sans Arabic'; font-weight:700;
-             font-size:7.4pt; color:#0F2E6B; }}
+.foot {{ position:absolute; bottom:0; left:0; width:210mm; height:9.17mm; background:#DDE8FC; border-top:0.5pt solid #B9CBEC; z-index:3; }}
+.foot .fl {{ position:absolute; left:8mm; top:1.9mm; font-family:'Noto Kufi Arabic'; font-weight:700;
+             font-size:7pt; color:#0F2E6B; }}
 .foot .fl b {{ font-weight:900; font-size:10.5pt; }}
-.foot .fr {{ position:absolute; right:8mm; top:2.4mm; font-family:'Noto Sans Arabic'; font-weight:900;
-             font-size:8.6pt; color:#0F2E6B; }}
+.foot .fr {{ position:absolute; right:8mm; top:2.4mm; font-family:'Noto Kufi Arabic'; font-weight:700;
+             font-size:7.2pt; color:#0F2E6B; }}
 .rail {{ position:absolute; right:6.4mm; top:26mm; width:1.5mm; height:250mm; background:{BLUE};
          border-radius:1mm; z-index:1; }}
 .railtxt {{ position:absolute; left:203.4mm; top:276mm; transform:rotate(-90deg); transform-origin:0 0;
