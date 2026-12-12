@@ -48,7 +48,7 @@ body { background:#fff; font-family:'Noto Sans Arabic',sans-serif; font-size:7pt
 .page.sheet { position:relative; width:595pt; height:841.4pt; overflow:hidden;
         background:#fff; page-break-after:always; break-after:page; }
 .page.sheet:last-child { page-break-after:auto; break-after:auto; }
-.band { position:absolute; top:0; left:0; width:595pt; height:52pt; background:#F2E3D4; }
+.band { position:absolute; top:0; left:0; width:595pt; height:52pt; background:#F2E3D3; }
 .badge { position:absolute; top:9pt; left:20pt; width:80pt; padding:4pt 0 4.5pt;
          background:#0F2E6B; border-radius:5pt; text-align:center; color:#fff; line-height:1.42; }
 .badge b { display:block; font-family:'Noto Kufi Arabic',sans-serif; font-weight:700; font-size:7pt; }
@@ -281,7 +281,7 @@ def page_html(body, lec_label, page_no, cover=False):
         return f'<div class="page sheet cover">{body}</div>'
     foot = (f'<div class="foot"><span class="fr">{CODE} · {SUBJ}</span>'
             f'<span class="fl">{lec_label} | صفحة {ar_num(page_no)}</span></div>')
-    return (f'<div class="page sheet">{DECO}<div class="cardbg"></div><div class="tab"></div>'
+    return (f'<div class="page sheet">{DECO}<div class="band"></div><div class="cardbg"></div><div class="tab"></div>'
             f'<div class="badge"><b>الملخص</b><span>{lec_label}</span></div>'
             f'<div class="header-meta">{CODE} · {SUBJ}</div>'
             f'<div class="content">{body}</div>{foot}</div>')
