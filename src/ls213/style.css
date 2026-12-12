@@ -259,7 +259,7 @@ html,body{background:#fff}
 .foot .l .lb{font-family:'Noto Kufi Arabic',sans-serif;font-size:11px;font-weight:600}
 
 /* Grill-me decisions 8-14: white paper, restrained material accent, semantic callouts and consistent equations. */
-.pg{background:#fff}
+.pg{background:#fff;--accent:var(--material-accent);--acc2:var(--material-accent)}
 .edge{width:5px;background:var(--material-accent)}
 .rail{width:3px;background:var(--material-accent);opacity:.48}
 .orn{opacity:.28}
