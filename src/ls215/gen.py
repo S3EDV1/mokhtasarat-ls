@@ -90,7 +90,7 @@ td.mono, th.mono { direction:ltr; text-align:left; font-family:'Liberation Mono'
 .code { direction:ltr; text-align:left; background:#F3F6FD; border:0.5pt solid #DCD3C0; border-left:2pt solid #0F2E6B;
         border-radius:3pt; padding:3pt 6pt; font-family:'Liberation Mono',monospace; font-size:7pt;
         line-height:1.48; white-space:pre; color:#1A2233; }
-.out { direction:ltr; text-align:left; background:#F5F1EA; border-radius:3pt;
+.out { direction:ltr; text-align:left; background:#F3F6FD; border:0.5pt solid #DCD3C0; border-left:2pt solid #0F2E6B; border-radius:3pt;
        padding:3pt 6pt; font-family:'Liberation Mono'; font-size:7pt; line-height:1.48;
        white-space:pre; }
 .out .lbl { font-family:'Noto Sans Arabic',sans-serif; color:#0F2E6B; font-weight:700; direction:rtl;
@@ -111,7 +111,7 @@ td.mono, th.mono { direction:ltr; text-align:left; font-family:'Liberation Mono'
 .pyr { display:flex; flex-direction:column; align-items:center; gap:1.4pt; }
 .pyr div { text-align:center; color:#fff; font-weight:700; border-radius:2pt; padding:1.6pt 0 2pt; }
 
-code.ic { font-family:'Liberation Mono'; font-size:7pt; background:#EFF3FB; border-radius:2pt;
+code.ic { font-family:'Liberation Mono',monospace; font-size:7pt; background:#F3F6FD; border:0.5pt solid #DCD3C0; border-radius:2pt;
           padding:0 2pt; direction:ltr; unicode-bidi:isolate; }
 
 .cover { background:#FFFFFF; }
