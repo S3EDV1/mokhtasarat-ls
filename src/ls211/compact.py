@@ -17,12 +17,12 @@ class Block:
 
     @property
     def after(self):
-        return {'head':6,'para':4,'table':7,'note':7,'definition':7,'example':7,'formula':7,'txt':4}[self.name]
+        return {'head':6,'para':4,'table':7,'definition':7,'example':7,'formula':7,'txt':4}[self.name]
 
 
 def capture(layout, funcs):
     blocks=[]; label=None; original_page=None; depth=0
-    originals={name:layout[name] for name in ('frame','head','para','table','note','definition','example','formula','txt')}
+    originals={name:layout[name] for name in ('frame','head','para','table','definition','example','formula','txt')}
     def frame(new_label,n,*_,**__):
         nonlocal label, original_page
         label=new_label; original_page=n
@@ -37,7 +37,7 @@ def capture(layout, funcs):
             finally:
                 depth-=1
             if not was:
-                trailing={'head':8,'table':8,'note':9,'definition':9,'example':9,'formula':8,'txt':0}.get(name)
+                trailing={'head':8,'table':8,'definition':9,'example':9,'formula':8,'txt':0}.get(name)
                 if name=='para': trailing=kwargs.get('gap',args[2] if len(args)>2 else layout['GAP_BODY'])
                 h=result if name=='txt' else result-y-trailing
                 if name=='txt':
@@ -59,7 +59,7 @@ def partitions(blocks):
     n=len(blocks)
     def can_break(j):
         if j==n: return True
-        if blocks[j-1].name=='head' or blocks[j].name in ('note','txt'): return False
+        if blocks[j-1].name=='head' or blocks[j].name in ('txt'): return False
         if blocks[j-1].name=='txt': return False
         return True
     @lru_cache(None)
