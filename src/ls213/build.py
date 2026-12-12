@@ -74,6 +74,7 @@ def page(label, blocks, pn, foot_right, cover=False):
 <div class="band"></div>{WAVE}<div class="blobA"></div><div class="blobB"></div><div class="blobC"></div>
 {ORN}<div class="edge"></div><div class="rail"></div>
 <div class="tab"><div class="a">الملخص</div><div class="b">{label}</div></div>
+<div class="header-meta">{foot_right}</div>
 <div class="in"><div id="fit">
 {blocks}
 </div></div>
