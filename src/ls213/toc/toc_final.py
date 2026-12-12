@@ -1,6 +1,6 @@
 import subprocess, pathlib, sys
 from pathlib import Path
-sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from toc_c import CSS, render_page
 
 LEC = [("١","الإطار العام وتكوين شركة التضامن",3),("٢","حصص رأس المال والمسحوبات والفوائد",8),
