@@ -88,9 +88,9 @@ body {{ font-family:'Noto Sans Arabic',sans-serif; color:{INK};
 .foot .fl b {{ font-weight:900; font-size:8.5pt; }}
 .foot .fr {{ position:absolute; right:8mm; top:2.4mm; font-family:'Noto Kufi Arabic'; font-weight:700;
              font-size:7.2pt; color:#0F2E6B; }}
-.rail {{ position:absolute; right:6.4mm; top:26mm; width:1.5mm; height:250mm; background:{BLUE};
+.rail {{ position:absolute; right:9.6mm; top:26mm; width:1.5mm; height:250mm; background:{BLUE};
          border-radius:1mm; z-index:1; }}
-.railtxt {{ position:absolute; left:203.4mm; top:276mm; transform:rotate(-90deg); transform-origin:0 0;
+.railtxt {{ position:absolute; left:200.2mm; top:276mm; transform:rotate(-90deg); transform-origin:0 0;
             white-space:nowrap; font-family:'Noto Sans Arabic'; font-size:7pt; color:#A2A8B6;
             letter-spacing:0.2mm; z-index:1; }}
 .blob {{ position:absolute; border-radius:50%; z-index:0; }}
@@ -157,12 +157,23 @@ body, .railtxt {{ font-family:'Noto Sans Arabic',sans-serif !important; }}
 .formula,.equation,.math-block{{direction:ltr;unicode-bidi:plaintext;text-align:center;font-family:'Liberation Serif',serif;font-weight:600;background:#F2F6FC;border:0.5pt solid #DCD3C0;border-right:2pt solid #2D8490;border-radius:1mm;padding:1.6mm 2.8mm;line-height:1.55}}
 .note.eq{{background:#F2F6FC;border:0.5pt solid #DCD3C0;border-right:2pt solid #2D8490;text-align:center;direction:ltr;unicode-bidi:plaintext;font-family:'Liberation Serif',serif;font-weight:600}}
 .formula-inline,.math-inline{{direction:ltr;unicode-bidi:isolate;font-family:'Liberation Serif',serif;font-weight:600;color:#0F2E6B}}
+.eqn{{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-family:'Liberation Serif',serif;font-weight:600;color:#0F2E6B}}
 
 """
 
 
+EQ_FORMULA = "GNE = GDP + M \u2212 X"
+EQ_RE = re.compile(re.escape(EQ_FORMULA) + r"(\u002e)?")
+
+
+def _eq(m):
+    tail = m.group(1) or ""
+    return f'<span class="eqn">{EQ_FORMULA}{tail}</span>'
+
+
 def esc(s):
-    return (s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;"))
+    s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    return EQ_RE.sub(_eq, s)
 
 
 def render_block(b):
