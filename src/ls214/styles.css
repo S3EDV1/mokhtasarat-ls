@@ -25,7 +25,8 @@
   --muted3:#8B90A0;
   --orn:#9AA0AE;
   --orn-l:#C2C6CE;
-  --paper:#F7F2E8;
+  --paper:#FFFFFF;
+  --material-accent:#B0783C;
   --soft:#C4D3F5;
   --soft2:#EAF0FC;
   --shadow:rgba(15,46,107,.16);
@@ -35,7 +36,7 @@
 .vbadge{position:absolute;left:44px;top:160px;z-index:9;font-family:'Noto Sans Arabic',sans-serif;font-weight:900;font-size:19px;line-height:1;padding:8px 13px 9px;border-radius:9px;background:var(--deep);color:var(--acc-ink);letter-spacing:.4px}
 
 *{box-sizing:border-box;margin:0;padding:0}
-.pg{position:relative;width:1200px;height:1697px;background:var(--paper);overflow:hidden;
+.pg{position:relative;width:1200px;height:1697px;background:#fff;overflow:hidden;
   font-family:'Noto Sans Arabic',sans-serif;color:var(--ink)}
 /* yellow fore-edge */
 .edge{position:absolute;top:0;right:0;width:15px;height:100%;
@@ -286,3 +287,16 @@ pre .n{color:var(--alert)}
 .pno{display:none!important}
 
 .foot .l b{font-family:'Noto Kufi Arabic',sans-serif!important;font-size:17px!important;font-weight:900!important}
+
+/* Grill-me decisions 8-14: white paper, quiet side rail, material accent and semantic callouts. */
+.pg{background:#fff}
+.edge{width:5px;background:var(--material-accent)}
+.blob1,.blob2,.blob3{display:none}
+.orn{opacity:.24}
+.h1 .bar,.h2 .bar{border-bottom:2px solid var(--material-accent)}
+.box{background:#F5F8FC;border-right:3px solid var(--material-accent);border-radius:4px}
+.box.definition{background:#EDF3FC;border-right-color:var(--material-accent)}
+.box.example{background:#F5F8FC;border:1px solid #DCD3C0;border-top:2px solid var(--material-accent)}
+.dash,.note{background:#FBF5EC;border:1px solid #E6D7C5;border-right:3px solid #B98A5A;border-radius:4px}
+.formula,.equation,.math-block,.eq{direction:ltr;unicode-bidi:plaintext;text-align:center;font-family:'Liberation Serif',serif;font-weight:600;background:#F2F6FC;border:1px solid #DCD3C0;border-right:3px solid var(--material-accent);border-radius:4px;padding:7px 10px;line-height:1.55}
+.formula-inline,.math-inline{direction:ltr;unicode-bidi:isolate;font-family:'Liberation Serif',serif;font-weight:600;color:var(--deep)}
