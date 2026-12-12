@@ -107,7 +107,7 @@
   font-family:'Noto Sans Arabic',sans-serif;font-weight:800;font-size:13.6px;color:var(--accent)}
 .rt .k i{width:0;height:0;border-right:11px solid var(--accent);border-top:8px solid transparent;
   border-bottom:8px solid transparent;flex:none}
-.rt .v{background:#F5F1EA;border:1px solid #DCD3C0;border-radius:6px;padding:8px 12px;display:grid;
+.rt .v{background:#F5F1EA;border:1px solid #DCD3C0;border-radius:3px;padding:2pt 5pt;display:grid;
   grid-template-columns:1.05fr 1.15fr 1fr;gap:10px}
 .rt .v span{font-size:13.4px;line-height:1.6;text-align:center;color:var(--ink)}
 .rt.head .k{color:var(--deep2);font-size:12.5px}
