@@ -7,7 +7,7 @@ from shell import doc, page, h1, h2, lead, rules, numlist, box, dash, table, pil
 
 CHROME = '/usr/bin/google-chrome'
 CAP_H = 1439          # inner height of .in  (1697 - 118 top - 140 bottom)
-GAP = 11              # #fit row-gap
+GAP = 12              # #fit row-gap
 CONTENT_W = 1008      # 1200 - 96*2
 KEEP = ('h1', 'h2')   # blocks that must not end a page
 LAST = {}             # pages + per-page part labels from the latest build()
