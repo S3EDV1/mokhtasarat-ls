@@ -20,7 +20,6 @@ def page(body, foot_r, foot_l, tab_a="الملخص", tab_b="", gap=11):
         + ORN +
         f'<div class="mk"><div class="a">{tab_a}</div><div class="b">{tab_b}</div></div>'
         f'<div class="header-meta">LS214 · {foot_r}</div>'
-        + MARKS.replace('class="marks"','class="marks" style="left:168px;top:4px;position:absolute"') +
         f'<div class="in" id="fitw"><div id="fit" style="row-gap:{gap:.2f}px">{body}</div></div>'
         f'<div class="foot"><div class="r">{foot_r}</div><div class="l">{foot_l}</div></div>'
         '</div></div>'
@@ -110,7 +109,10 @@ def toc_page(entries, num, course=''):
     lec = [(i + 1, sub or name, pg) for i, (name, sub, pg) in enumerate(e for e in entries if e[0].startswith('محاضرة'))]
     sec = [(i + 1, sub or name, pg) for i, (name, sub, pg) in enumerate(e for e in entries if e[0].startswith('سكشن'))]
     groups = [('المحاضرات', lec), ('السكاشن', sec)]
-    return render_page(groups, course, course, page_number=num)
+    # grow the cards so the index page does not end in a blank band
+    n = len(lec) + len(sec)
+    ch = min(76, max(58, int((1606 - 231 - max(0, n - 2) * 7) / max(n, 1))))
+    return render_page(groups, course, course, page_number=num, card_height=ch)
 
 
 def table(head, rows, kcol='', w='206px'):

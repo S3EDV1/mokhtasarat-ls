@@ -81,8 +81,8 @@ def _wrap(blocks):
 
 
 def measure(blocks, tag='m'):
-    css = open('/downloads/kit/styles.css', encoding='utf-8').read()
-    th = open('/downloads/kit/theme.css', encoding='utf-8').read()
+    css = open('/downloads/kit214/styles.css', encoding='utf-8').read()
+    th = open('/downloads/kit214/theme.css', encoding='utf-8').read()
     body = ''.join(_wrap(blocks))
     html = ('<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8">'
             '<style>' + css + th + '</style></head><body>'
@@ -132,7 +132,7 @@ def fill_pct(page_blocks, heights):
 
 
 def build(blocks, out_pdf, title, course, lectures, cover_html=None, verbose=True, do_split=True,
-          toc=None, render=True):
+          toc=None, render=True, extra_offset=0):
     if do_split:
         expanded, lab = [], []
         for i, b in enumerate(blocks):
@@ -164,14 +164,18 @@ def build(blocks, out_pdf, title, course, lectures, cover_html=None, verbose=Tru
                 if w[L] > w[best]:
                     best = L
         plabels.append(best)
-    LAST['pages'], LAST['plabels'] = pages, plabels
+    firsts = {}
+    for n, p in enumerate(pages):
+        for i in p:
+            firsts.setdefault(lectures.get(i, ''), n)
+    LAST['pages'], LAST['plabels'], LAST['firsts'] = pages, plabels, firsts
     sheets = []
     if cover_html:
         sheets.append(cover_html)
-    off = len(sheets)
+    off = len(sheets) + extra_offset
     if toc:
         sheets.append(toc_page(toc, off + 1, course))
-        off = len(sheets)
+        off = len(sheets) + extra_offset
     for n, p in enumerate(pages):
         if len(p) > 1 and blocks[p[-1]][0] in KEEP:
             print('WARN orphan bar at end of page', n + 2, blocks[p[-1]][0])
@@ -198,13 +202,13 @@ def build(blocks, out_pdf, title, course, lectures, cover_html=None, verbose=Tru
         page_label = f'{lec} | صفحة <b>{str(n+1+off).translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩"))}</b>'
         sheets.append(page(body, course, page_label, 'الملخص', lec, gap=gap))
     html = doc(sheets, title)
-    open('/downloads/kit/ls214.html', 'w', encoding='utf-8').write(html)
+    open('/downloads/kit214/ls214.html', 'w', encoding='utf-8').write(html)
     if not render:
         return pages, fills
     subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-sandbox',
                     '--no-pdf-header-footer', '--virtual-time-budget=12000',
                     '--run-all-compositor-stages-before-draw',
-                    '--print-to-pdf=' + out_pdf, 'file:///downloads/kit/ls214.html'],
+                    '--print-to-pdf=' + out_pdf, 'file:///downloads/kit214/ls214.html'],
                    check=True, capture_output=True, timeout=300)
     if verbose:
         for n, f in enumerate(fills):

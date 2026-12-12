@@ -7,7 +7,7 @@ GREY = '#E6E7EB'
 
 
 def cover(code='LS214', title='إدارة الإنتاج', sub='إدارة الإنتاج (1)'):
-    logo = base64.b64encode(open('/downloads/kit/logo.png', 'rb').read()).decode()
+    logo = base64.b64encode(open('/downloads/kit214/logo.png', 'rb').read()).decode()
     return f'''
 <div class="sheet"><div class="pg" style="background:#fff">
   <div style="position:absolute;left:0;top:0;width:268px;height:1697px;background:#fff"></div>
