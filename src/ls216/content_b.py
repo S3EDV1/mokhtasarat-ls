@@ -178,8 +178,7 @@ L6 = [
     {"t": "term", "lec": 6, "ar": "عوامل الإنتاج", "en": "Factors of Production",
      "def_en": "Original Text: The resources necessary for production. They are usually classified into 4 different groups: Land - natural resources (minerals and other raw materials) Labour - human resources Capital.",
      "def_ar": "الموارد اللازمة للإنتاج، وتصنف عادة إلى ٤ مجموعات: الأرض (الموارد الطبيعية والمعادن والمواد الخام)، العمل (الموارد والجهود البشرية)، رأس المال (الآلات والأصول المصنوعة للإنتاج).",
-     "eg": "عوامل الإنتاج هي الموارد اللي الإنتاج محتاجها. الأرض = الموارد الطبيعية والمعادن والمواد الخام، والعمل = الموارد والجهود البشرية، ورأس المال = الآلات والأصول المصنوعة للإنتاج."},
-    {"t": "note", "lec": 6, "text": "تصحيح: السلايد بتقول إن عوامل الإنتاج ٤ مجموعات، لكنها بتسمّي ٣ بس: Land و Labour و Capital."},
+     "eg": "عوامل الإنتاج هي الموارد اللي الإنتاج محتاجها، والسلايد بيقول إنها ٤ مجموعات لكنه بيسمّي ٣ بس: الأرض (Land) وهي الموارد الطبيعية والمعادن والمواد الخام، والعمل (Labour) وهو الموارد والجهود البشرية، ورأس المال (Capital) وهو الآلات والأصول المصنوعة للإنتاج."},
 
     {"t": "term", "lec": 6, "ar": "تكاليف الإنتاج الثابتة", "en": "Fixed Costs of Production / Fixed Cost",
      "def_en": "Fixed Costs of Production: Those costs of production that is independent of production levels in the short run. | Fixed Cost: Any cost that does not depend on the firm's level of output. These costs are incurred even if the firm is producing nothing. There are no fixed costs in the long run.",
