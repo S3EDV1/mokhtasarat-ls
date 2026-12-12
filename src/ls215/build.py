@@ -38,11 +38,20 @@ def main():
             heights[si] = heights.get(si, 0.0) + hsum
         dom = max(atoms.items(), key=lambda kv: (kv[1], heights[kv[0]]))[0]
         lab = label_of(SECTIONS[dom])
+        nblocks = sum(len(parts) for (si, cont, parts) in page)
+        leftover = CONTENT_H - used
+        stretch = 0.0
+        if leftover > 30 and nblocks > 1:
+            stretch = min(6.0, (leftover - 8.0) / (nblocks - 1))
         body = ""
-        for (si, cont, parts) in page:
+        nsec = len(page)
+        for k, (si, cont, parts) in enumerate(page):
             c = cont and pno != last_pno
             body += r_section(SECTIONS[si], cont=c, parts=parts, idx=si,
-                              bare=(c and si != dom))
+                              bare=(c and si != dom), stretch=stretch,
+                              last_sec=(k == nsec - 1))
+        if stretch:
+            used += stretch * max(0, nblocks - 1)
         body_pages.append(page_html(body, lab, pno))
         stats.append({"page": pno, "used": round(used, 1),
                       "empty_pct": round((CONTENT_H - used) / H * 100, 1),

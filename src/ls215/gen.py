@@ -4,9 +4,9 @@ import html, json, os, re, subprocess
 
 W, H = 595.0, 842.0
 C_TOP, C_BOT = 58.0, 812.0
-CONTENT_H = C_BOT - C_TOP - 14.0   # 740 (هامش أمان)
-GAP_BLK = 3.0
-SEC_GAP = 9.0
+CONTENT_H = 754.0
+GAP_BLK = 2.2
+SEC_GAP = 7.0
 PX2PT = 0.75
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = HERE
@@ -64,11 +64,11 @@ body { background:#fff; font-family:'Noto Naskh Arabic'; font-size:7pt; color:#2
 .blk { margin:0; }
 
 ul.b { list-style:none; margin:0; padding:0 10pt 0 0; }
-ul.b li { position:relative; padding:0; margin:0 0 1.2pt 0; line-height:1.62; }
+ul.b li { position:relative; padding:0; margin:0 0 1.2pt 0; line-height:1.52; }
 ul.b li:last-child { margin-bottom:0; }
 ul.b li::before { content:'-'; position:absolute; right:-10pt; top:0; color:#0F2E6B; }
 
-.kv { display:flex; align-items:flex-start; gap:4pt; margin-bottom:1.6pt; line-height:1.62; }
+.kv { display:flex; align-items:flex-start; gap:4pt; margin-bottom:1.6pt; line-height:1.52; }
 .kv:last-child { margin-bottom:0; }
 .kv .t { flex:0 0 auto; background:#fff; border:0.5pt solid #DCD3C0; border-radius:3pt;
          color:#1B4BD8; font-weight:700; padding:0 5pt; }
@@ -230,7 +230,7 @@ def r_block(b, a0=0, a1=None):
         return f'<div class="pyr">{divs}</div>'
     raise ValueError(k)
 
-def r_section(sec, cont=False, parts=None, idx=0, bare=False):
+def r_section(sec, cont=False, parts=None, idx=0, bare=False, stretch=0.0, last_sec=False):
     """parts: list of (block_idx, a0, a1) to render; None = whole section"""
     if bare:
         title = "تكملة المحاضرة السابقة"
@@ -238,9 +238,14 @@ def r_section(sec, cont=False, parts=None, idx=0, bare=False):
         title = sec["title"] + (" (تكملة)" if cont else "")
     if parts is None:
         parts = [(i, 0, atoms_of(b)) for i, b in enumerate(sec["blocks"])]
-    blocks = "".join(
-        f'<div class="blk" data-blk="{bi}">{r_block(sec["blocks"][bi], a0, a1)}</div>'
-        for (bi, a0, a1) in parts)
+    n = len(parts)
+    out = []
+    for k, (bi, a0, a1) in enumerate(parts):
+        st = ""
+        if stretch > 0 and not (last_sec and k == n - 1):
+            st = f' style="margin-bottom:{stretch:.1f}pt"'
+        out.append(f'<div class="blk" data-blk="{bi}"{st}>{r_block(sec["blocks"][bi], a0, a1)}</div>')
+    blocks = "".join(out)
     return (f'<div class="sec" data-i="{idx}">'
             f'<div class="head"><div class="bar">{bdi(title)}</div>'
             f'<div class="line"></div></div>'
@@ -384,7 +389,7 @@ def paginate(sections, meas):
             pages.append(cur)
         cur, used = [], 0.0
 
-    MIN_START = 120.0
+    MIN_START = 90.0
     for si, (sec, m) in enumerate(zip(sections, meas)):
         head = m["head"]
         blocks = m["blocks"]
