@@ -3,7 +3,8 @@
    7 pt body  =  14.11 px
 */
 :root{
-  --paper:#FBFAF6;
+  --paper:#FFFFFF;
+  --material-accent:#2968D0;
   --ink:#111827;
   --deep:#1B3A6B;
   --deep2:#142B52;
@@ -26,7 +27,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#fff}
-.pg{position:relative;width:1200px;height:1697px;background:var(--paper);overflow:hidden;
+.pg{position:relative;width:1200px;height:1697px;background:#fff;overflow:hidden;
   font-family:'Noto Sans Arabic',sans-serif;color:var(--ink);direction:rtl}
 .sheet{width:1200px;height:1697px;position:relative;overflow:hidden;margin:0 auto}
 .sheet>.pg{position:absolute;top:0;right:0}
@@ -48,6 +49,7 @@ html,body{background:#fff}
   background:var(--peach3);opacity:.7}
 .blobC{position:absolute;left:-90px;top:1230px;width:300px;height:300px;border-radius:50%;
   background:var(--peach3);opacity:.55}
+ .blobA,.blobB,.blobC{display:none}
 .edge{position:absolute;top:0;right:0;width:13px;height:100%;
   background:linear-gradient(180deg,var(--accent),var(--alert))}
 .rail{position:absolute;top:112px;right:196px;width:6px;bottom:78px;background:var(--accent);
@@ -255,3 +257,17 @@ html,body{background:#fff}
 .foot .l{color:#0F2E6B;gap:9px}
 .foot .l .pn{font-family:'Noto Kufi Arabic',sans-serif;font-size:17px;font-weight:900}
 .foot .l .lb{font-family:'Noto Kufi Arabic',sans-serif;font-size:11px;font-weight:600}
+
+/* Grill-me decisions 8-14: white paper, restrained material accent, semantic callouts and consistent equations. */
+.pg{background:#fff}
+.edge{width:5px;background:var(--material-accent)}
+.rail{width:3px;background:var(--material-accent);opacity:.48}
+.orn{opacity:.28}
+.box{background:#F5F8FC;border-right:3px solid var(--material-accent);border-radius:4px}
+.box.white{background:#fff;border:1px solid #DCD3C0;border-right:3px solid var(--material-accent)}
+.box.peach{background:#F2F6FC;border-right-color:var(--material-accent)}
+.definition,.box.definition{background:#EDF3FC;border-right:3px solid var(--material-accent);border-radius:4px}
+.example,.box.example{background:#F5F8FC;border:1px solid #DCD3C0;border-top:2px solid var(--material-accent);border-radius:4px}
+.note{background:#FBF5EC;border-right:3px solid #B98A5A;border-radius:4px}
+.formula,.equation,.math-block,.eq{direction:ltr;unicode-bidi:plaintext;text-align:center;font-family:'Liberation Serif',serif;font-weight:600;background:#F2F6FC;border:1px solid #DCD3C0;border-right:3px solid var(--material-accent);border-radius:4px;padding:7px 10px;line-height:1.55}
+.formula-inline,.math-inline{direction:ltr;unicode-bidi:isolate;font-family:'Liberation Serif',serif;font-weight:600;color:var(--deep)}
