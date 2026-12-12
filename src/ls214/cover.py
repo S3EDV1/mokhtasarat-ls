@@ -36,7 +36,7 @@ def cover(code='LS214', title='إدارة الإنتاج', sub='إدارة ال�
        font-family:'Noto Sans Arabic';font-weight:600;font-size:25px;color:#fff">المراجعة النهائية الشاملة في:</div>
   <div style="position:absolute;left:420px;right:83px;top:704px;text-align:right;
        font-family:'Noto Sans Arabic';font-weight:900;font-size:28px;color:#fff;letter-spacing:1px">{code}</div>
-  <div style="position:absolute;left:300px;right:83px;top:790px;text-align:right;
+  <div style="position:absolute;left:300px;right:83px;top:790px;text-align:center;
        font-family:'Noto Sans Arabic';font-weight:900;font-size:87px;color:#fff;line-height:1.2">{title}</div>
   <div style="position:absolute;right:83px;top:937px;width:170px;height:2.6px;background:#fff;border-radius:2px"></div>
 
@@ -55,7 +55,7 @@ def cover(code='LS214', title='إدارة الإنتاج', sub='إدارة ال�
 
   <div style="position:absolute;left:45px;top:1478px;font-family:'Noto Sans Arabic';font-weight:900;
        font-size:62px;color:{BLUE};letter-spacing:1px">{code}</div>
-  <div style="position:absolute;left:48px;top:1586px;font-family:'Noto Sans Arabic';font-weight:600;
-       font-size:28px;color:{BLUE}">إدارة الإنتاج</div>
+  <div style="position:absolute;left:0;top:1582px;width:268px;text-align:center;font-family:'Noto Sans Arabic';font-weight:700;
+       font-size:34px;color:{BLUE};line-height:1.3">إدارة الإنتاج</div>
   <div style="position:absolute;left:48px;top:1652px;width:100px;height:2.4px;background:#8FB0F0"></div>
 </div></div>'''
