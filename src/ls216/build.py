@@ -92,13 +92,13 @@ table.t {{ width:100%; border-collapse:collapse; margin:0 0 2.6mm 0; }}
 table.t th {{ background:{NAVY}; color:#fff; font-family:'Noto Sans Arabic'; font-weight:700; font-size:7pt;
               padding:1.15mm 2mm; text-align:right; }}
 table.t th.c {{ text-align:center; }}
-table.t td {{ font-size:7pt; line-height:1.5; padding:1.0mm 2mm; background:{PANEL}; vertical-align:middle; }}
+table.t td {{ font-size:7pt; line-height:1.5; padding:0.9mm 2mm; background:{PANEL}; vertical-align:middle; }}
 table.t tr.alt td {{ background:#FBFAF6; }}
 table.t td.term {{ color:{BLUE}; font-family:'Noto Sans Arabic'; font-weight:800; }}
 table.t td.en {{ font-family:'Liberation Serif'; color:{INK}; text-align:center; direction:ltr; }}
 table.t td.num {{ text-align:center; font-family:'Noto Sans Arabic'; font-weight:800; color:{BLUE}; width:5%; }}
 .term {{ background:#FBFAF6; border-right:1.1mm solid {BLUE}; border-radius:1mm;
-         padding:1.15mm 2.8mm 1.45mm; margin:0 0 1.55mm 0; }}
+         padding:1.1mm 2.8mm 1.35mm; margin:0 0 1.25mm 0; }}
 .thead {{ display:flex; justify-content:space-between; align-items:baseline; gap:3mm; }}
 .tar {{ font-family:'Noto Sans Arabic'; font-weight:900; font-size:8.4pt; color:{NAVY}; }}
 .ten {{ font-family:'Liberation Serif'; font-weight:bold; font-size:7pt; color:{BLUE}; direction:ltr;
@@ -116,7 +116,7 @@ ul.b li:before {{ content:"–"; position:absolute; right:0.6mm; color:{BLUE}; f
          font-size:7pt; line-height:1.62; margin:0 0 2.4mm 0; }}
 .kvt {{ width:100%; border-collapse:collapse; margin:0 0 2.4mm 0; }}
 .kvt .cap {{ font-family:'Noto Sans Arabic'; font-weight:800; font-size:7pt; color:{NAVY}; padding:0 0 1mm 0; }}
-.kvt td {{ font-size:7pt; line-height:1.5; padding:1mm 2mm; background:{PANEL}; }}
+.kvt td {{ font-size:7pt; line-height:1.5; padding:0.85mm 2mm; background:{PANEL}; }}
 .kvt tr.alt td {{ background:#FBFAF6; }}
 .kvt td.n {{ width:9%; white-space:nowrap; text-align:center; color:{BLUE}; font-family:'Noto Sans Arabic'; font-weight:800; }}
 .kvt td.e {{ width:38%; font-family:'Liberation Serif'; direction:ltr; text-align:left; color:#374151; white-space:nowrap; }}
@@ -292,7 +292,7 @@ def main():
     # if the last content page is thin, pull trailing blocks down from the page before
     if len(pages) > 1:
         while (pages[-1]["used"] < 0.62 * avail and len(pages[-2]["items"]) > 1
-               and (pages[-2]["used"] - H[pages[-2]["items"][-1]]) >= 0.85 * avail):
+               and (pages[-2]["used"] - H[pages[-2]["items"][-1]]) >= 0.80 * avail):
             i = pages[-2]["items"].pop()
             pages[-2]["used"] -= H[i]
             pages[-1]["items"].insert(0, i)
