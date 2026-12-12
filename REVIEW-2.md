@@ -278,6 +278,13 @@
 
 ## 4) كوميتات جولة الإصلاح
 
+### تنفيذ القرارات المستلمة
+- LS211: [afeb769](https://github.com/S3EDV1/mokhtasarat-ls/commit/afeb76964c73ec1c422e0529a79c3bae0f85bc8a)
+- LS215: [620c0f1](https://github.com/S3EDV1/mokhtasarat-ls/commit/620c0f1130fadc919b01f55ea37a5934328e0139)
+- LS216: [2fd200d](https://github.com/S3EDV1/mokhtasarat-ls/commit/2fd200da86389b4882d76f093f3f79a78323b97d)
+- تحديث التقرير: [8568f83](https://github.com/S3EDV1/mokhtasarat-ls/commit/8568f83bad5d4b68b135e5e38a03e73ee45c945b) و[ff46408](https://github.com/S3EDV1/mokhtasarat-ls/commit/ff4640890f6578283e84616aa9271c27e2ee16c0)
+
+
 - LS211: [5b34622](https://github.com/S3EDV1/mokhtasarat-ls/commit/5b34622d5cf1f69c6c89f1476b733e5680442fd0) و[4ef92aa](https://github.com/S3EDV1/mokhtasarat-ls/commit/4ef92aaa964ee9b1971d5072ee4d862268248b3f)
 - LS212: [130cd11](https://github.com/S3EDV1/mokhtasarat-ls/commit/130cd117c5e16566cb43a01b91f470aa74c93185)
 - LS213: [86826f7](https://github.com/S3EDV1/mokhtasarat-ls/commit/86826f78469e588c7af0edb27c021d225ece6f26)، [2700597](https://github.com/S3EDV1/mokhtasarat-ls/commit/2700597870f794c628f54aa06b512d16d0ee8fc6)، [e179c76](https://github.com/S3EDV1/mokhtasarat-ls/commit/e179c7625c6066b4962a5f9a4842293e75400b59)، [d1b1c36](https://github.com/S3EDV1/mokhtasarat-ls/commit/d1b1c36d8bbb35c20e031a468059c3a5d14786fa)، [b483fde](https://github.com/S3EDV1/mokhtasarat-ls/commit/b483fde8a40306d8227b011992ff8136fbe2a055)
