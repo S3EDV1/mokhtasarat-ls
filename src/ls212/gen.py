@@ -180,10 +180,8 @@ code.ic { font-family:'Liberation Mono',monospace; font-size:7pt; background:#F3
           font-family:'Noto Sans Arabic'; font-weight:700; font-size:12pt; line-height:1; white-space:nowrap; }
 .cv-code { position:absolute; top:297.8pt; right:36.8pt; color:#fff; font-family:'Liberation Serif';
            font-weight:700; font-size:17.5pt; line-height:1; letter-spacing:0; white-space:nowrap; }
-.cv-title { position:absolute; top:338pt; left:135pt; right:35.9pt; color:#fff; font-family:'Noto Sans Arabic';
-            font-weight:900; font-size:53.5pt; line-height:1.1; text-align:center; }
-.cv-trule { position:absolute; top:472pt; right:34.6pt; width:84.4pt; height:0.8pt;
-            background:rgba(255,255,255,.8); }
+.cv-title { position:absolute; top:338pt; left:135pt; width:460pt; color:#fff; font-family:'Noto Sans Arabic';
+            font-weight:900; font-size:46pt; line-height:1.1; text-align:center; }
 .cv-inc { position:absolute; top:670.7pt; right:34.3pt; color:#1A2430; font-family:'Noto Sans Arabic';
           font-weight:700; font-size:12.9pt; line-height:1; white-space:nowrap; }
 .cv-inc2 { position:absolute; top:700.3pt; right:34.3pt; color:#1A2430; font-family:'Noto Sans Arabic';
@@ -193,13 +191,13 @@ code.ic { font-family:'Liberation Mono',monospace; font-size:7pt; background:#F3
           font-weight:400; font-size:10.6pt; line-height:1; white-space:nowrap; }
 .cv-name { position:absolute; top:758pt; right:34.2pt; color:#1A2430; font-family:'Noto Sans Arabic';
            font-weight:700; font-size:14pt; line-height:1; white-space:nowrap; }
-.cv-footcode { position:absolute; top:780pt; left:0; width:595pt; text-align:center; color:#1D4ED7;
+.cv-footcode { position:absolute; top:780pt; left:25pt; text-align:left; color:#1D4ED7;
                font-family:'Liberation Serif'; font-weight:700; font-size:34pt; line-height:1;
                letter-spacing:0; white-space:nowrap; }
-.cv-footsub { position:absolute; top:813pt; left:0; width:595pt; text-align:center;
+.cv-footsub { position:absolute; top:822pt; left:25pt; width:105pt; text-align:left;
               color:#0C1425; font-family:'Noto Sans Arabic'; font-weight:600; font-size:9.5pt;
               line-height:1.25; white-space:normal; }
-.cv-footrule { position:absolute; top:826pt; left:266.75pt; width:61.5pt; height:2.8pt;
+.cv-footrule { position:absolute; top:813.5pt; left:40.55pt; width:61.5pt; height:2.8pt;
                background:rgba(29,78,215,.47); }
 /* Unified Arabic typography: Sans body, Kufi headings. */
 body, .out .lbl { font-family:'Noto Sans Arabic',sans-serif !important; }
@@ -344,7 +342,6 @@ def cover_html():
 <div class="cv-pre">المراجعة النهائية الشاملة في:</div>
 <div class="cv-code">LS212</div>
 <div class="cv-title">البرمجة الهيكلية<br>المتقدمة</div>
-<div class="cv-trule"></div>
 <div class="cv-inc">تشمل هذه المذكرة:</div>
 <div class="cv-inc2">شرح مبسط للمنهج بالكامل • أمثلة وتطبيقات عملية</div>
 <div class="cv-rule2"></div>
