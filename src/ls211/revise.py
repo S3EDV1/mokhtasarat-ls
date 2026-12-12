@@ -9,7 +9,7 @@ def rect(p,box,fill):p.draw_rect(R(box),fill=fill,color=None)
 def txt(p,box,t,size=8,align='right',font=ARB,c=ink,rtl=True,markup=False):
     if rtl: align={'left':'right','right':'left'}.get(align,align)
     rr=R(box); direction='rtl' if rtl else 'ltr'; t=t if markup else html.escape(t.translate(num));
-    css=f'@font-face{{font-family:F;src:url({font})}} body,div{{font-family:F;direction:{direction};text-align:{align};font-size:{size}pt;color:#{c};margin:0;padding:0;line-height:1.23}}'
+    css=f'@font-face{{font-family:F;src:url({font})}} body,div{{font-family:F;direction:{direction};text-align:{align};font-size:{size}pt;color:#{c};margin:0;padding:0;line-height:1.24}}'
     if size < 7: raise ValueError(size)
     a,sc=p.insert_htmlbox(rr,f'<div dir="{direction}">{t}</div>',css=css,archive=A,scale_low=1)
     if a<0 or sc<.999: raise ValueError((box,t,size,a,sc))
