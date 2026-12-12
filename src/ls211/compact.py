@@ -110,10 +110,18 @@ def reflow(layout, funcs):
     finally: layout['O'].close();layout['O']=output
     practical=next(i for i,b in enumerate(blocks) if b.label.startswith('سكشن'))
     groups=partitions(blocks[:practical])+partitions(blocks[practical:])
+    first_pages={}
     for i,group in enumerate(groups,2):
         labels=list(dict.fromkeys(b.label for b in group))
         first=labels[0].split();last=labels[-1].split()
         label=labels[0] if len(labels)==1 else f'{first[0]} {first[1]} / {last[-1]}'
+        for source_label in labels:
+            if source_label.startswith('محاضرة'):
+                for number in layout['re'].findall(r'\\d+', source_label):
+                    first_pages.setdefault(f'محاضرة {int(number)}', i + 1)
+            elif source_label.startswith('سكشن'):
+                for number in layout['re'].findall(r'\\d+', source_label):
+                    first_pages.setdefault(f'سكشن {int(number)}', i + 1)
         p=layout['frame'](label,i)
         y=TOP
         for b in group:
@@ -125,3 +133,4 @@ def reflow(layout, funcs):
             y+=b.height+b.after
         print(f'Reflowed {i}: {[b.original_page for b in (group[0],group[-1])]}, body ends at {y-group[-1].after:.1f} pt')
     scratch.close();layout['table']=original_table
+    return first_pages
