@@ -4,8 +4,8 @@ import pymupdf as f
 ROOT=Path(__file__).resolve().parent
 S=json.loads((ROOT/'spec/all.json').read_text(encoding='utf-8')); O=f.open(); R=f.Rect
 A=f.Archive(os.environ.get('NOTO_FONT_DIR','/usr/share/fonts/truetype/noto')); ARB='NotoSansArabic-Regular.ttf'; BOLD='NotoSansArabic-Bold.ttf'; BLACK='NotoSansArabic-Black.ttf'; KUF='NotoKufiArabic-Black.ttf';
-P=(.980392,.980392,.960784); N=(.060,.180,.420); Sand=(.95,.89,.83); foot=(.8667,.9098,.9882); blue=(.78,.83,.96); tan=(.947,.93,.89); ink='152842'; num=str.maketrans('٠١٢٣٤٥٦٧٨٩','0123456789')
-def rect(p,box,fill):p.draw_rect(R(box),fill=fill,color=None)
+P=(.980392,.980392,.960784); N=(.060,.180,.420); Sand=(.95,.89,.83); foot=(.8667,.9098,.9882); blue=(.78,.83,.96); tan=(.947,.93,.89); ink='152842'; TABLE_HEAD=(.060,.180,.420); TABLE_BODY=(.961,.945,.918); TABLE_BORDER=(.863,.827,.753); CELL_PAD=5; GAP_MAIN=9; GAP_BODY=8; num=str.maketrans('٠١٢٣٤٥٦٧٨٩','0123456789')
+def rect(p,box,fill,stroke=None,width=.5):p.draw_rect(R(box),fill=fill,color=stroke,width=width)
 def txt(p,box,t,size=8,align='right',font=ARB,c=ink,rtl=True,markup=False):
     if rtl: align={'left':'right','right':'left'}.get(align,align)
     rr=R(box); direction='rtl' if rtl else 'ltr'; t=t if markup else html.escape(t.translate(num));
@@ -26,12 +26,12 @@ def head(p,y,t,main=False,cold=False):
     x=37 if main else 49; edge=553; h=29 if main else 21
     if main:rect(p,(x,y,edge,y+h),blue if cold else Sand); rect(p,(x+8,y+2,edge,y+h-2),N)
     else:rect(p,(x,y,edge,y+h),N)
-    txt(p,(x+14,y+2,edge-10,y+h-1),t,12 if main else 8,'right',KUF,'ffffff'); return y+h+8
+    txt(p,(x+14,y+2,edge-10,y+h-1),t,12 if main else 8,'right',KUF,'ffffff'); return y+h+(GAP_MAIN if main else GAP_BODY)
 
-def para(p,y,t,size=8,gap=7.5):
+def para(p,y,t,size=8,gap=GAP_BODY):
     used=txt(p,(46,y,551,y+66),re.sub(r'<br\s*/?>',' ',html.unescape(t)).strip(),size);return y+used+gap
 
-def paras(p,y,texts,size=8,gap=7):
+def paras(p,y,texts,size=8,gap=GAP_BODY):
     for t in texts:y=para(p,y,t,size,gap)
     return y
 
@@ -43,8 +43,8 @@ def table(p,y,headings,rows,widths,heights=None,size=8):
     for i,row in enumerate([headings]+rows):
         h=height[i];x=552
         for v,w in zip(row,widths):
-            l=x-w; c='ffffff' if i==0 else ink; rect(p,(l+1,y,x-1,y+h-2),N if i==0 else (tan if i%2 else (.97,.95,.91)))
-            rtl=bool(re.search('[\u0600-\u06ff]',v));txt(p,(l+5,y+3,x-5,y+h-1),v,size,'center',BOLD if i==0 else ARB,c,rtl=rtl);x=l
+            l=x-w; c='ffffff' if i==0 else ink; rect(p,(l+1,y,x-1,y+h-2),TABLE_HEAD if i==0 else (TABLE_BODY if i%2 else (.985,.978,.961)),TABLE_BORDER,.5)
+            rtl=bool(re.search('[\u0600-\u06ff]',v));txt(p,(l+CELL_PAD,y+3,x-CELL_PAD,y+h-1),v,size,'center',BOLD if i==0 else ARB,c,rtl=rtl);x=l
         y+=h
     return y+8
 
