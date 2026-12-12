@@ -37,7 +37,7 @@ def _run(toc=None, render=True, extra_offset=0):
     return build.build(
         blocks, '/downloads/kit214/ls214.pdf', 'LS214 - إدارة الإنتاج', COURSE,
         {i: labels[i] for i in range(len(blocks))},
-        cover_html=cover.cover(code='LS214', title='إدارة الإنتاج', sub='إدارة الإنتاج (1)'),
+        cover_html=cover.cover(code='LS214', title='إدارة الإنتاج', sub='إدارة الإنتاج'),
         toc=toc, render=render, extra_offset=extra_offset)
 
 
