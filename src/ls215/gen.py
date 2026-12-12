@@ -5,8 +5,8 @@ import html, json, os, re, subprocess
 W, H = 595.0, 842.0
 C_TOP, C_BOT = 58.0, 812.0
 CONTENT_H = 754.0
-GAP_BLK = 2.2
-SEC_GAP = 7.0
+GAP_BLK = 3.0
+SEC_GAP = 9.0
 PX2PT = 0.75
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = HERE
@@ -60,15 +60,15 @@ body { background:#fff; font-family:'Noto Naskh Arabic'; font-size:7pt; color:#2
 .line { position:relative; height:1.4pt; margin-top:2pt; background:#0F2E6B; opacity:.9; }
 .line::after { content:''; position:absolute; right:0; top:-2.2pt; width:5pt; height:5.6pt;
                background:#3C74D6; }
-.body { display:flex; flex-direction:column; gap:3pt; margin-top:3.5pt; }
+.body { display:flex; flex-direction:column; gap:3pt; margin-top:4pt; }
 .blk { margin:0; }
 
 ul.b { list-style:none; margin:0; padding:0 10pt 0 0; }
-ul.b li { position:relative; padding:0; margin:0 0 1.2pt 0; line-height:1.58; }
+ul.b li { position:relative; padding:0; margin:0 0 1.2pt 0; line-height:1.62; }
 ul.b li:last-child { margin-bottom:0; }
 ul.b li::before { content:'-'; position:absolute; right:-10pt; top:0; color:#0F2E6B; }
 
-.kv { display:flex; align-items:flex-start; gap:4pt; margin-bottom:1.6pt; line-height:1.58; }
+.kv { display:flex; align-items:flex-start; gap:4pt; margin-bottom:1.6pt; line-height:1.62; }
 .kv:last-child { margin-bottom:0; }
 .kv .t { flex:0 0 auto; background:#fff; border:0.5pt solid #DCD3C0; border-radius:3pt;
          color:#1B4BD8; font-weight:700; padding:0 5pt; }
@@ -81,7 +81,7 @@ table.tb thead th { background:#0F2E6B; color:#fff; font-weight:700; font-size:7
 table.tb thead th:first-child { border-radius:0 4pt 4pt 0; }
 table.tb thead th:last-child { border-radius:4pt 0 0 4pt; }
 table.tb tbody td { background:#F5F1EA; padding:2.2pt 5pt; font-size:7pt; text-align:right;
-                    vertical-align:top; line-height:1.58; }
+                    vertical-align:top; line-height:1.62; }
 table.tb tbody tr td:first-child { border-radius:0 4pt 4pt 0; }
 table.tb tbody tr td:last-child { border-radius:4pt 0 0 4pt; }
 td.ltr, th.ltr { direction:ltr; text-align:left; font-family:'Liberation Serif'; }
@@ -89,7 +89,7 @@ td.mono, th.mono { direction:ltr; text-align:left; font-family:'Liberation Mono'
 
 .code { direction:ltr; text-align:left; background:#F3F6FD; border-left:2pt solid #0F2E6B;
         border-radius:3pt; padding:3.5pt 6pt; font-family:'Liberation Mono'; font-size:7pt;
-        line-height:1.5; white-space:pre; color:#1A2233; }
+        line-height:1.55; white-space:pre; color:#1A2233; }
 .out { direction:ltr; text-align:left; background:#F5F1EA; border-radius:3pt;
        padding:3pt 6pt; font-family:'Liberation Mono'; font-size:7pt; line-height:1.5;
        white-space:pre; }
@@ -98,7 +98,7 @@ td.mono, th.mono { direction:ltr; text-align:left; font-family:'Liberation Mono'
 
 .cards { display:flex; gap:4pt; }
 .cards .c { flex:1 1 0; background:#fff; border:0.5pt solid #E2D9C7; border-top:2pt solid #0F2E6B;
-            border-radius:3pt; padding:2.5pt 6pt; line-height:1.55; }
+            border-radius:3pt; padding:2.5pt 6pt; line-height:1.60; }
 .cards .c b { color:#0F2E6B; display:block; font-weight:700; }
 
 .note { background:#FDF4E8; border-right:2.5pt solid #C08A45; border-radius:2pt;
