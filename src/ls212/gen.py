@@ -284,7 +284,7 @@ def r_block(b, a0=0, a1=None):
     if k == "pyr":
         items = b[1]
         widths = [46, 68, 92] if len(items) == 3 else [40 + i * 18 for i in range(len(items))]
-        colors = ["#0F2E6B", "#27509E", "#4E7BC9", "#7FA3E0"]
+        colors = ["#0F2E6B", "#2E8B78", "#5DA99A", "#A7D2C7"]
         divs = "".join(
             f'<div style="width:{widths[i]}%;background:{colors[min(i, 3)]}">{bdi(t)}</div>'
             for i, t in enumerate(items))
