@@ -16,6 +16,7 @@ def txt(p,box,t,size=8,align='right',font=ARB,c=ink,rtl=True,markup=False):
     return rr.height-a
 
 def frame(label,n,cold=False):
+    n += 1  # page 2 is reserved for the shared TOC-C page
     p=O.new_page(width=595,height=842); rect(p,p.rect,P); rect(p,(0,0,595,56),Sand); rect(p,(0,813,595,842),foot)
     rect(p,(23,16,103,55),N);txt(p,(23,20,103,42),'الملخص',11,'center',BLACK,'ffffff');txt(p,(23,40,103,55),label,7,'center',BOLD,'ffffff')
     txt(p,(17,820,45,840),str(n),11,'center',BLACK,rtl=False);txt(p,(50,819,160,840),label,8,'left',BOLD)
@@ -50,6 +51,55 @@ def table(p,y,headings,rows,widths,heights=None,size=8):
     return y+8
 
 def keys(n,k):return [S[str(n)][i] for i in k.split()]
+
+
+def toc_page():
+    """Insert the shared TOC-C card design as physical page 2."""
+    p = O.new_page(pno=1, width=595, height=842)
+    white = (1, 1, 1); navy = (0.106, 0.227, 0.420)
+    pale = (0.969, 0.980, 1.0); border = (0.882, 0.914, 0.957)
+    blue = (0.361, 0.478, 0.659); peach = (0.914, 0.725, 0.541)
+    footc = (0.910, 0.937, 0.984)
+    rect(p, (0, 0, 595, 842), white)
+    txt(p, (30, 30, 320, 78), 'فهرس المحتويات', 25, 'right', KUF, '1B3A6B')
+    p.draw_round_rect(R((365, 35, 565, 70)), radius=8, color=navy, fill=navy)
+    txt(p, (375, 40, 555, 65), 'LS211 · قواعد البيانات', 9, 'center', KUF, 'ffffff')
+    rows = [
+        ('المحاضرات', [
+            ('١', 'مقدمة عن قواعد البيانات', 3),
+            ('٣', 'أنواع المستخدمين ولغات تعريف المنظور', 6),
+            ('٤', 'هيكل نظام قاعدة البيانات والمنظور الثلاثي', 8),
+            ('٦', 'أنواع العلاقات', 11),
+            ('٧', 'التطبيع', 13),
+            ('٨', 'الروابط والعلاقات', 16),
+        ]),
+        ('السكاشن', [
+            ('١', 'التعريفات والكائنات', 18),
+            ('٢', 'الاستعلامات', 21),
+            ('٣', 'النماذج في Access', 23),
+            ('٤', 'التقارير في Access', 27),
+            ('٥', 'العلاقات بين الجداول', 30),
+        ]),
+    ]
+    y = 94
+    for group_name, items in rows:
+        p.draw_round_rect(R((34, y, 561, y + 26)), radius=6, color=navy, fill=navy)
+        txt(p, (48, y + 3, 548, y + 23), group_name, 10, 'right', KUF, 'ffffff')
+        y += 32
+        for idx, (number, title, page_no) in enumerate(items):
+            bottom = y + 34
+            p.draw_round_rect(R((34, y, 561, bottom)), radius=7, color=border, fill=pale)
+            strip_color = navy if idx % 2 == 0 else peach
+            p.draw_round_rect(R((43, y + 5, 50, bottom - 5)), radius=3, color=strip_color, fill=strip_color)
+            txt(p, (59, y + 6, 103, bottom - 5), number, 10, 'center', KUF, '5C7AA8', markup=True)
+            txt(p, (112, y + 5, 475, bottom - 5), title, 8.2, 'right', KUF, '1B3A6B')
+            p.draw_round_rect(R((487, y + 4, 548, bottom - 4)), radius=12, color=navy, fill=navy)
+            txt(p, (490, y + 7, 545, bottom - 7), str(page_no).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩')), 9, 'center', KUF, 'ffffff', markup=True)
+            y = bottom + 4
+        y += 9
+    rect(p, (0, 812, 595, 842), footc)
+    txt(p, (34, 817, 300, 837), 'قواعد البيانات (1) · LS211', 7.5, 'right', KUF, '1B3A6B')
+    txt(p, (520, 817, 560, 837), '٢', 8, 'center', KUF, '1B3A6B', markup=True)
 
 def cover():
     import livecover
@@ -132,6 +182,7 @@ if __name__=='__main__':
     cover()
     from compact import reflow
     reflow(globals(),changed)
+    toc_page()
     O.subset_fonts(); O.save(args.output,garbage=4,deflate=True,use_objstms=1)
     if args.preview_dir:
         args.preview_dir.mkdir(parents=True,exist_ok=True)
