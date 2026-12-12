@@ -209,7 +209,9 @@ def render_block(b):
         return '<ul class="b">' + "".join(f"<li>{esc(x)}</li>" for x in b["items"]) + "</ul>"
     if t == "note":
         cls = "note eq" if b.get("eq") else "note"
-        return f'<div class="{cls}" dir="rtl">\u200f{esc(b["text"])}</div>'
+        direction = "ltr" if b.get("eq") else "rtl"
+        mark = "" if b.get("eq") else "\u200f"
+        return f'<div class="{cls}" dir="{direction}">{mark}{esc(b["text"])}</div>'
     raise ValueError(t)
 
 
