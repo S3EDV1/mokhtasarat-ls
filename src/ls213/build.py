@@ -13,7 +13,7 @@ AR_D = str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩')
 def ar_num(html):
     """Latin numerals -> Arabic-Indic (skips digits glued to Latin letters, e.g. LS213)."""
     def conv(m):
-        return m.group(0).translate(AR_D).replace(',', '٬')
+        return m.group(0).translate(AR_D).replace(',', '٬').replace('.', '٫')
     rx=r'(?<![A-Za-z0-9])(\d[\d,]*(?:\.\d+)?)(?![A-Za-z])'
     return ''.join(x if x.startswith('<') else _re.sub(rx,conv,x) for x in _re.split(r'(<[^>]*>)', html))
 
