@@ -4,6 +4,7 @@ import base64, json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.dirname(HERE))
 from toc_c import CSS as TOC_CSS, render_page
 from content_a import L1, L2, L3
 from content_b import L4, L5, L6
