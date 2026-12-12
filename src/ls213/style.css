@@ -27,7 +27,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#fff}
 .pg{position:relative;width:1200px;height:1697px;background:var(--paper);overflow:hidden;
-  font-family:'Noto Naskh Arabic',serif;color:var(--ink);direction:rtl}
+  font-family:'Noto Sans Arabic',sans-serif;color:var(--ink);direction:rtl}
 .sheet{width:1200px;height:1697px;position:relative;overflow:hidden;margin:0 auto}
 .sheet>.pg{position:absolute;top:0;right:0}
 @media print{
@@ -54,7 +54,7 @@ html,body{background:#fff}
   border-radius:3px;opacity:.9}
 .orn{position:absolute;top:120px;right:214px;bottom:96px;width:34px;overflow:hidden;opacity:.75;
   display:flex;flex-direction:column;align-items:center;gap:11px}
-.orn span{writing-mode:vertical-rl;font-family:'Noto Naskh Arabic',serif;font-size:9.3px;
+.orn span{writing-mode:vertical-rl;font-family:'Noto Sans Arabic',sans-serif;font-size:9.3px;
   color:var(--orn);letter-spacing:.04em}
 .orn i{display:block;width:5px;height:5px;border:1px solid var(--orn);border-radius:50%;opacity:.8}
 
@@ -204,7 +204,7 @@ html,body{background:#fff}
 .cv .inc{position:absolute;top:1090px;left:150px;width:700px;text-align:right;color:#1A1A1A;
   font-family:'Noto Sans Arabic',sans-serif;font-weight:800;font-size:20px}
 .cv .inc2{position:absolute;top:1130px;left:150px;width:700px;text-align:right;color:#222;
-  font-family:'Noto Naskh Arabic',serif;font-weight:700;font-size:19px}
+  font-family:'Noto Sans Arabic',sans-serif;font-weight:700;font-size:19px}
 .cv .hr2{position:absolute;top:1195px;left:120px;width:720px;height:1px;background:#C9CACD}
 .cv .div{position:absolute;top:1225px;left:150px;width:700px;text-align:right;color:#3A3A3A;
   font-family:'Noto Sans Arabic',sans-serif;font-weight:700;font-size:15.5px}
@@ -231,3 +231,7 @@ html,body{background:#fff}
 .in .h2 .bar,.in .h3,.in .tb .td,.in .tb .th,.in .tb .td b{font-size:14.11px}
 .in{bottom:92px}
 .in #fit :not(.h1):not(.h1 *){font-size:14.11px !important}
+
+/* Unified Arabic typography: Sans body, Kufi headings. */
+.pg, .orn span, .cv .inc2 { font-family:'Noto Sans Arabic',sans-serif !important; }
+.tab .a, .h1 .bar, .h2 .bar, .h3, .tb .th, .rt.head .v span, .ctitle .t, .cband, .tgt, .tline .tt { font-family:'Noto Kufi Arabic',sans-serif !important; }
