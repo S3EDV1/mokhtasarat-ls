@@ -117,10 +117,10 @@ def reflow(layout, funcs):
         label=labels[0] if len(labels)==1 else f'{first[0]} {first[1]} / {last[-1]}'
         for source_label in labels:
             if source_label.startswith('محاضرة'):
-                for number in layout['re'].findall(r'\\d+', source_label):
+                for number in layout['re'].findall(r'\d+', source_label):
                     first_pages.setdefault(f'محاضرة {int(number)}', i + 1)
             elif source_label.startswith('سكشن'):
-                for number in layout['re'].findall(r'\\d+', source_label):
+                for number in layout['re'].findall(r'\d+', source_label):
                     first_pages.setdefault(f'سكشن {int(number)}', i + 1)
         p=layout['frame'](label,i)
         y=TOP
