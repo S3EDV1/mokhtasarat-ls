@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
 import json, os, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from toc_c import CSS as TOC_CSS, render_page
+
 from gen import (r_section, page_html, cover_html, doc, measure, paginate,
                  block_height, CONTENT_H, H, ar_num, CHROME, OUT)
 from content_a import PART_A
@@ -17,7 +20,7 @@ def main():
     pages = paginate(SECTIONS, meas)
     body_pages, stats = [], []
     last_pno = len(pages) + 1
-    for pno, page in enumerate(pages, start=2):
+    for pno, page in enumerate(pages, start=3):
         body = ""
         used = 0.0
         for (si, cont, parts) in page:
@@ -57,7 +60,24 @@ def main():
                       "empty_pct": round((CONTENT_H - used) / H * 100, 1),
                       "label": lab,
                       "parts": [[si, cont, parts] for (si, cont, parts) in page]})
-    html = doc(page_html(cover_html(), "", 0, cover=True) + "".join(body_pages))
+        # TOC-C page 2; entries are derived from the actual page packing above.
+    first = {}
+    for physical_page, page_parts in enumerate(pages, start=3):
+        for (si, _cont, _parts) in page_parts:
+            sec = SECTIONS[si]
+            name = label_of(sec)
+            if name not in first:
+                title_text = sec.get('title') or name
+                title_text = re.sub(r'^(?:المحاضرة|محاضرة|السكشن|سكشن)\s*[٠-٩\d]+\s*[:：]?\s*', '', title_text)
+                first[name] = (physical_page, title_text)
+    lectures, sections = [], []
+    for name, (physical_page, title_text) in first.items():
+        target = lectures if name.startswith('محاضرة') else sections
+        target.append((len(target) + 1, title_text, physical_page))
+    toc_html = render_page([('المحاضرات', lectures), ('السكاشن', sections)],
+                           'LS215 · القانون التجاري', 'القانون التجاري · LS215', page_number=2)
+    html = doc(page_html(cover_html(), '', 0, cover=True) + toc_html + ''.join(body_pages))
+    html = html.replace('</style>', TOC_CSS + '</style>', 1)
     path = f"{OUT}/ls215.html"
     open(path, "w", encoding="utf-8").write(html)
     pdf = f"{OUT}/LS215.pdf"
