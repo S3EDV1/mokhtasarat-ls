@@ -117,11 +117,11 @@ td.mono, th.mono { direction:ltr; text-align:left; font-family:'Liberation Mono'
 .codewrap-code { flex:1 1 auto; min-width:0; }
 .codewrap .outwrap { flex:0 0 auto; max-width:45%; }
 .outwrap { text-align:right; }
-.out { display:inline-flex; align-items:flex-start; gap:5pt; background:#F5F1EA;
+.out { display:inline-flex; align-items:flex-start; gap:5pt; background:#F3F6FD; border:0.5pt solid #DCD3C0; border-left:2pt solid #0F2E6B;
        border-radius:3pt; padding:3pt 6pt; }
 .out .lbl { flex:0 0 auto; color:#0F2E6B; font-weight:700; font-size:7.6pt; }
 .out .olines { flex:1 1 auto; direction:ltr; text-align:left; white-space:pre;
-               font-family:'Liberation Mono'; font-size:7.6pt; line-height:1.5; }
+               font-family:'Liberation Mono',monospace; font-size:7pt; line-height:1.48; }
 
 .cards { display:flex; gap:4pt; }
 .cards .c { flex:1 1 0; background:#fff; border:0.5pt solid #E2D9C7; border-top:2pt solid #0F2E6B;
@@ -138,7 +138,7 @@ td.mono, th.mono { direction:ltr; text-align:left; font-family:'Liberation Mono'
 .pyr { display:flex; flex-direction:column; align-items:center; gap:1.4pt; }
 .pyr div { text-align:center; color:#fff; font-weight:700; border-radius:2pt; padding:1.6pt 0 2pt; }
 
-code.ic { font-family:'Liberation Mono'; font-size:7.6pt; background:#EFF3FB; border-radius:2pt;
+code.ic { font-family:'Liberation Mono',monospace; font-size:7pt; background:#F3F6FD; border:0.5pt solid #DCD3C0; border-radius:2pt;
           padding:0 2pt; direction:ltr; unicode-bidi:isolate; }
 
 .cover { background:#FFFFFF; }
