@@ -90,8 +90,8 @@ L7 = [
      "eg": "الرسم البياني (Graph) هو تمثيل بصري لعلاقة بين متغيرين، وبيترسم عادة بمقياس رسم محدد. الهدف منه إنه يسهّل تحليل العلاقة بين المتغيرين."},
 
     {"t": "term", "lec": 7, "ar": "الإنفاق القومي الإجمالي (GNE)", "en": "Gross National Expenditure",
-     "def_en": "Original Text: The sum of all spending on consumption and investment plus government spending on goods and services and net exports (exports minus imports). Equivalent in value to GDP.",
-     "def_ar": "مجموع الإنفاق الاستهلاكي والاستثماري والحكومي مضافاً إليه صافي الصادرات، وتتعادل قيمته مع الناتج المحلي الإجمالي (GDP).",
+     "def_en": "Original Text: The sum of spending on consumption and investment plus government spending on goods and services and net imports (imports minus exports). GNE equals GDP plus net imports.",
+     "def_ar": "مجموع الإنفاق الاستهلاكي والاستثماري والحكومي مضافاً إليه صافي الواردات (الواردات ناقص الصادرات)، ويساوي الناتج المحلي الإجمالي مضافاً إليه صافي الواردات.",
      "eg": "الإنفاق القومي الإجمالي هو مجموع الإنفاق على الاستهلاك والاستثمار والإنفاق الحكومي على السلع والخدمات. وبيتساوى مع الناتج المحلي الإجمالي (GDP) مضافًا إليه صافي الواردات، يعني الواردات ناقص الصادرات: GNE = GDP + M − X. وعشان كده مش لازم يساوي GDP في كل الحالات."},
     {"t": "note", "lec": 7, "eq": True, "text": "معادلة الإنفاق القومي الإجمالي: GNE = GDP + M − X"},
 {"t": "kv", "lec": 7, "title": "رموز المعادلة كما وردت في السلايد",
