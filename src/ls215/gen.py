@@ -117,6 +117,8 @@ td.mono, th.mono { direction:ltr; text-align:left; font-family:'Liberation Mono'
 .note { background:#FDF4E8; border-right:2.5pt solid #C08A45; border-radius:2pt;
         padding:2.6pt 7pt 3pt; line-height:1.42; }
 .note b { color:#8A5A1E; }
+ .kv { background:#F8F6FB; border-right:2pt solid #7A62B3; padding-right:4pt; }
+ .kv .t { background:#F3F0FA; border-color:#D8CFEA; color:#7A62B3; }
  .cards .c { border-top-color:#7A62B3; }
  .definition { background:#F3F0FA; border-right:2.5pt solid #7A62B3; border-radius:2pt; padding:2.6pt 7pt 3pt; }
  .example { background:#F5F3FA; border:0.5pt solid #DDD6EB; border-top:2pt solid #7A62B3; border-radius:3pt; padding:3pt 6pt; }
