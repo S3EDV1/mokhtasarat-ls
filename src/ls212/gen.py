@@ -44,6 +44,18 @@ def inline(t):
 
 bdi = inline
 
+
+def definition(text):
+    return f'<div class="definition">{bdi(text)}</div>'
+
+
+def example(text):
+    return f'<div class="example">{bdi(text)}</div>'
+
+
+def equation(text):
+    return f'<div class="formula" dir="ltr">{esc(text)}</div>'
+
 CSS = """
 @page { size: 595pt 842pt; margin: 0; }
 * { box-sizing: border-box; }
