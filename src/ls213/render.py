@@ -1,34 +1,34 @@
+"""Dev helper: render the LS213 cover to a PDF and a PNG preview."""
 import subprocess
 import sys
-import fitz
-from PIL import Image
+from pathlib import Path
 
-BUILD = '/downloads/build'
+import pymupdf as fitz
+
+HERE = Path(__file__).resolve().parent
 
 
 def render(html, pdf):
     subprocess.run(['google-chrome', '--headless=new', '--disable-gpu', '--no-sandbox',
                     '--no-pdf-header-footer', '--virtual-time-budget=25000',
-                    '--print-to-pdf=' + pdf, 'file://' + html],
+                    '--print-to-pdf=' + str(pdf), Path(html).resolve().as_uri()],
                    check=True, capture_output=True)
     return pdf
 
 
-def cmp_pages(pdf, refpage, out, dpi=110):
-    a = fitz.open(pdf)[0]
-    a.get_pixmap(dpi=dpi).save('/tmp/_a.png')
-    b = fitz.open('/downloads/LS211_ref.pdf')[refpage]
-    b.get_pixmap(dpi=dpi).save('/tmp/_b.png')
-    ia = Image.open('/tmp/_a.png')
-    ib = Image.open('/tmp/_b.png')
-    o = Image.new('RGB', (ia.width + ib.width + 12, max(ia.height, ib.height)), 'white')
-    o.paste(ib, (0, 0))
-    o.paste(ia, (ib.width + 12, 0))
-    o.save(out)
-    print(out, o.size)
+def cover_preview(out=None, dpi=110):
+    """Build the cover from cover213.html and save a PNG preview of page 1."""
+    import cover_build
+    cover_build.main()
+    out = Path(out) if out else HERE / 'out' / 'cov_preview.png'
+    doc = fitz.open(HERE / 'out' / 'cover_clone.pdf')
+    doc[0].get_pixmap(dpi=dpi).save(out)
+    print(out)
+    return out
 
 
 if __name__ == '__main__':
-    if sys.argv[1] == 'cover':
-        render(BUILD + '/cover.html', BUILD + '/out/cover.pdf')
-        cmp_pages(BUILD + '/out/cover.pdf', 0, BUILD + '/cov_cmp.png')
+    if len(sys.argv) > 1 and sys.argv[1] == 'cover':
+        cover_preview()
+    else:
+        print('usage: python3 render.py cover')
