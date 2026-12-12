@@ -119,7 +119,7 @@ def toc_page(page_map):
 
 def cover():
     import livecover
-    p=livecover.build(O,ROOT/'assets/cover-background.png',A);txt(p,(21.5,797,140,817),'قواعد البيانات',8,'left',BOLD,'1f44a8')
+    livecover.build(O)
 
 def p2():
     p=frame('محاضرة 1',2); y=head(p,70,'المحاضرة 1: المصطلحات والنقط',True); y=head(p,y,'جدول المصطلحات');

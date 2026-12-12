@@ -1,8 +1,8 @@
 # LS211 source
 
-`spec/all.json` holds most of the Egyptian Arabic text, indexed by the page and block keys used in the layout. Other text, tables, and headings are in `revise.py`, `core.py`, `legacy.py`, and `livecover.py`. The logo is already part of `assets/cover-background.png`. No prior PDF or other course files are needed to build.
+`spec/all.json` holds most of the Egyptian Arabic text, indexed by the page and block keys used in the layout. Other text, tables, and headings are in `revise.py`, `core.py`, `legacy.py`, and `livecover.py`. The unified cover lives in `cover.html`, with the institute logo in `assets/institute_logo.png`. No prior PDF or other course files are needed to build.
 
-Install `requirements.txt` and the Noto Sans Arabic, Noto Naskh Arabic, and Noto Kufi Arabic static TTF fonts. The default font path is `/usr/share/fonts/truetype/noto`; set `NOTO_FONT_DIR` to use another directory.
+Install `requirements.txt`, Chrome or Chromium, and the Noto Sans Arabic, Noto Naskh Arabic, Noto Kufi Arabic, and Liberation Serif static TTF fonts. The default font path is `/usr/share/fonts/truetype/noto`; set `NOTO_FONT_DIR` to use another directory.
 
 ```sh
 python -m pip install -r requirements.txt
