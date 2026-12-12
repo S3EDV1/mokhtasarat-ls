@@ -282,7 +282,17 @@
 - **أ:** لو نعم، هنضيف المصطلح الرابع إلى تعداد عوامل الإنتاج في الموضع نفسه.
 - **ب:** لو لا، ابعت المصطلح كما هو مكتوب في السلايد، وهنستخدمه بدلًا منه من غير تخمين.
 
-## 4) المراجعة الذاتية لجولة الإصلاح
+## 4) كوميتات جولة الإصلاح
+
+- LS211: [5b34622](https://github.com/S3EDV1/mokhtasarat-ls/commit/5b34622d5cf1f69c6c89f1476b733e5680442fd0) و[4ef92aa](https://github.com/S3EDV1/mokhtasarat-ls/commit/4ef92aaa964ee9b1971d5072ee4d862268248b3f)
+- LS212: [130cd11](https://github.com/S3EDV1/mokhtasarat-ls/commit/130cd117c5e16566cb43a01b91f470aa74c93185)
+- LS213: [86826f7](https://github.com/S3EDV1/mokhtasarat-ls/commit/86826f78469e588c7af0edb27c021d225ece6f26)، [2700597](https://github.com/S3EDV1/mokhtasarat-ls/commit/2700597870f794c628f54aa06b512d16d0ee8fc6)، [e179c76](https://github.com/S3EDV1/mokhtasarat-ls/commit/e179c7625c6066b4962a5f9a4842293e75400b59)، [d1b1c36](https://github.com/S3EDV1/mokhtasarat-ls/commit/d1b1c36d8bbb35c20e031a468059c3a5d14786fa)، [b483fde](https://github.com/S3EDV1/mokhtasarat-ls/commit/b483fde8a40306d8227b011992ff8136fbe2a055)
+- LS214: [78ab9bd](https://github.com/S3EDV1/mokhtasarat-ls/commit/78ab9bda2cada107a0a60df54a3a00406aba719b)
+- LS215: [32a2969](https://github.com/S3EDV1/mokhtasarat-ls/commit/32a2969cf8c0d1d1ab7b069b0346e6ab5df2c553)
+- LS216: [71f6676](https://github.com/S3EDV1/mokhtasarat-ls/commit/71f6676211f42a566f2678e7df14a1f4b7458b8e)
+- تحديث التقرير وقيم القوالب: [be3c9b1](https://github.com/S3EDV1/mokhtasarat-ls/commit/be3c9b10777c42fdc9df57e8e062309fccaf7788) و[835dde7](https://github.com/S3EDV1/mokhtasarat-ls/commit/835dde787c81fb7cd9262930079a33bba11d6762)
+
+## 5) المراجعة الذاتية لجولة الإصلاح
 
 - تم تعديل مصادر التوليد والقوالب فقط، ولم يتم تعديل أي ملف PDF.
 - لم يتم رفع أحجام الخطوط الأساسية 7pt أو 7.6pt.
