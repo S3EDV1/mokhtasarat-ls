@@ -268,6 +268,6 @@ html,body{background:#fff}
 .box.peach{background:#F2F6FC;border-right-color:var(--material-accent)}
 .definition,.box.definition{background:#EDF3FC;border-right:3px solid var(--material-accent);border-radius:4px}
 .example,.box.example{background:#F5F8FC;border:1px solid #DCD3C0;border-top:2px solid var(--material-accent);border-radius:4px}
-.note{background:#FBF5EC;border-right:3px solid #B98A5A;border-radius:4px}
+.note{background:#F2F6FC;border-right:3px solid var(--material-accent);border-radius:4px}
 .formula,.equation,.math-block,.eq{direction:ltr;unicode-bidi:plaintext;text-align:center;font-family:'Liberation Serif',serif;font-weight:600;background:#F2F6FC;border:1px solid #DCD3C0;border-right:3px solid var(--material-accent);border-radius:4px;padding:7px 10px;line-height:1.55}
 .formula-inline,.math-inline{direction:ltr;unicode-bidi:isolate;font-family:'Liberation Serif',serif;font-weight:600;color:var(--deep)}
