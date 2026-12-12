@@ -71,7 +71,7 @@ CSS = f"""
 html, body {{ margin:0; padding:0; }}
 body {{ font-family:'Noto Sans Arabic',sans-serif; color:{INK};
         -webkit-font-smoothing:antialiased; }}
-.page {{ position:relative; width:210mm; height:297mm; overflow:hidden; background:#FAFAF5;
+.page {{ position:relative; width:210mm; height:297mm; overflow:hidden; background:#fff;
          page-break-after:always; break-after:page; }}
 .page.last {{ page-break-after:auto; break-after:auto; }}
 .band {{ position:absolute; top:0; left:0; width:210mm; height:18.34mm; background:#F2E3D4; z-index:3; }}
@@ -95,10 +95,10 @@ body {{ font-family:'Noto Sans Arabic',sans-serif; color:{INK};
             letter-spacing:0.2mm; z-index:1; }}
 .blob {{ position:absolute; border-radius:50%; z-index:0; }}
 .secwrap {{ border-bottom:0.75pt solid {NAVY}; padding-bottom:1.6mm; margin:0.4mm 0 3.8mm 0; text-align:right; }}
-.sec {{ display:inline-block; max-width:100%; background:{NAVY}; color:#fff; font-family:'Noto Sans Arabic'; font-weight:900;
+.sec {{ display:inline-block; max-width:100%; background:{NAVY}; color:#fff; font-family:'Noto Kufi Arabic'; font-weight:900;
         font-size:14.2pt; padding:1.4mm 5mm 1.9mm; border-radius:2.4mm; }}
 .pillwrap {{ border-bottom:0.6pt solid #D8C7AC; padding-bottom:1.1mm; margin:0 0 2.2mm 0; text-align:right; }}
-.pill {{ display:inline-block; background:{NAVY}; color:#fff; font-family:'Noto Sans Arabic'; font-weight:800;
+.pill {{ display:inline-block; background:{NAVY}; color:#fff; font-family:'Noto Kufi Arabic'; font-weight:800;
          font-size:8.2pt; padding:0.7mm 3.4mm 1mm; border-radius:1.6mm; }}
 .intro {{ background:#FBFAF6; border-right:1.1mm solid {NAVY}; border-radius:1mm;
           padding:1.6mm 2.8mm 1.6mm; margin:0 0 2.4mm 0; }}
@@ -112,10 +112,10 @@ table.t td {{ font-size:7pt; line-height:1.62; padding:0.85mm 1.8mm; background:
 table.t tr.alt td {{ background:#FBFAF6; }}
 table.t.big td {{ padding:0.85mm 1.8mm; }}
 table.t.big th {{ padding:0.85mm 1.8mm; }}
-table.t td.term {{ color:{BLUE}; font-family:'Noto Sans Arabic'; font-weight:800; }}
+table.t td.term {{ color:#2D8490; font-family:'Noto Kufi Arabic'; font-weight:800; }}
 table.t td.en {{ font-family:'Liberation Serif'; color:{INK}; text-align:center; direction:ltr; }}
 table.t td.num {{ text-align:center; font-family:'Noto Sans Arabic'; font-weight:800; color:{BLUE}; width:5%; }}
-.term {{ background:#FBFAF6; border-right:1.1mm solid {BLUE}; border-radius:1mm;
+.term {{ background:#EDF5F6; border-right:1.1mm solid #2D8490; border-radius:1mm;
          padding:1.1mm 2.8mm 1.35mm; margin:0 0 1.25mm 0; }}
 .thead {{ display:flex; justify-content:space-between; align-items:baseline; gap:3mm; }}
 .tar {{ font-family:'Noto Sans Arabic'; font-weight:900; font-size:8.4pt; color:{NAVY}; }}
@@ -129,8 +129,8 @@ table.t td.num {{ text-align:center; font-family:'Noto Sans Arabic'; font-weight
 ul.b {{ margin:0 0 2.4mm 0; padding:0; list-style:none; }}
 ul.b li {{ font-size:7pt; line-height:1.68; padding-right:4.4mm; position:relative; }}
 ul.b li:before {{ content:"–"; position:absolute; right:0.6mm; color:{BLUE}; font-weight:700; }}
-.note.eq {{ text-align:right; }}
-.note {{ background:#F3E7D8; border-right:1.1mm solid #B98A5A; border-radius:1mm; padding:1.6mm 2.8mm;
+.note.eq {{ text-align:center; direction:ltr; unicode-bidi:plaintext; font-family:'Liberation Serif',serif; font-weight:600; background:#F2F6FC; border:0.5pt solid #DCD3C0; border-right:2pt solid #2D8490; }}
+.note {{ background:#FBF5EC; border-right:1.1mm solid #B98A5A; border-radius:1mm; padding:1.6mm 2.8mm;
          font-size:7pt; line-height:1.62; margin:0 0 2.4mm 0; }}
 .kvt {{ width:100%; border-collapse:collapse; margin:0 0 2.4mm 0; border:0.5pt solid #DCD3C0; }}
 .kvt .cap {{ font-family:'Noto Sans Arabic'; font-weight:800; font-size:7pt; color:{NAVY}; padding:0 0 1mm 0; }}
@@ -150,6 +150,11 @@ pre {{ margin:0; font-family:'Liberation Mono',monospace; font-size:7pt; line-he
 /* Unified Arabic typography: Sans body, Kufi headings. */
 body, .railtxt { font-family:'Noto Sans Arabic',sans-serif !important; }
 .sec, .pill, table.t th, table.t td.term, .tar, .kvt .cap, .cv-head .h1, .cv-mid .title, .cv-mid .title2 { font-family:'Noto Kufi Arabic',sans-serif !important; }
+.definition{background:#EDF5F6;border-right:1.1mm solid #2D8490;border-radius:1mm;padding:1.6mm 2.8mm}
+.example{background:#F5F8FC;border:0.5pt solid #DCD3C0;border-top:2pt solid #2D8490;border-radius:1mm;padding:1.6mm 2.8mm}
+.eg{background:#F5F8FC;border-right:0.7mm solid #2D8490;padding:0.8mm 1.8mm;margin-top:0.8mm}
+.formula,.equation,.math-block{direction:ltr;unicode-bidi:plaintext;text-align:center;font-family:'Liberation Serif',serif;font-weight:600;background:#F2F6FC;border:0.5pt solid #DCD3C0;border-right:2pt solid #2D8490;border-radius:1mm;padding:1.6mm 2.8mm;line-height:1.55}
+.formula-inline,.math-inline{direction:ltr;unicode-bidi:isolate;font-family:'Liberation Serif',serif;font-weight:600;color:#0F2E6B}
 
 """
 
@@ -351,16 +356,8 @@ def main():
 
 
 def blob_html(pno):
-    out = []
-    if pno % 3 == 0:
-        out.append('<div class="blob" style="left:-24mm;bottom:52mm;width:66mm;height:66mm;background:#EED8C6;opacity:.8"></div>')
-    if pno % 3 == 1:
-        out.append('<div class="blob" style="left:-16mm;top:112mm;width:46mm;height:46mm;background:#F3E3D3;opacity:.9"></div>')
-    if pno % 4 == 2:
-        out.append('<div class="blob" style="right:-22mm;bottom:118mm;width:44mm;height:44mm;background:#F7E9DB;opacity:.9"></div>')
-    if pno % 5 == 0:
-        out.append('<div class="blob" style="left:-10mm;top:60mm;width:26mm;height:26mm;background:#F3E3D3;opacity:.85"></div>')
-    return "".join(out)
+    # Interior pages use clean white paper; the fixed side rail carries the accent.
+    return ""
 
 
 def cover_css():
