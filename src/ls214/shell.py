@@ -28,8 +28,11 @@ def page(body, foot_r, foot_l, tab_a="الملخص", tab_b="", gap=11):
 
 def doc(pages, title):
     from pathlib import Path
+    import sys
     root = Path(__file__).resolve().parent
-    css = (root / 'styles.css').read_text(encoding='utf-8')
+    sys.path.insert(0, str(root.parent))
+    from toc_c import CSS as TOC_CSS
+    css = (root / 'styles.css').read_text(encoding='utf-8') + '\\n' + TOC_CSS
     th = (root / 'theme.css').read_text(encoding='utf-8')
     tpl = (root / 'template.html').read_text(encoding='utf-8')
     return (tpl.replace('{{TITLE}}', title)
@@ -86,20 +89,14 @@ def dash(t):
 
 
 def toc_page(entries, num, course=''):
-    def group(t, rows):
-        out = []
-        for name, sub, pg in rows:
-            out.append(
-                '<div class="trow"><div class="tline">'
-                f'<span class="tt">{name}</span><span class="td"></span>'
-                f'<span class="tp">{arnum(pg)}</span></div>'
-                f'<div class="ts">{sub}</div></div>')
-        return f'<div class="tgrp"><div class="tgt">{t}</div>{"".join(out)}</div>'
-    lec = [e for e in entries if e[0].startswith('محاضرة')]
-    sec = [e for e in entries if e[0].startswith('سكشن')]
-    body = (h1('المحتويات')
-            + '<div class="tocbox">' + group('المحاضرات', lec) + group('السكشنات', sec) + '</div>')
-    return page(body, course, f'المحتويات | {num}', 'الملخص', 'المحتويات', gap=18)
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from toc_c import render_page
+    lec = [(i + 1, sub or name, pg) for i, (name, sub, pg) in enumerate(e for e in entries if e[0].startswith('محاضرة'))]
+    sec = [(i + 1, sub or name, pg) for i, (name, sub, pg) in enumerate(e for e in entries if e[0].startswith('سكشن'))]
+    groups = [('المحاضرات', lec), ('السكاشن', sec)]
+    return render_page(groups, course, course, page_number=num)
 
 
 def table(head, rows, kcol='', w='206px'):
