@@ -12,9 +12,9 @@ print('pages', out.page_count, 'cover', cover.page_count, 'toc', toc.page_count,
 
 # bookmarks
 LEC = ['محاضرة ١','محاضرة ٢','محاضرة ٣','محاضرة ٤','محاضرة ٥','محاضرة ٦','محاضرة ٧','محاضرة ٨','محاضرة ٩','محاضرة ١٠']
-lecpages = [3,8,12,17,24,30,35,38,43,49]
 SEC = ['سكشن ١','سكشن ٢','سكشن ٣','سكشن ٤','سكشن ٥','سكشن ٦','سكشن ٧','سكشن ٨','سكشن ٩']
-secpages = [53,53,53,54,55,55,55,56,56]
+import pagemap
+lecpages, secpages = pagemap.build()
 toclist = [[1,'الغلاف',1],[1,'فهرس المحتويات',2]]
 toclist += [[1,l,p] for l,p in zip(LEC,lecpages)]
 toclist += [[1,l,p] for l,p in zip(SEC,secpages)]

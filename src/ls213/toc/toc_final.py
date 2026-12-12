@@ -1,22 +1,32 @@
 import subprocess, pathlib, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from toc_c import CSS, render_page
+import pagemap
 
-LEC = [("١","الإطار العام وتكوين شركة التضامن",3),("٢","حصص رأس المال والمسحوبات والفوائد",8),
-       ("٣","مكافأة الشريك المدير والتأمين على الحياة",12),("٤","الحسابات الختامية في شركات الأشخاص",17),
-       ("٥","تعديل عقد شركة التضامن",24),("٦","انضمام شريك جديد للشركة",30),
-       ("٧","انفصال شريك وتحديد حقوقه",35),("٨","انقضاء وتصفية شركة التضامن",38),
-       ("٩","شركات الأموال وتكوين شركات المساهمة",43),("١٠","مراجعة نهائية على المنهج",49)]
-SEC = [("١","تكوين شركة التضامن",53),("٢","مسحوبات الشركاء والفوائد",53),
-       ("٣","فوائد الشركاء ومكافأة الإدارة والتأمين",53),("٤","الحسابات الختامية لشركة التضامن",54),
-       ("٥","تعديل عقد الشركة وزيادة رأس المال وتخفيضه",55),("٦","انضمام شريك وإعادة التقدير والشهرة",55),
-       ("٧","انفصال شريك وتحديد حقوقه",55),("٨","انقضاء الشركة والتصفية",56),
-       ("٩","شركات الأموال وتكوين شركات المساهمة",56)]
+# Titles only: every page number is read from the paginated output, so the
+# contents page cannot drift from the pages that actually exist.
+LEC_TITLES = ["الإطار العام وتكوين شركة التضامن", "حصص رأس المال والمسحوبات والفوائد",
+              "مكافأة الشريك المدير والتأمين على الحياة", "الحسابات الختامية في شركات الأشخاص",
+              "تعديل عقد شركة التضامن", "انضمام شريك جديد للشركة",
+              "انفصال شريك وتحديد حقوقه", "انقضاء وتصفية شركة التضامن",
+              "شركات الأموال وتكوين شركات المساهمة", "مراجعة نهائية على المنهج"]
+SEC_TITLES = ["تكوين شركة التضامن", "مسحوبات الشركاء والفوائد",
+              "فوائد الشركاء ومكافأة الإدارة والتأمين", "الحسابات الختامية لشركة التضامن",
+              "تعديل عقد الشركة وزيادة رأس المال وتخفيضه", "انضمام شريك وإعادة التقدير والشهرة",
+              "انفصال شريك وتحديد حقوقه", "انقضاء الشركة والتصفية",
+              "شركات الأموال وتكوين شركات المساهمة"]
+
+lec_pages, sec_pages = pagemap.build()
+if len(lec_pages) != len(LEC_TITLES) or len(sec_pages) != len(SEC_TITLES):
+    raise SystemExit(f'page map mismatch: {len(lec_pages)} lectures / {len(sec_pages)} sections')
+LEC = list(zip(LEC_TITLES, lec_pages))
+SEC = list(zip(SEC_TITLES, sec_pages))
 
 groups = [
-    ("المحاضرات", [(i, title, page) for i, (num, title, page) in enumerate(LEC, 1)]),
-    ("السكاشن", [(i, title, page) for i, (num, title, page) in enumerate(SEC, 1)]),
+    ("المحاضرات", [(i, title, page) for i, (title, page) in enumerate(LEC, 1)]),
+    ("السكاشن", [(i, title, page) for i, (title, page) in enumerate(SEC, 1)]),
 ]
 markup = render_page(groups, "LS213 · محاسبة الشركات", "محاسبة الشركات · LS213", page_number=2)
 doc = ("<!DOCTYPE html><html dir='rtl' lang='ar'><head><meta charset='utf-8'>"
