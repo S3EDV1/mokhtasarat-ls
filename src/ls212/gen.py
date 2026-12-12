@@ -77,7 +77,7 @@ body { background:#fff; font-family:'Noto Naskh Arabic'; font-size:7.6pt; color:
 .line { position:relative; height:1.4pt; margin-top:2pt; background:#0F2E6B; opacity:.9; }
 .line::after { content:''; position:absolute; right:0; top:-2.2pt; width:5pt; height:5.6pt;
                background:#3C74D6; }
-.body { display:flex; flex-direction:column; gap:2.6pt; margin-top:3.5pt; }
+.body { display:flex; flex-direction:column; gap:3pt; margin-top:4pt; }
 .blk { margin:0; }
 
 ul.b { list-style:none; margin:0; padding:0 10pt 0 0; }
@@ -160,8 +160,8 @@ code.ic { font-family:'Liberation Mono'; font-size:7.6pt; background:#EFF3FB; bo
           font-family:'Noto Sans Arabic'; font-weight:700; font-size:12pt; line-height:1; white-space:nowrap; }
 .cv-code { position:absolute; top:297.8pt; right:36.8pt; color:#fff; font-family:'Liberation Serif';
            font-weight:700; font-size:17.5pt; line-height:1; letter-spacing:0; white-space:nowrap; }
-.cv-title { position:absolute; top:338pt; right:36.5pt; color:#fff; font-family:'Noto Sans Arabic';
-            font-weight:900; font-size:53.5pt; line-height:1.1; text-align:right; }
+.cv-title { position:absolute; top:338pt; left:135pt; right:35.9pt; color:#fff; font-family:'Noto Sans Arabic';
+            font-weight:900; font-size:53.5pt; line-height:1.1; text-align:center; }
 .cv-trule { position:absolute; top:472pt; right:34.6pt; width:84.4pt; height:0.8pt;
             background:rgba(255,255,255,.8); }
 .cv-inc { position:absolute; top:670.7pt; right:34.3pt; color:#1A2430; font-family:'Noto Sans Arabic';
@@ -176,9 +176,9 @@ code.ic { font-family:'Liberation Mono'; font-size:7.6pt; background:#EFF3FB; bo
 .cv-footcode { position:absolute; top:745.8pt; left:19.8pt; color:#1D4ED7;
                font-family:'Liberation Serif'; font-weight:700; font-size:34pt; line-height:1;
                letter-spacing:0; white-space:nowrap; }
-.cv-footsub { position:absolute; top:781.3pt; left:0; width:135pt; text-align:center;
-              color:#0C1425; font-family:'Noto Sans Arabic'; font-weight:400; font-size:7.3pt;
-              line-height:1; white-space:nowrap; }
+.cv-footsub { position:absolute; top:779.5pt; left:0; width:135pt; text-align:center;
+              color:#0C1425; font-family:'Noto Sans Arabic'; font-weight:600; font-size:9.5pt;
+              line-height:1.25; white-space:normal; }
 .cv-footrule { position:absolute; top:791.4pt; left:36.3pt; width:61.5pt; height:2.8pt;
                background:rgba(29,78,215,.47); }
 """
