@@ -104,9 +104,9 @@ body {{ font-family:'Noto Sans Arabic',sans-serif; color:{INK};
 .intro p:last-child {{ margin-bottom:0; }}
 table.t {{ width:100%; border-collapse:collapse; margin:0 0 2.6mm 0; border:0.5pt solid #DCD3C0; }}
 table.t th {{ background:{NAVY}; color:#fff; font-family:'Noto Sans Arabic'; font-weight:700; font-size:7pt;
-              padding:1.15mm 2mm; text-align:right; border:0.5pt solid #0F2E6B; }}
+              padding:0.85mm 1.8mm; text-align:right; border:0.5pt solid #0F2E6B; }}
 table.t th.c {{ text-align:center; }}
-table.t td {{ font-size:7pt; line-height:1.62; padding:1.1mm 2mm; background:#F5F1EA; border:0.5pt solid #DCD3C0; vertical-align:middle; }}
+table.t td {{ font-size:7pt; line-height:1.62; padding:0.85mm 1.8mm; background:#F5F1EA; border:0.5pt solid #DCD3C0; vertical-align:middle; }}
 table.t tr.alt td {{ background:#FBFAF6; }}
 table.t.big td {{ padding:1.1mm 2mm; }}
 table.t.big th {{ padding:1.15mm 2mm; }}
@@ -132,7 +132,7 @@ ul.b li:before {{ content:"–"; position:absolute; right:0.6mm; color:{BLUE}; f
          font-size:7pt; line-height:1.62; margin:0 0 2.4mm 0; }}
 .kvt {{ width:100%; border-collapse:collapse; margin:0 0 2.4mm 0; border:0.5pt solid #DCD3C0; }}
 .kvt .cap {{ font-family:'Noto Sans Arabic'; font-weight:800; font-size:7pt; color:{NAVY}; padding:0 0 1mm 0; }}
-.kvt td {{ font-size:7pt; line-height:1.62; padding:1.1mm 2mm; background:#F5F1EA; border:0.5pt solid #DCD3C0; }}
+.kvt td {{ font-size:7pt; line-height:1.62; padding:0.85mm 1.8mm; background:#F5F1EA; border:0.5pt solid #DCD3C0; }}
 .kvt tr.alt td {{ background:#FBFAF6; }}
 .kvt td.n {{ width:9%; white-space:nowrap; text-align:center; color:{BLUE}; font-family:'Noto Sans Arabic'; font-weight:800; }}
 .kvt td.e {{ width:38%; font-family:'Liberation Serif'; direction:ltr; text-align:left; color:#374151; white-space:nowrap; }}
