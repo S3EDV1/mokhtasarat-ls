@@ -211,6 +211,11 @@ html,body{background:#fff}
 .cv .by{position:absolute;top:1262px;left:150px;width:700px;text-align:right;color:#111;
   font-family:'Noto Sans Arabic',sans-serif;font-weight:800;font-size:22px}
 
+/* Shared table/code treatment across LS211-LS216. */
+.rt .v{border:0.5px solid #DCD3C0;border-radius:8px;padding:8px 12px}
+.rt.head .v{background:#0F2E6B;border-color:#0F2E6B}
+.code{border:0.5px solid #DCD3C0;border-left:2px solid #0F2E6B;border-radius:3px;background:#F3F6FD;overflow:hidden}
+.code pre,pre.code{margin:0;padding:3pt 6pt;direction:ltr;text-align:left;font-family:'Liberation Mono',monospace;font-size:7pt;line-height:1.48;color:#1A2233;white-space:pre}
 /* row-level table head */
 .rt .r.head .v{background:var(--deep)}
 .rt .r.head .v span,.rt .r.head .v em{color:#fff;font-family:'Noto Sans Arabic',sans-serif;
