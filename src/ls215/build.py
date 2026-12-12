@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from toc_c import CSS as TOC_CSS, render_page
 
 from gen import (r_section, page_html, cover_html, doc, measure, paginate,
-                 block_height, CONTENT_H, H, ar_num, CHROME, OUT)
+                 block_height, CONTENT_H, H, ar_num, CHROME, OUT, GAP_BLK, SEC_GAP)
 from content_a import PART_A
 from content_b import PART_B
 from content_c import PART_C
@@ -14,6 +14,8 @@ SECTIONS = PART_A + PART_B + PART_C
 
 def label_of(sec):
     return sec.get("label") or f"محاضرة {ar_num(sec['lec'])}"
+
+TOC_CARD, TOC_GAP = 140, 14
 
 def main():
     meas = measure(SECTIONS)
@@ -26,9 +28,9 @@ def main():
         for (si, cont, parts) in page:
             sec = SECTIONS[si]
             used += 0.0
-            used += meas[si]["head"] + 3.5 + 9.0
+            used += meas[si]["head"] + 3.5 + SEC_GAP
             for k, (bi, a0, a1) in enumerate(parts):
-                used += block_height(meas[si]["blocks"][bi], a0, a1) + (3.0 if k else 0.0)
+                used += block_height(meas[si]["blocks"][bi], a0, a1) + (GAP_BLK if k else 0.0)
         atoms = {}
         heights = {}
         for (si, cont, parts) in page:
@@ -74,10 +76,19 @@ def main():
     for name, (physical_page, title_text) in first.items():
         target = lectures if name.startswith('محاضرة') else sections
         target.append((len(target) + 1, title_text, physical_page))
+    # LS215 has a short index (9 lectures, no sections): stretch the cards so the
+    # index page fills like every other page instead of leaving half of it blank.
+    toc_gap, toc_card = TOC_GAP, TOC_CARD
     toc_html = render_page([('المحاضرات', lectures), ('السكاشن', sections)],
-                           'LS215 · القانون التجاري', 'القانون التجاري · LS215', page_number=2)
+                           'LS215 · القانون التجاري', 'القانون التجاري · LS215', page_number=2,
+                           card_height=toc_card, gap=toc_gap)
     html = doc(page_html(cover_html(), '', 0, cover=True) + toc_html + ''.join(body_pages))
-    html = html.replace('</style>', TOC_CSS + '</style>', 1)
+    EXTRA = (".toc-c .page{width:1240px!important;height:1754px!important;"
+         "padding:52px 58px 96px!important;overflow:hidden!important;position:relative!important}"
+         ".toc-c .badge{position:static!important;width:auto!important;top:auto!important;left:auto!important}"
+         ".toc-c .scaler{transform:none!important;zoom:0.6403!important;"
+         "width:1240px!important;height:1754px!important;position:absolute!important;top:0!important;right:0!important}")
+    html = html.replace('</style>', TOC_CSS + EXTRA + '</style>', 1)
     path = f"{OUT}/ls215.html"
     open(path, "w", encoding="utf-8").write(html)
     pdf = f"{OUT}/LS215.pdf"

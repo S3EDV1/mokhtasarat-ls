@@ -5,8 +5,8 @@ import html, json, os, re, subprocess
 W, H = 595.0, 842.0
 C_TOP, C_BOT = 58.0, 812.0
 CONTENT_H = 750.0
-GAP_BLK = 3.0
-SEC_GAP = 9.0
+GAP_BLK = 3.4
+SEC_GAP = 10.0
 PX2PT = 0.75
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = HERE
@@ -45,9 +45,9 @@ CSS = """
 html, body { margin:0; padding:0; }
 body { background:#fff; font-family:'Noto Sans Arabic',sans-serif; font-size:7pt; color:#20242B;
        -webkit-font-smoothing:antialiased; }
-.page { position:relative; width:595pt; height:841.4pt; overflow:hidden;
+.page.sheet { position:relative; width:595pt; height:841.4pt; overflow:hidden;
         background:#fff; page-break-after:always; break-after:page; }
-.page:last-child { page-break-after:auto; break-after:auto; }
+.page.sheet:last-child { page-break-after:auto; break-after:auto; }
 .band { position:absolute; top:0; left:0; width:595pt; height:52pt; background:#F2E3D4; }
 .badge { position:absolute; top:9pt; left:20pt; width:80pt; padding:4pt 0 4.5pt;
          background:#0F2E6B; border-radius:5pt; text-align:center; color:#fff; line-height:1.42; }
@@ -277,10 +277,10 @@ def r_section(sec, cont=False, parts=None, idx=0, bare=False, stretch=0.0, last_
 # ---------------------------------------------------------------- pages
 def page_html(body, lec_label, page_no, cover=False):
     if cover:
-        return f'<div class="page cover">{body}</div>'
+        return f'<div class="page sheet cover">{body}</div>'
     foot = (f'<div class="foot"><span class="fr">{CODE} · {SUBJ}</span>'
             f'<span class="fl">{lec_label} | صفحة {ar_num(page_no)}</span></div>')
-    return (f'<div class="page">{DECO}<div class="cardbg"></div><div class="tab"></div>'
+    return (f'<div class="page sheet">{DECO}<div class="cardbg"></div><div class="tab"></div>'
             f'<div class="badge"><b>الملخص</b><span>{lec_label}</span></div>'
             f'<div class="header-meta">{CODE} · {SUBJ}</div>'
             f'<div class="content">{body}</div>{foot}</div>')
