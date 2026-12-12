@@ -50,7 +50,8 @@
 .pills{flex-wrap:wrap}
 
 /* 7pt floor: no text below 14.1px */
-.mk .b,.orn span,.box .lb,.foot .l{font-size:14.1px !important}
+.mk .b,.orn span,.box .lb{font-size:14.1px !important}
+.foot .l{font-family:'Noto Kufi Arabic',sans-serif!important;font-size:14.5px!important}
 
 /* Unified Arabic typography: Kufi section badge. */
 .mk .a { font-family:'Noto Kufi Arabic',sans-serif !important; }
