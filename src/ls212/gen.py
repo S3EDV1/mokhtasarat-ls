@@ -1,16 +1,15 @@
 # -*- coding: utf-8 -*-
 """LS212 summary builder: measure -> paginate (atom level) -> render -> print."""
-import html, json, os, re, subprocess
+import html, json, re, subprocess
 
 W, H = 595.0, 842.0
 C_TOP, C_BOT = 58.0, 768.0
 CONTENT_H = C_BOT - C_TOP - 8.0    # 746 (8pt safety above the footer)
-GAP_BLK = 1.6
-SEC_GAP = 5.0
+GAP_BLK = 1.2
+SEC_GAP = 3.6
 PX2PT = 0.75
-OUT = os.path.dirname(os.path.abspath(__file__))
+OUT = "/downloads/ls212"
 CHROME = "/usr/bin/google-chrome"
-LOGO = "file://" + os.path.join(OUT, "institute_logo.png")
 
 def esc(t):
     return html.escape(t, quote=False)
@@ -56,7 +55,7 @@ body { background:#fff; font-family:'Noto Naskh Arabic'; font-size:7.6pt; color:
 .page:last-child { page-break-after:auto; break-after:auto; }
 .band { position:absolute; top:0; left:0; width:595pt; height:52pt; background:#F2E3D4; }
 .badge { position:absolute; top:9pt; left:20pt; width:80pt; padding:4pt 0 4.5pt;
-         background:#0F2E6B; border-radius:5pt; text-align:center; color:#fff; line-height:1.45; }
+         background:#0F2E6B; border-radius:5pt; text-align:center; color:#fff; line-height:1.40; }
 .badge b { display:block; font-weight:700; font-size:7.6pt; }
 .badge span { display:block; font-weight:400; font-size:7.6pt; opacity:.92; }
 .cardbg { position:absolute; top:56pt; left:16pt; width:563pt; height:756pt;
@@ -88,19 +87,19 @@ ul.b li:last-child { margin-bottom:0; }
             border-right:2pt solid #C08A45; padding-right:5pt; }
 ul.b li::before { content:'-'; position:absolute; right:-10pt; top:0; color:#0F2E6B; }
 
-.kv { display:flex; align-items:flex-start; gap:4pt; margin-bottom:1.0pt; line-height:1.45; }
+.kv { display:flex; align-items:flex-start; gap:4pt; margin-bottom:1.0pt; line-height:1.40; }
 .kv:last-child { margin-bottom:0; }
 .kv .t { flex:0 0 auto; background:#fff; border:0.5pt solid #DCD3C0; border-radius:3pt;
          color:#1B4BD8; font-weight:700; padding:0 5pt; }
 .kv .d { flex:1 1 auto; }
 .kv .d::before { content:'◀'; color:#1B4BD8; font-size:8.5pt; margin-left:3pt; vertical-align:1pt; }
 
-table.tb { width:100%; border-collapse:separate; border-spacing:0 1.0pt; margin:0; }
+table.tb { width:100%; border-collapse:separate; border-spacing:0 0.8pt; margin:0; }
 table.tb thead th { background:#0F2E6B; color:#fff; font-weight:700; font-size:7.6pt;
                     padding:2.4pt 5pt; text-align:right; }
 table.tb thead th:first-child { border-radius:0 4pt 4pt 0; }
 table.tb thead th:last-child { border-radius:4pt 0 0 4pt; }
-table.tb tbody td { background:#F5F1EA; padding:1.5pt 5pt; font-size:7.6pt; text-align:right;
+table.tb tbody td { background:#F5F1EA; padding:1.2pt 5pt; font-size:7.6pt; text-align:right;
                     vertical-align:top; line-height:1.5; }
 table.tb tbody tr td:first-child { border-radius:0 4pt 4pt 0; }
 table.tb tbody tr td:last-child { border-radius:4pt 0 0 4pt; }
@@ -126,7 +125,7 @@ td.mono, th.mono { direction:ltr; text-align:left; font-family:'Liberation Mono'
 
 .cards { display:flex; gap:4pt; }
 .cards .c { flex:1 1 0; background:#fff; border:0.5pt solid #E2D9C7; border-top:2pt solid #0F2E6B;
-            border-radius:3pt; padding:1.9pt 6pt; line-height:1.42; }
+            border-radius:3pt; padding:1.6pt 6pt; line-height:1.36; }
 .cards .c b { color:#0F2E6B; display:block; font-weight:700; }
 
 .note { background:#FDF4E8; border-right:2.5pt solid #C08A45; border-radius:2pt;
@@ -204,6 +203,8 @@ def atoms_of(b):
         return len(b[1])
     if b[0] == "c":
         return len(b[1]) + (1 if (len(b) > 2 and b[2]) else 0)
+    if b[0] == "kv":
+        return len(b[1])
     return 1
 
 def r_block(b, a0=0, a1=None):
@@ -214,8 +215,9 @@ def r_block(b, a0=0, a1=None):
         lis = "".join(f'<li data-atom="{i}">{bdi(x)}</li>' for i, x in enumerate(b[1][a0:a1]))
         return f'<ul class="b">{lis}</ul>'
     if k == "kv":
+        a1 = len(b[1]) if a1 is None else a1
         rows = "".join(f'<div class="kv"><span class="t">{bdi(t)}</span>'
-                       f'<span class="d">{bdi(d)}</span></div>' for t, d in b[1])
+                       f'<span class="d">{bdi(d)}</span></div>' for t, d in b[1][a0:a1])
         return f"<div>{rows}</div>"
     if k == "t":
         head, rows = b[1], b[2][a0:a1]
@@ -310,7 +312,7 @@ def cover_html():
   <div class="cv-f1"></div>
   <div class="cv-f2"></div>
 </div>
-<img class="cv-logo" src=LOGO>
+<img class="cv-logo" src="file:///downloads/ls212png/institute_logo.png">
 <div class="cv-inst">المعهد العالي للحاسبات وإدارة الأعمال بالزرقا - دمياط</div>
 <div class="cv-year">الفرقة الثانية - الفصل الدراسي الأول <span dir="ltr" style="unicode-bidi:isolate">(2026 / 2027)</span></div>
 <div class="cv-rule1"></div>
@@ -350,6 +352,11 @@ window.addEventListener('load', function(){
         blk.thead = th ? th.getBoundingClientRect().height : 0;
         tb.querySelectorAll('tbody tr').forEach(function(tr){
           blk.atoms.push(tr.getBoundingClientRect().height);
+        });
+      } else if (b.querySelector('.kv')) {
+        blk.kind = 'kv';
+        b.querySelectorAll('.kv').forEach(function(r){
+          blk.atoms.push(r.getBoundingClientRect().height);
         });
       } else if (b.querySelector('ul.b')) {
         blk.kind = 'b';
@@ -444,7 +451,7 @@ def paginate(sections, meas):
                 _a = _ls[_i].strip(); _p = _ls[_i-1].strip()
                 _start_ok = _a != "" and not _a.startswith(("}", ")")) and not _a.startswith("return") and not _a.startswith("else")
                 _end_ok = _p == "" or _p.endswith((";", "{", "}")) or _p.startswith("//")
-                if _start_ok and _end_ok and _i >= 3 and len(_ls) - _i >= 3:
+                if _start_ok and _end_ok and _i >= 2 and len(_ls) - _i >= 2:
                     _v.append(_i)
             CODE_SPLITS[(_si, _bi)] = _v
     pages, cur, used = [], [], 0.0
@@ -458,12 +465,7 @@ def paginate(sections, meas):
     for si, (sec, m) in enumerate(zip(sections, meas)):
         head = m["head"]
         blocks = m["blocks"]
-        if sec.get("whole") and cur:
-            _tot = head + 3.5 + SEC_GAP
-            for _i2, _bb in enumerate(blocks):
-                _tot += block_height(_bb, 0, len(_bb["atoms"])) + (GAP_BLK if _i2 else 0)
-            if _tot <= CONTENT_H and _tot > CONTENT_H - used:
-                flush()
+        _page_had = bool(cur)
         bi, a0 = 0, 0
         cont = False
         while bi < len(blocks):
@@ -523,6 +525,10 @@ def paginate(sections, meas):
                     break
                 bi += 1
                 a0 = 0
+            if _page_had and placed:
+                _ph = sum(block_height(blocks[_b], _x, _y) for (_b, _x, _y) in placed) + GAP_BLK * max(0, len(placed) - 1)
+                if _ph < 60.0 and (bi < len(blocks) or a0 > 0):
+                    placed = []
             # never leave a bare sub-label at the bottom of a page
             if placed and SECTIONS_KIND[si][placed[-1][0]] == "sub":
                 if bi < len(blocks) or a0 > 0:

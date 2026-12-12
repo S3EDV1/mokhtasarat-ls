@@ -471,7 +471,7 @@ dict(lec=3, title="المحاضرة ٣: ٧) النصوص (Strings)", blocks=[
       "string greeting = \"Hello\";"),
 ]),
 
-dict(lec=3, whole=True, title="المحاضرة ٣: دمج النصوص (Concatenation) و append", blocks=[
+dict(lec=3, title="المحاضرة ٣: دمج النصوص (Concatenation) و append", blocks=[
     B("معامل + بين نصين بيضيفهم لبعض ويكوّن نص جديد، وده اسمه دمج (concatenation)."),
     C("string firstName = \"John \";",
       "string lastName = \"Doe\";",

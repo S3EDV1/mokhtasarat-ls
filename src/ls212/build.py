@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import json, subprocess, sys
-sys.path.insert(0, __import__("os").path.dirname(__import__("os").path.abspath(__file__)))
+sys.path.insert(0, "/downloads/ls212")
 from gen import (r_section, page_html, cover_html, doc, measure, paginate,
                  block_height, CONTENT_H, H, ar_num, CHROME, OUT)
 from content_a import PART_A
