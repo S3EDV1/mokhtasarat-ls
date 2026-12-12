@@ -7,8 +7,9 @@ sys.path.insert(0, HERE)
 from content_a import L1, L2, L3
 from content_b import L4, L5, L6
 from content_c import L7
+from content_d import REVIEW
 
-BLOCKS = L1 + L2 + L3 + L4 + L5 + L6 + L7
+BLOCKS = L1 + L2 + L3 + L4 + L5 + L6 + L7 + REVIEW
 
 # one-line definition column of the term tables -> Egyptian colloquial
 from patch_colloquial import DEF_AR
@@ -21,6 +22,19 @@ for _b in BLOCKS:
             _r[2] = DEF_AR[_r[1]]
             _hit += 1
 assert _hit == len(DEF_AR), (_hit, len(DEF_AR))
+
+# split long term tables into smaller blocks so pages can be filled tightly
+_SPLIT = []
+for _b in BLOCKS:
+    if _b["t"] == "table" and len(_b["rows"]) > 9:
+        _rows = _b["rows"]
+        for _i in range(0, len(_rows), 8):
+            _c = dict(_b)
+            _c["rows"] = _rows[_i:_i + 8]
+            _SPLIT.append(_c)
+    else:
+        _SPLIT.append(_b)
+BLOCKS = _SPLIT
 
 # unify the English definition lead-in and give lecture 1 its Arabic definition line
 _TBL_AR = {}
@@ -94,6 +108,8 @@ table.t th {{ background:{NAVY}; color:#fff; font-family:'Noto Sans Arabic'; fon
 table.t th.c {{ text-align:center; }}
 table.t td {{ font-size:7pt; line-height:1.5; padding:0.9mm 2mm; background:{PANEL}; vertical-align:middle; }}
 table.t tr.alt td {{ background:#FBFAF6; }}
+table.t.big td {{ padding:4.2mm 2.4mm; }}
+table.t.big th {{ padding:2.4mm 2.4mm; }}
 table.t td.term {{ color:{BLUE}; font-family:'Noto Sans Arabic'; font-weight:800; }}
 table.t td.en {{ font-family:'Liberation Serif'; color:{INK}; text-align:center; direction:ltr; }}
 table.t td.num {{ text-align:center; font-family:'Noto Sans Arabic'; font-weight:800; color:{BLUE}; width:5%; }}
@@ -155,7 +171,8 @@ def render_block(b):
                 k = ["term", "en", "d"][j] if j < 3 else "d"
                 cells.append(f'<td class="{k}">{esc(c)}</td>')
             rows.append(f"<tr{cls}>" + "".join(cells) + "</tr>")
-        return f'<table class="t" dir="rtl"><thead><tr>{ths}</tr></thead><tbody>{"".join(rows)}</tbody></table>'
+        cls = "t big" if b.get("big") else "t"
+        return f'<table class="{cls}" dir="rtl"><thead><tr>{ths}</tr></thead><tbody>{"".join(rows)}</tbody></table>'
     if t == "term":
         h = (f'<div class="term"><div class="thead"><span class="tar">{esc(b["ar"])}</span>'
              f'<span class="ten">{esc(b["en"])}</span></div>')
@@ -250,8 +267,6 @@ def main():
         if cur["items"] and cur["used"] + h > avail:
             pages.append(cur); cur = None; continue
         if cur["items"] and b["t"] == "sec":
-            # a section header must sit on the same page as its intro, pill and
-            # first content block, so it never ends a page alone
             grp = sum(H[k] for k in range(i, min(i + 4, len(H))))
             if cur["used"] + grp > avail:
                 pages.append(cur); cur = None; continue
