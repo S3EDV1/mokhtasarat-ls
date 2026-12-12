@@ -17,10 +17,10 @@ def txt(p,box,t,size=8,align='right',font=ARB,c=ink,rtl=True,markup=False):
 
 def frame(label,n,cold=False):
     n += 1  # page 2 is reserved for the shared TOC-C page
-    p=O.new_page(width=595,height=842); rect(p,p.rect,P); rect(p,(0,0,595,56),Sand); rect(p,(0,813,595,842),foot)
-    rect(p,(23,16,103,55),N);txt(p,(23,20,103,42),'الملخص',11,'center',BLACK,'ffffff');txt(p,(23,40,103,55),label,7,'center',BOLD,'ffffff')
-    txt(p,(17,820,45,840),str(n),11,'center',BLACK,rtl=False);txt(p,(50,819,160,840),label,8,'left',BOLD)
-    txt(p,(265,819,571,840),'LS211 | قواعد البيانات (1)',9,'right',BOLD)
+    p=O.new_page(width=595,height=842); rect(p,p.rect,P); rect(p,(0,0,595,52),(0.949,0.890,0.827)); rect(p,(0,816,595,842),(0.867,0.910,0.988))
+    rect(p,(20,9,100,45),(0.059,0.180,0.420));txt(p,(20,12,100,29),'الملخص',9,'center',KUF,'ffffff');txt(p,(20,29,100,42),label,6.5,'center',BOLD,'ffffff');txt(p,(330,13,575,34),'LS211 · قواعد البيانات (1)',8,'right',KUF,'0F2E6B')
+    txt(p,(20,819,45,839),str(n).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩')),9,'center',KUF,'0F2E6B');txt(p,(52,819,245,839),label,7,'left',KUF,'0F2E6B')
+    txt(p,(330,819,575,839),'LS211 · قواعد البيانات (1)',7.5,'right',KUF,'0F2E6B')
     return p
 
 def head(p,y,t,main=False,cold=False):
