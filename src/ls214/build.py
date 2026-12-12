@@ -195,7 +195,8 @@ def build(blocks, out_pdf, title, course, lectures, cover_html=None, verbose=Tru
         ngap = max(1, len(parts) - 1)
         gap = min(GAP + left / ngap, 34)
         body = ''.join(h for k, h in parts)
-        sheets.append(page(body, course, f'{lec} | {n+1+off}', 'الملخص', lec, gap=gap))
+        page_label = f'{lec} | صفحة <b>{str(n+1+off).translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩"))}</b>'
+        sheets.append(page(body, course, page_label, 'الملخص', lec, gap=gap))
     html = doc(sheets, title)
     open('/downloads/kit/ls214.html', 'w', encoding='utf-8').write(html)
     if not render:
