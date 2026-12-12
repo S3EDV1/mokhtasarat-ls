@@ -188,18 +188,18 @@ code.ic { font-family:'Liberation Mono',monospace; font-size:7pt; background:#F3
           font-weight:700; font-size:12.9pt; line-height:1; white-space:nowrap; }
 .cv-inc2 { position:absolute; top:700.3pt; right:34.3pt; color:#1A2430; font-family:'Noto Sans Arabic';
            font-weight:400; font-size:11.9pt; line-height:1; white-space:nowrap; }
-.cv-rule2 { position:absolute; top:752.8pt; left:170.7pt; width:388.3pt; height:0.65pt; background:#D0D1D5; }
-.cv-sec { position:absolute; top:770.2pt; right:34.3pt; color:#393E46; font-family:'Noto Sans Arabic';
+.cv-rule2 { position:absolute; top:724pt; left:170.7pt; width:388.3pt; height:0.65pt; background:#D0D1D5; }
+.cv-sec { position:absolute; top:736pt; right:34.3pt; color:#393E46; font-family:'Noto Sans Arabic';
           font-weight:400; font-size:10.6pt; line-height:1; white-space:nowrap; }
-.cv-name { position:absolute; top:796.6pt; right:34.2pt; color:#1A2430; font-family:'Noto Sans Arabic';
+.cv-name { position:absolute; top:758pt; right:34.2pt; color:#1A2430; font-family:'Noto Sans Arabic';
            font-weight:700; font-size:14pt; line-height:1; white-space:nowrap; }
-.cv-footcode { position:absolute; top:745.8pt; left:19.8pt; color:#1D4ED7;
+.cv-footcode { position:absolute; top:780pt; left:0; width:595pt; text-align:center; color:#1D4ED7;
                font-family:'Liberation Serif'; font-weight:700; font-size:34pt; line-height:1;
                letter-spacing:0; white-space:nowrap; }
-.cv-footsub { position:absolute; top:779.5pt; left:0; width:135pt; text-align:center;
+.cv-footsub { position:absolute; top:813pt; left:0; width:595pt; text-align:center;
               color:#0C1425; font-family:'Noto Sans Arabic'; font-weight:600; font-size:9.5pt;
               line-height:1.25; white-space:normal; }
-.cv-footrule { position:absolute; top:791.4pt; left:36.3pt; width:61.5pt; height:2.8pt;
+.cv-footrule { position:absolute; top:826pt; left:266.75pt; width:61.5pt; height:2.8pt;
                background:rgba(29,78,215,.47); }
 /* Unified Arabic typography: Sans body, Kufi headings. */
 body, .out .lbl { font-family:'Noto Sans Arabic',sans-serif !important; }
