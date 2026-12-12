@@ -4,6 +4,7 @@ import base64, json, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from toc_c import CSS as TOC_CSS, render_page
 from content_a import L1, L2, L3
 from content_b import L4, L5, L6
 from content_c import L7
@@ -287,29 +288,8 @@ def main():
     if cur:
         pages.append(cur)
 
-    # lecture page ranges for the closing index
-    rng = {}
-    for k, pg in enumerate(pages, start=3):
-        lecs = {LEC[i] for i in pg["items"]} or {pg["lec"]}
-        for L in lecs:
-            rng.setdefault(L, [k, k])
-            rng[L][1] = k
-    letters = {1: "A", 2: "B", 3: "C", 4: "D", 5: "E", 6: "F", 7: "G"}
-    counts = {1: 22, 2: 7, 3: 8, 4: 5, 5: 6, 6: 7, 7: 9}
-    idx_rows = []
-    for L in sorted(rng):
-        a, b_ = rng[L]
-        pr = f"ص {to_ar(a)}" if a == b_ else f"ص {to_ar(a)}–{to_ar(b_)}"
-        idx_rows.append([f"المحاضرة {AR_NUM[L]}", sub_title(L), letters[L], to_ar(counts[L]), pr])
-    closing = [
-        {"t": "pill", "text": "دليل المحاضرات السريع"},
-        {"t": "table", "cols": ["المحاضرة", "عنوان المحاضرة", "الحرف", "عدد المصطلحات", "الصفحات"],
-         "widths": [15, 43, 8, 16, 18], "rows": idx_rows},
-        {"t": "note", "text": "الملخص ده بيغطي سلايدات المحاضرات السبع كلها: ٦٤ مصطلح ومفهوم، كل واحد بتعريفه الإنجليزي الأصلي وترجمته وشرحه بالمصري."},
-    ]
-
     n = len(pages) + 2
-    html = [f'<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>{CSS}{cover_css()}</style></head><body>']
+    html = [f'<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style>{CSS}{cover_css()}{TOC_CSS}</style></head><body>']
     html.append(cover_html())
     # if the last content page is thin, pull trailing blocks down from the page before
     if len(pages) > 1:
@@ -327,16 +307,15 @@ def main():
             pages[-1]["items"].insert(0, i)
             pages[-1]["used"] += H[i]
 
-    # contents page right after the cover
-    idx_parts = "".join(f'<div class="blk">{render_block(cb)}</div>' for cb in closing)
-    html.append(
-        f'<div class="page"><div class="band"></div>{blob_html(2)}'
-        f'<div class="badge"><div class="b1">الملخص</div><div class="b2">فهرس المحاضرات</div></div>'
-        f'<div class="badgeright">{CODE} · {COURSE}</div>'
-        f'<div class="rail"></div><div class="railtxt">الملخص · {CODE} · {COURSE} · فهرس</div>'
-        f'<div class="content idx">{idx_parts}</div>'
-        f'<div class="foot"><div class="fl"><b>{to_ar(2)}</b> &nbsp;فهرس</div>'
-        f'<div class="fr">{CODE} · {COURSE} (فهرس)</div></div></div>')
+    # TOC-C page 2, with page numbers taken from the final in-memory pagination.
+    rng = {}
+    for physical_page, pg in enumerate(pages, start=3):
+        lecs = {LEC[i] for i in pg["items"]} or {pg["lec"]}
+        for lecture in lecs:
+            rng.setdefault(lecture, physical_page)
+    toc_rows = [(i, sub_title(lecture), rng[lecture]) for i, lecture in enumerate(sorted(rng), 1)]
+    html.append(render_page([("المحاضرات", toc_rows)], f"{CODE} · {COURSE}",
+                            f"{COURSE} · {CODE}", page_number=2))
     for pno, pg in enumerate(pages, start=3):
         lec = pg["lec"]
         parts = []
