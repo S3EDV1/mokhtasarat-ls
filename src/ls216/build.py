@@ -74,9 +74,9 @@ body {{ font-family:'Noto Sans Arabic',sans-serif; color:{INK};
 .page {{ position:relative; width:210mm; height:297mm; overflow:hidden; background:#FAFAF5;
          page-break-after:always; break-after:page; }}
 .page.last {{ page-break-after:auto; break-after:auto; }}
-.band {{ position:absolute; top:0; left:0; width:210mm; height:19.6mm; background:{BAND}; z-index:3; }}
-.badge {{ position:absolute; z-index:5; top:2.3mm; left:5.1mm; background:#0F2E6B; border-radius:1.8mm;
-          padding:1.2mm 3.2mm 1.3mm; min-width:26mm; text-align:center; }}
+.band {{ position:absolute; top:0; left:0; width:210mm; height:18.34mm; background:#F2E3D4; z-index:3; }}
+.badge {{ position:absolute; z-index:5; top:3.2mm; left:7mm; background:#0F2E6B; border-radius:1.8mm;
+          padding:1.2mm 3.2mm 1.3mm; width:28.2mm; min-width:28.2mm; text-align:center; }}
 .badge .b1 {{ font-family:'Noto Kufi Arabic'; font-weight:900; font-size:8.5pt; color:#fff; line-height:1.05; }}
 .badge .b2 {{ font-family:'Noto Kufi Arabic'; font-weight:700; font-size:6pt; color:#fff; opacity:.92; }}
 .badgeright {{ position:absolute; z-index:5; top:4.0mm; right:7mm; font-family:'Noto Kufi Arabic';
