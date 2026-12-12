@@ -85,7 +85,7 @@ body {{ font-family:'Noto Sans Arabic',sans-serif; color:{INK};
 .foot {{ position:absolute; bottom:0; left:0; width:210mm; height:9.17mm; background:#DDE8FC; border-top:0.5pt solid #B9CBEC; z-index:3; }}
 .foot .fl {{ position:absolute; left:8mm; top:1.9mm; font-family:'Noto Kufi Arabic'; font-weight:700;
              font-size:7pt; color:#0F2E6B; }}
-.foot .fl b {{ font-weight:900; font-size:10.5pt; }}
+.foot .fl b {{ font-weight:900; font-size:8.5pt; }}
 .foot .fr {{ position:absolute; right:8mm; top:2.4mm; font-family:'Noto Kufi Arabic'; font-weight:700;
              font-size:7.2pt; color:#0F2E6B; }}
 .rail {{ position:absolute; right:6.4mm; top:26mm; width:1.5mm; height:250mm; background:{BLUE};
