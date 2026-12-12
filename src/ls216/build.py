@@ -152,6 +152,7 @@ body, .railtxt { font-family:'Noto Sans Arabic',sans-serif !important; }
 .sec, .pill, table.t th, table.t td.term, .tar, .kvt .cap, .cv-head .h1, .cv-mid .title, .cv-mid .title2 { font-family:'Noto Kufi Arabic',sans-serif !important; }
 .definition{background:#EDF5F6;border-right:1.1mm solid #2D8490;border-radius:1mm;padding:1.6mm 2.8mm}
 .example{background:#F5F8FC;border:0.5pt solid #DCD3C0;border-top:2pt solid #2D8490;border-radius:1mm;padding:1.6mm 2.8mm}
+.rail{opacity:.55}
 .eg{background:#F5F8FC;border-right:0.7mm solid #2D8490;padding:0.8mm 1.8mm;margin-top:0.8mm}
 .formula,.equation,.math-block{direction:ltr;unicode-bidi:plaintext;text-align:center;font-family:'Liberation Serif',serif;font-weight:600;background:#F2F6FC;border:0.5pt solid #DCD3C0;border-right:2pt solid #2D8490;border-radius:1mm;padding:1.6mm 2.8mm;line-height:1.55}
 .formula-inline,.math-inline{direction:ltr;unicode-bidi:isolate;font-family:'Liberation Serif',serif;font-weight:600;color:#0F2E6B}
