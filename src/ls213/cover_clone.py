@@ -21,8 +21,10 @@ title_width,title_height=1592,228
 panel_cx=(panel[0]+panel[2])/2
 title_x1=round(panel_cx-title_width/2)
 title_x2=title_x1+title_width
+title_y1=1647
+title_y2=title_y1+title_height
 m=mask('محاسبة الشركات','NotoKufiArabic-Black.ttf',225)
-place(m,(title_x1,1647,title_x2,1875),WHITE)
+place(m,(title_x1,title_y1,title_x2,title_y2),WHITE)
 place(mask('3','NotoSans-Bold.ttf',80),(2297,1501,2330,1552),WHITE)
 place(mask('3','NotoSans-ExtraBold.ttf',140),(401,3131,468,3224),(29,78,215))
 place(mask('محاسبة الشركات','NotoSansArabic-SemiBold.ttf',49),(129,3250,425,3290),(44,51,66))
