@@ -18,14 +18,16 @@ https://drive.google.com/file/d/16ghDrlaePlJLW-DznyEnOYXTKUnGmIZQ/view
 - `toc/toc_c.py` : نسخة محلية من قالب C المشترك لضمان توفره مع مجلد بناء المادة.
 - `toc/gen.py` : التصميمات التلاتة A/B/C اللي اتعرضت على ياسين (معاينات PNG).
 - `toc-C-template/` : قالب الفهرس C قابل لإعادة الاستخدام لمادة تانية (سكربت + صيغة الصفوف + شرح).
-- `cover_clone.pdf` : صفحة الغلاف الناتجة. `cover_clone.py` بيبنيها من `cover_reference.png` + خطوط `fonts/`، وبيوسّط العنوان في البانل الأزرق. لازم يتشغل قبل `merge2.py` لأن الأخير بيقرا `out/cover_clone.pdf`.
-- `fonts/` : الخطوط الأربعة اللي `cover_clone.py` بيستخدمها.
+- `cover213.html` + `cover_build.py` : غلاف LS213 على مواصفات الغلاف الموحّد (كل العناصر `position:absolute` بالـpt على صفحة A4، واللوجو `institute_logo.png`). `cover_build.py` بيرندره بـ Chrome headless لـ `out/cover_clone.pdf` اللي `merge2.py` بيقراه. لازم يتشغل قبل `merge2.py`.
+- `cover_reference.png` / `cover_clone.py` : الغلاف القديم المرسوم بالبكسل (مش مستخدم في البناء الحالي، سايب للرجوع).
+- `institute_logo.png` : اللوجو الرسمي المستخدم في الغلاف.
+- `pagemap.py` : خريطة الصفحات الفعلية (محاضرات/سكاشن) من `paginated/`، بيستخدمها `toc/toc_final.py` و `merge2.py` فأرقام الفهرس والـbookmarks مبيتكلموش يدوي.
 - `style.css` + `base.css` : تنسيق LS213 (٧ pt، شرايط كحلي، فوتر).
 - `apply_corrections.py` : فحص ملفات `dedup2/` للتأكد من عدم رجوع أسطر التنبيه؛ التصحيحات مدمجة داخل المحتوى.
 
 ## ترتيب البناء
 ```
-python3 cover_clone.py               # 0) يبني صفحة الغلاف -> out/cover_clone.pdf (محتاج fonts/ و cover_reference.png)
+python3 cover_build.py               # 0) يبني صفحة الغلاف من cover213.html -> out/cover_clone.pdf
 python3 run_build.py dedup2          # 1) dedup2/ -> out/whole_body.pdf (توزيع مبدئي)
 BODY_CH=dedup2 python3 paginate.py   # 2) إعادة التوزيع -> paginated/
 python3 run_build.py paginated       # 3) المتن النهائي (الترقيم يبدأ 3)
