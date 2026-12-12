@@ -89,9 +89,9 @@ td.mono, th.mono { direction:ltr; text-align:left; font-family:'Liberation Mono'
 
 .code { direction:ltr; text-align:left; background:#F3F6FD; border:0.5pt solid #DCD3C0; border-left:2pt solid #0F2E6B;
         border-radius:3pt; padding:3pt 6pt; font-family:'Liberation Mono',monospace; font-size:7pt;
-        line-height:1.42; white-space:pre; color:#1A2233; }
+        line-height:1.48; white-space:pre; color:#1A2233; }
 .out { direction:ltr; text-align:left; background:#F5F1EA; border-radius:3pt;
-       padding:3pt 6pt; font-family:'Liberation Mono'; font-size:7pt; line-height:1.42;
+       padding:3pt 6pt; font-family:'Liberation Mono'; font-size:7pt; line-height:1.48;
        white-space:pre; }
 .out .lbl { font-family:'Noto Sans Arabic',sans-serif; color:#0F2E6B; font-weight:700; direction:rtl;
             display:inline-block; margin-left:5pt; }
