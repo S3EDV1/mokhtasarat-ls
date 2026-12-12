@@ -148,15 +148,15 @@ ul.b li:before {{ content:"–"; position:absolute; right:0.6mm; color:{BLUE}; f
 pre {{ margin:0; font-family:'Liberation Mono',monospace; font-size:7pt; line-height:1.48; direction:ltr; text-align:left; white-space:pre; }}
 
 /* Unified Arabic typography: Sans body, Kufi headings. */
-body, .railtxt { font-family:'Noto Sans Arabic',sans-serif !important; }
-.sec, .pill, table.t th, table.t td.term, .tar, .kvt .cap, .cv-head .h1, .cv-mid .title, .cv-mid .title2 { font-family:'Noto Kufi Arabic',sans-serif !important; }
-.definition{background:#EDF5F6;border-right:1.1mm solid #2D8490;border-radius:1mm;padding:1.6mm 2.8mm}
-.example{background:#F5F8FC;border:0.5pt solid #DCD3C0;border-top:2pt solid #2D8490;border-radius:1mm;padding:1.6mm 2.8mm}
-.rail{opacity:.55}
-.eg{background:#F5F8FC;border-right:0.7mm solid #2D8490;padding:0.8mm 1.8mm;margin-top:0.8mm}
-.formula,.equation,.math-block{direction:ltr;unicode-bidi:plaintext;text-align:center;font-family:'Liberation Serif',serif;font-weight:600;background:#F2F6FC;border:0.5pt solid #DCD3C0;border-right:2pt solid #2D8490;border-radius:1mm;padding:1.6mm 2.8mm;line-height:1.55}
-.note.eq{background:#F2F6FC;border:0.5pt solid #DCD3C0;border-right:2pt solid #2D8490;text-align:center;direction:ltr;unicode-bidi:plaintext;font-family:'Liberation Serif',serif;font-weight:600}
-.formula-inline,.math-inline{direction:ltr;unicode-bidi:isolate;font-family:'Liberation Serif',serif;font-weight:600;color:#0F2E6B}
+body, .railtxt {{ font-family:'Noto Sans Arabic',sans-serif !important; }}
+.sec, .pill, table.t th, table.t td.term, .tar, .kvt .cap, .cv-head .h1, .cv-mid .title, .cv-mid .title2 {{ font-family:'Noto Kufi Arabic',sans-serif !important; }}
+.definition{{background:#EDF5F6;border-right:1.1mm solid #2D8490;border-radius:1mm;padding:1.6mm 2.8mm}}
+.example{{background:#F5F8FC;border:0.5pt solid #DCD3C0;border-top:2pt solid #2D8490;border-radius:1mm;padding:1.6mm 2.8mm}}
+.rail{{opacity:.55}}
+.eg{{background:#F5F8FC;border-right:0.7mm solid #2D8490;padding:0.8mm 1.8mm;margin-top:0.8mm}}
+.formula,.equation,.math-block{{direction:ltr;unicode-bidi:plaintext;text-align:center;font-family:'Liberation Serif',serif;font-weight:600;background:#F2F6FC;border:0.5pt solid #DCD3C0;border-right:2pt solid #2D8490;border-radius:1mm;padding:1.6mm 2.8mm;line-height:1.55}}
+.note.eq{{background:#F2F6FC;border:0.5pt solid #DCD3C0;border-right:2pt solid #2D8490;text-align:center;direction:ltr;unicode-bidi:plaintext;font-family:'Liberation Serif',serif;font-weight:600}}
+.formula-inline,.math-inline{{direction:ltr;unicode-bidi:isolate;font-family:'Liberation Serif',serif;font-weight:600;color:#0F2E6B}}
 
 """
 
@@ -325,7 +325,7 @@ def main():
             rng.setdefault(lecture, physical_page)
     toc_rows = [(i, sub_title(lecture), rng[lecture]) for i, lecture in enumerate(sorted(rng), 1)]
     html.append(render_page([("المحاضرات", toc_rows)], f"{CODE} · {COURSE}",
-                            f"{COURSE} · {CODE}", page_number=2))
+                            f"{COURSE} · {CODE}", page_number=2, card_height=104, gap=34))
     for pno, pg in enumerate(pages, start=3):
         lec = pg["lec"]
         parts = []
