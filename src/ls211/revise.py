@@ -53,7 +53,7 @@ def table(p,y,headings,rows,widths,heights=None,size=8):
 def keys(n,k):return [S[str(n)][i] for i in k.split()]
 
 
-def toc_page():
+def toc_page(page_map):
     """Insert the shared TOC-C card design as physical page 2."""
     p = O.new_page(pno=1, width=595, height=842)
     white = (1, 1, 1); navy = (0.106, 0.227, 0.420)
@@ -66,19 +66,19 @@ def toc_page():
     txt(p, (375, 40, 555, 65), 'LS211 · قواعد البيانات', 9, 'center', KUF, 'ffffff')
     rows = [
         ('المحاضرات', [
-            ('١', 'مقدمة عن قواعد البيانات', 3),
-            ('٣', 'أنواع المستخدمين ولغات تعريف المنظور', 6),
-            ('٤', 'هيكل نظام قاعدة البيانات والمنظور الثلاثي', 8),
-            ('٦', 'أنواع العلاقات', 11),
-            ('٧', 'التطبيع', 13),
-            ('٨', 'الروابط والعلاقات', 16),
+            ('١', 'مقدمة عن قواعد البيانات', page_map.get('محاضرة 1', 3)),
+            ('٣', 'أنواع المستخدمين ولغات تعريف المنظور', page_map.get('محاضرة 3', 6)),
+            ('٤', 'هيكل نظام قاعدة البيانات والمنظور الثلاثي', page_map.get('محاضرة 4', 8)),
+            ('٦', 'أنواع العلاقات', page_map.get('محاضرة 6', 11)),
+            ('٧', 'التطبيع', page_map.get('محاضرة 7', 13)),
+            ('٨', 'الروابط والعلاقات', page_map.get('محاضرة 8', 16)),
         ]),
         ('السكاشن', [
-            ('١', 'التعريفات والكائنات', 18),
-            ('٢', 'الاستعلامات', 21),
-            ('٣', 'النماذج في Access', 23),
-            ('٤', 'التقارير في Access', 27),
-            ('٥', 'العلاقات بين الجداول', 30),
+            ('١', 'التعريفات والكائنات', page_map.get('سكشن 1', 18)),
+            ('٢', 'الاستعلامات', page_map.get('سكشن 2', 21)),
+            ('٣', 'النماذج في Access', page_map.get('سكشن 3', 23)),
+            ('٤', 'التقارير في Access', page_map.get('سكشن 4', 27)),
+            ('٥', 'العلاقات بين الجداول', page_map.get('سكشن 5', 30)),
         ]),
     ]
     y = 94
@@ -181,8 +181,8 @@ if __name__=='__main__':
     args=cli.parse_args()
     cover()
     from compact import reflow
-    reflow(globals(),changed)
-    toc_page()
+    page_map = reflow(globals(),changed)
+    toc_page(page_map)
     O.subset_fonts(); O.save(args.output,garbage=4,deflate=True,use_objstms=1)
     if args.preview_dir:
         args.preview_dir.mkdir(parents=True,exist_ok=True)
