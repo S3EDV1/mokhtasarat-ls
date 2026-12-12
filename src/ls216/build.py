@@ -106,7 +106,7 @@ table.t {{ width:100%; border-collapse:collapse; margin:0 0 2.6mm 0; }}
 table.t th {{ background:{NAVY}; color:#fff; font-family:'Noto Sans Arabic'; font-weight:700; font-size:7pt;
               padding:1.15mm 2mm; text-align:right; }}
 table.t th.c {{ text-align:center; }}
-table.t td {{ font-size:7pt; line-height:1.5; padding:0.9mm 2mm; background:{PANEL}; vertical-align:middle; }}
+table.t td {{ font-size:7pt; line-height:1.58; padding:0.9mm 2mm; background:{PANEL}; vertical-align:middle; }}
 table.t tr.alt td {{ background:#FBFAF6; }}
 table.t.big td {{ padding:4.2mm 2.4mm; }}
 table.t.big th {{ padding:2.4mm 2.4mm; }}
@@ -132,7 +132,7 @@ ul.b li:before {{ content:"–"; position:absolute; right:0.6mm; color:{BLUE}; f
          font-size:7pt; line-height:1.62; margin:0 0 2.4mm 0; }}
 .kvt {{ width:100%; border-collapse:collapse; margin:0 0 2.4mm 0; }}
 .kvt .cap {{ font-family:'Noto Sans Arabic'; font-weight:800; font-size:7pt; color:{NAVY}; padding:0 0 1mm 0; }}
-.kvt td {{ font-size:7pt; line-height:1.5; padding:0.85mm 2mm; background:{PANEL}; }}
+.kvt td {{ font-size:7pt; line-height:1.58; padding:0.85mm 2mm; background:{PANEL}; }}
 .kvt tr.alt td {{ background:#FBFAF6; }}
 .kvt td.n {{ width:9%; white-space:nowrap; text-align:center; color:{BLUE}; font-family:'Noto Sans Arabic'; font-weight:800; }}
 .kvt td.e {{ width:38%; font-family:'Liberation Serif'; direction:ltr; text-align:left; color:#374151; white-space:nowrap; }}
@@ -384,8 +384,8 @@ def cover_css():
 .cv-logo {{ position:absolute; left:8mm; top:10.6mm; width:38mm; }}
 .cv-code {{ position:absolute; left:8mm; top:259.4mm; font-family:'Liberation Serif'; font-weight:bold;
             font-size:30pt; color:{BLUE}; letter-spacing:0.2mm; line-height:1; }}
-.cv-cname {{ position:absolute; left:8mm; top:271.6mm; width:58mm; font-family:'Noto Sans Arabic';
-             font-weight:700; font-size:6.6pt; color:#2B4E8F; line-height:1.35; }}
+.cv-cname {{ position:absolute; left:0; top:270.8mm; width:66mm; text-align:center; font-family:'Noto Sans Arabic';
+             font-weight:700; font-size:9pt; color:#2B4E8F; line-height:1.3; }}
 .cv-uline {{ position:absolute; left:8mm; top:277.6mm; width:30.6mm; height:0.9pt; background:#8FA9E0; }}
 .cv-blue {{ position:absolute; left:66mm; top:0; width:144mm; height:297mm; background:#1F4FC0; z-index:1; }}
 .cv-frame {{ position:absolute; left:71.1mm; top:5.1mm; width:133.8mm; height:286.8mm;
@@ -396,7 +396,7 @@ def cover_css():
                 margin-top:4.6mm; line-height:1.25; text-align:right; padding-right:1.5mm; }}
 .cv-rule {{ position:absolute; left:87.5mm; top:33.6mm; width:101mm; height:0.4pt;
             background:rgba(255,255,255,.5); z-index:4; }}
-.cv-mid {{ position:absolute; left:69mm; top:115.1mm; width:128.5mm; text-align:right; z-index:4; }}
+.cv-mid {{ position:absolute; left:69mm; top:115.1mm; width:128.5mm; text-align:center; z-index:4; }}
 .cv-mid .k {{ font-family:'Noto Sans Arabic'; font-weight:700; font-size:9.7pt; color:#EAF0FF; line-height:1.3; }}
 .cv-mid .code {{ font-family:'Noto Sans Arabic'; font-weight:900; font-size:16.3pt; color:#fff;
                  margin-top:6.4mm; letter-spacing:0.3mm; line-height:1.2; }}
@@ -404,7 +404,7 @@ def cover_css():
                   margin-top:7.4mm; line-height:1.16; }}
 .cv-mid .title2 {{ font-family:'Noto Sans Arabic'; font-weight:900; font-size:24pt; color:#fff;
                    margin-top:0.4mm; line-height:1.16; }}
-.cv-mid .ul {{ width:29.3mm; height:1pt; background:rgba(255,255,255,.9); margin:3.4mm 0 0 auto; }}
+.cv-mid .ul {{ width:29.3mm; height:1pt; background:rgba(255,255,255,.9); margin:3.4mm auto 0; }}
 .cv-cut {{ position:absolute; left:66mm; top:181.7mm; width:144mm; height:115.3mm; background:#E9E9E9; z-index:2;
            clip-path:polygon(0 27.5mm, 144mm 0, 144mm 115.3mm, 0 115.3mm); }}
 .cv-cut .c1 {{ position:absolute; right:9.5mm; top:52.8mm; font-family:'Noto Sans Arabic'; font-weight:900;
@@ -428,7 +428,7 @@ def cover_html():
   <div class="cv-frame"></div>
   <div class="cv-head">
     <div class="h1">المعهد العالي للحاسبات وإدارة الأعمال بالزرقا - دمياط</div>
-    <div class="h2">الفرقة الثانية — الفصل الدراسي الأول (2027 / 2026)</div>
+    <div class="h2">الفرقة الثانية — الفصل الدراسي الأول (2026 / 2027)</div>
   </div>
   <div class="cv-rule"></div>
   <div class="cv-mid">
