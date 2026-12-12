@@ -276,7 +276,7 @@
 ## 4) كوميتات جولة الإصلاح
 
 ### إعادة تطبيق قاعدة «السلايد أولًا»
-- LS211: [4823275](https://github.com/S3EDV1/mokhtasarat-ls/commit/4823275055fcd218a3136177e24e97832e54f8d2)
+- LS211: [4823275](https://github.com/S3EDV1/mokhtasarat-ls/commit/4823275055fcd218a3136177e24e97832e54f8d2)، [205a69c](https://github.com/S3EDV1/mokhtasarat-ls/commit/205a69c9a680d1abd367ed0e8934a22bb855e925)
 - LS212: [b02546e](https://github.com/S3EDV1/mokhtasarat-ls/commit/b02546e6c78d8b3efbcd9470ac4570cf78d1dfe0)، [42e25dc](https://github.com/S3EDV1/mokhtasarat-ls/commit/42e25dccda32632ea8550566c036690b4efe4c0a)، [5cfbd59](https://github.com/S3EDV1/mokhtasarat-ls/commit/5cfbd59c82cef76a000f0e0d54f87b77fed1b3e2)
 - LS215: [cc196b9](https://github.com/S3EDV1/mokhtasarat-ls/commit/cc196b94ca7135a2a6adeeb4caf02d0e4d3d800f)
 - LS216: [dfb9f75](https://github.com/S3EDV1/mokhtasarat-ls/commit/dfb9f75a8cc2934f24fa8c73da5b02498eca55c4)
