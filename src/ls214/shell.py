@@ -27,9 +27,11 @@ def page(body, foot_r, foot_l, tab_a="الملخص", tab_b="", gap=11):
 
 
 def doc(pages, title):
-    css = open('/downloads/kit/styles.css', encoding='utf-8').read()
-    th = open('/downloads/kit/theme.css', encoding='utf-8').read()
-    tpl = open('/downloads/kit/template.html', encoding='utf-8').read()
+    from pathlib import Path
+    root = Path(__file__).resolve().parent
+    css = (root / 'styles.css').read_text(encoding='utf-8')
+    th = (root / 'theme.css').read_text(encoding='utf-8')
+    tpl = (root / 'template.html').read_text(encoding='utf-8')
     return (tpl.replace('{{TITLE}}', title)
                .replace('{{CSS}}', css + '\n' + th)
                .replace('{{BODY}}', '\n'.join(pages)))
