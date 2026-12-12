@@ -69,7 +69,7 @@ html,body{background:#fff}
 /* ---------- body column ---------- */
 .in{position:absolute;top:0;left:52px;right:236px;bottom:74px;padding:112px 0 0 0;
   display:flex;flex-direction:column}
-#fit{display:flex;flex-direction:column;gap:14px}
+#fit{display:flex;flex-direction:column;gap:15px}
 
 /* ---------- headings ---------- */
 .h1{position:relative;display:flex;justify-content:flex-start;margin-bottom:12px;padding-bottom:12px}
