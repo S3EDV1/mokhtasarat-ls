@@ -240,3 +240,18 @@ html,body{background:#fff}
 /* Unified Arabic typography: Sans body, Kufi headings. */
 .pg, .orn span, .cv .inc2 { font-family:'Noto Sans Arabic',sans-serif !important; }
 .tab .a, .h1 .bar, .h2 .bar, .h3, .tb .th, .rt.head .v span, .ctitle .t, .cband, .tgt, .tline .tt { font-family:'Noto Kufi Arabic',sans-serif !important; }
+
+
+/* Shared running header/footer geometry and palette (A4-scaled canvas). */
+.band{height:79px;background:#F2E3D4}
+.tab{left:30px;top:14px;background:#0F2E6B;border-radius:7px;padding:6px 16px 7px;box-shadow:none}
+.tab .a{font-size:15.3px;line-height:1.2}
+.tab .b{font-size:8.5px;color:#BFD0F8}
+.header-meta{position:absolute;top:22px;right:30px;z-index:7;color:#0F2E6B;
+  font-family:'Noto Kufi Arabic',sans-serif;font-size:14.5px;font-weight:700}
+.foot{height:52px;background:#DDE8FC;border-top:1px solid #B9CBEC;
+  padding:0 26px 0 30px;right:0}
+.foot .r{color:#0F2E6B;font-family:'Noto Kufi Arabic',sans-serif;font-size:14.5px;font-weight:700}
+.foot .l{color:#0F2E6B;gap:9px}
+.foot .l .pn{font-family:'Noto Kufi Arabic',sans-serif;font-size:17px;font-weight:900}
+.foot .l .lb{font-family:'Noto Kufi Arabic',sans-serif;font-size:11px;font-weight:600}
