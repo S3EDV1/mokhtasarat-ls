@@ -81,12 +81,25 @@ def numlist(items, start=1):
 
 
 def box(t, lb=''):
+    kind = 'definition' if 'تعريف' in lb else ('example' if 'مثال' in lb else '')
     lab = f'<span class="lb">{lb} </span>' if lb else ''
-    return f'<div class="box">{lab}{t}</div>'
+    return f'<div class="box {kind}">{lab}{t}</div>'
+
+
+def definition(t):
+    return box(t, 'التعريف')
+
+
+def example(t):
+    return box(t, 'مثال')
+
+
+def equation(t):
+    return f'<div class="formula" dir="ltr">{t}</div>'
 
 
 def dash(t):
-    return f'<div class="dash">{t}</div>'
+    return f'<div class="dash note">{t}</div>'
 
 
 def toc_page(entries, num, course=''):
