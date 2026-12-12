@@ -1,5 +1,5 @@
 from pathlib import Path
-import build, manifest, re, subprocess, math, json, shutil
+import os, build, manifest, re, subprocess, math, json, shutil
 from bs4 import BeautifulSoup
 from functools import lru_cache
 R=Path('out'); target=R/'paginate_probe.html'; source=R/'whole_body.html'
@@ -20,7 +20,7 @@ shutil.rmtree('paginated',ignore_errors=True);Path('paginated').mkdir(); backup=
 pagen=0;npg=0; C=1493
 for filename,label in manifest.CHAPTERS:
  u=[]; total=0
- parts=(Path('ch')/(filename+'.html')).read_text().strip().split('<!--PAGE-->')
+ parts=(Path(os.environ.get('BODY_CH','ch'))/(filename+'.html')).read_text().strip().split('<!--PAGE-->')
  hold=[]
  for i,pg in enumerate(parts):
   soup=BeautifulSoup(pg,'html.parser'); blocks=soup.find_all(recursive=False)
