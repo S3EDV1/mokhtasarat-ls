@@ -108,8 +108,8 @@ table.t th {{ background:{NAVY}; color:#fff; font-family:'Noto Sans Arabic'; fon
 table.t th.c {{ text-align:center; }}
 table.t td {{ font-size:7pt; line-height:1.62; padding:1.1mm 2mm; background:#F5F1EA; border:0.5pt solid #DCD3C0; vertical-align:middle; }}
 table.t tr.alt td {{ background:#FBFAF6; }}
-table.t.big td {{ padding:4.2mm 2.4mm; }}
-table.t.big th {{ padding:2.4mm 2.4mm; }}
+table.t.big td {{ padding:1.1mm 2mm; }}
+table.t.big th {{ padding:1.15mm 2mm; }}
 table.t td.term {{ color:{BLUE}; font-family:'Noto Sans Arabic'; font-weight:800; }}
 table.t td.en {{ font-family:'Liberation Serif'; color:{INK}; text-align:center; direction:ltr; }}
 table.t td.num {{ text-align:center; font-family:'Noto Sans Arabic'; font-weight:800; color:{BLUE}; width:5%; }}
