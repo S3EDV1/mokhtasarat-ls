@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import json, os, subprocess, sys
+import json, os, subprocess, sys, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from toc_c import CSS as TOC_CSS, render_page
@@ -19,7 +19,7 @@ def main():
     meas = measure(SECTIONS)
     pages = paginate(SECTIONS, meas)
     body_pages, stats = [], []
-    last_pno = len(pages) + 1
+    last_pno = len(pages) + 2
     for pno, page in enumerate(pages, start=3):
         body = ""
         used = 0.0
