@@ -31,7 +31,7 @@ CSS = """
 @page { size: 595pt 842pt; margin: 0; }
 * { box-sizing: border-box; }
 html, body { margin:0; padding:0; }
-body { background:#fff; font-family:'Noto Naskh Arabic'; font-size:7pt; color:#20242B;
+body { background:#fff; font-family:'Noto Sans Arabic',sans-serif; font-size:7pt; color:#20242B;
        -webkit-font-smoothing:antialiased; }
 .page { position:relative; width:595pt; height:841.4pt; overflow:hidden;
         background:#FAFAF5; page-break-after:always; break-after:page; }
@@ -93,7 +93,7 @@ td.mono, th.mono { direction:ltr; text-align:left; font-family:'Liberation Mono'
 .out { direction:ltr; text-align:left; background:#F5F1EA; border-radius:3pt;
        padding:3pt 6pt; font-family:'Liberation Mono'; font-size:7pt; line-height:1.42;
        white-space:pre; }
-.out .lbl { font-family:'Noto Naskh Arabic'; color:#0F2E6B; font-weight:700; direction:rtl;
+.out .lbl { font-family:'Noto Sans Arabic',sans-serif; color:#0F2E6B; font-weight:700; direction:rtl;
             display:inline-block; margin-left:5pt; }
 
 .cards { display:flex; gap:4pt; }
@@ -153,6 +153,10 @@ code.ic { font-family:'Liberation Mono'; font-size:7pt; background:#EFF3FB; bord
                background:rgba(29,78,215,.45); }
 .cv-sub { position:absolute; top:797.2pt; left:21.6pt; color:#1F44A8; font-family:'Noto Sans Arabic';
           font-weight:700; font-size:8.85pt; line-height:1; white-space:nowrap; }
+/* Unified Arabic typography: Sans body, Kufi headings. */
+body, .out .lbl { font-family:'Noto Sans Arabic',sans-serif !important; }
+.bar, .sub, .cv-title { font-family:'Noto Kufi Arabic',sans-serif !important; }
+
 """
 
 DECO = """<svg class="deco" width="595" height="842" viewBox="0 0 595 842" xmlns="http://www.w3.org/2000/svg">
