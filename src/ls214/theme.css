@@ -1,6 +1,6 @@
 /* LS214 theme: fixed 7pt body, faithful LS211 furniture */
 :root{
-  --paper:#FDF7EE;
+  --paper:#FFFFFF;
   --card:#F3E7D6;
   --card-line:#E2D3BC;
   --card2:#FEFBF6;
@@ -26,9 +26,9 @@
 .chip span{font-size:12px}
 
 /* badge + furniture fixes */
-.blob1{background:#F4E4D2;opacity:.95}
-.blob2{background:#EFDFC9;opacity:.85}
-.blob3{background:#F7EBDD;opacity:.9}
+.blob1{display:none;background:#F4E4D2;opacity:.95}
+.blob2{display:none;background:#EFDFC9;opacity:.85}
+.blob3{display:none;background:#F7EBDD;opacity:.9}
 .mk{position:absolute;left:26px;top:22px;z-index:9;background:var(--deep);border-radius:10px;
     padding:9px 20px 10px;text-align:center;box-shadow:0 3px 0 rgba(15,46,107,.13)}
 .mk .a{font-family:'Noto Sans Arabic',sans-serif;font-weight:900;font-size:20px;color:#fff;line-height:1.15}
