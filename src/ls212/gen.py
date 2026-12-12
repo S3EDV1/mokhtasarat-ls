@@ -5,8 +5,8 @@ import html, json, re, subprocess
 W, H = 595.0, 842.0
 C_TOP, C_BOT = 58.0, 768.0
 CONTENT_H = C_BOT - C_TOP - 8.0    # 746 (8pt safety above the footer)
-GAP_BLK = 3.0
-SEC_GAP = 9.0
+GAP_BLK = 2.0
+SEC_GAP = 5.0
 PX2PT = 0.75
 OUT = "/downloads/ls212"
 CHROME = "/usr/bin/google-chrome"
@@ -521,7 +521,7 @@ def paginate(sections, meas):
                 if k < (n - a0) and b["kind"] == "t" and n <= 6:
                     k = 0
                 if not placed and a0 == 0 and k < n:
-                    if block_height(b, 0, k) < 120.0:
+                    if block_height(b, 0, k) < 80.0:
                         k = 0
                 if k == 0:
                     break

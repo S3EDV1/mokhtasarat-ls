@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import json, subprocess, sys, os, re
+import json, subprocess, sys, os, re, glob
 sys.path.insert(0, "/downloads/ls212")
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from toc_c import CSS as TOC_CSS, render_page
@@ -45,27 +45,48 @@ def main():
     for physical_page, page_parts in enumerate(pages, start=3):
         for (si, _cont, _parts) in page_parts:
             sec = SECTIONS[si]
-            name = label_of(sec)
+            if sec.get('lec'):
+                name = label_of(sec)
+            else:
+                _t = (sec.get('title') or '')
+                name = _t.split(':')[0].strip() or label_of(sec)
             if name not in first:
                 title_text = sec.get('title') or name
-                title_text = re.sub(r'^(?:المحاضرة|محاضرة|السكشن|سكشن)\s*[٠-٩\d]+\s*[:：]?\s*', '', title_text)
+                title_text = re.sub(r'^(?:المحاضرة|محاضرة|السكشن|سكشن)\s*[٠-٩\d]+\s*[-–—]?\s*[٠-٩\d]*\s*[:：]?\s*', '', title_text)
                 first[name] = (physical_page, title_text)
     lectures, sections = [], []
     for name, (physical_page, title_text) in first.items():
         target = lectures if name.startswith('محاضرة') else sections
         target.append((len(target) + 1, title_text, physical_page))
     toc_html = render_page([('المحاضرات', lectures), ('السكاشن', sections)],
-                           'LS212 · البرمجة الهيكلية المتقدمة', 'البرمجة الهيكلية المتقدمة · LS212', page_number=2)
-    html = doc(page_html(cover_html(), '', 0, cover=True) + toc_html + ''.join(body_pages))
-    html = html.replace('</style>', TOC_CSS + '</style>', 1)
+                           'LS212 · البرمجة الهيكلية المتقدمة', 'البرمجة الهيكلية المتقدمة · LS212', page_number=2, card_height=110)
+    main_html = doc(page_html(cover_html(), '', 0, cover=True) + ''.join(body_pages))
     path = f"{OUT}/ls212.html"
-    open(path, "w", encoding="utf-8").write(html)
-    pdf = f"{OUT}/LS212.pdf"
+    open(path, "w", encoding="utf-8").write(main_html)
+    main_pdf = f"{OUT}/_ls212_main.pdf"
     r = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
                         "--no-pdf-header-footer", "--run-all-compositor-stages-before-draw",
-                        "--virtual-time-budget=15000", f"--print-to-pdf={pdf}", f"file://{path}"],
+                        "--virtual-time-budget=15000", f"--print-to-pdf={main_pdf}", f"file://{path}"],
                        capture_output=True, text=True)
     print("chrome rc", r.returncode)
+
+    # فهرس C كصفحة مستقلة: التيمبليت بيملك الصفحة كاملة، فبنطبعه لوحده وبعدين نضمه في مكانه
+    toc_path = f"{OUT}/_ls212_toc.html"
+    open(toc_path, "w", encoding="utf-8").write(
+        '<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>'
+        + TOC_CSS + '</style></head><body>' + toc_html + '</body></html>')
+    toc_pdf = f"{OUT}/_ls212_toc.pdf"
+    rt = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
+                         "--no-pdf-header-footer", "--run-all-compositor-stages-before-draw",
+                         "--virtual-time-budget=15000", f"--print-to-pdf={toc_pdf}", f"file://{toc_path}"],
+                        capture_output=True, text=True)
+    print("chrome toc rc", rt.returncode)
+
+    merged = f"{OUT}/_ls212_merged.pdf"
+    subprocess.run(["qpdf", "--empty", "--pages", main_pdf, "1", toc_pdf, "1",
+                    main_pdf, "2-z", "--", merged], check=True)
+    # تنظيف وتجميع الموارد المشتركة عشان الحجم يفضل زي ملف عادي
+    subprocess.run(["mutool", "clean", "-gggg", "-z", merged, f"{OUT}/LS212.pdf"], check=True)
     json.dump(stats, open(f"{OUT}/stats.json", "w"), ensure_ascii=False, indent=1)
     print("body pages:", len(pages))
     print("over 20% empty:", [(s["page"], s["empty_pct"]) for s in stats if s["empty_pct"] > 20])
