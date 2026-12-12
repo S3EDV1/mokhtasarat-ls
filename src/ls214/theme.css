@@ -57,4 +57,4 @@
 .mk .a { font-family:'Noto Kufi Arabic',sans-serif !important; }
 
 /* unified beige running-header strip (LS211/212/213/216): 56pt tall, full width */
-.hband{position:absolute;left:0;top:0;right:0;height:113px;background:#F2E3D3;z-index:0}
+.hband{position:absolute;left:0;top:0;right:0;height:104px;background:#F2E3D3;z-index:0}
