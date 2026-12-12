@@ -28,7 +28,7 @@ def head(p,y,t,main=False,cold=False):
     else:rect(p,(x,y,edge,y+h),N)
     txt(p,(x+14,y+2,edge-10,y+h-1),t,12 if main else 8,'right',BOLD,'ffffff'); return y+h+8
 
-def para(p,y,t,size=8,gap=7):
+def para(p,y,t,size=8,gap=7.5):
     used=txt(p,(46,y,551,y+66),re.sub(r'<br\s*/?>',' ',html.unescape(t)).strip(),size);return y+used+gap
 
 def paras(p,y,texts,size=8,gap=7):
