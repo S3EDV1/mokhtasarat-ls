@@ -543,7 +543,7 @@
 - لم تتغير دالة `ar(pn)` ولا قيمة `pn` التي يمررها مولّد الصفحات.
 
 ### LS214
-الملفات: `src/ls214/styles.css`، `src/ls214/theme.css`، `src/ls214/shell.py`.
+الملفات: `src/ls214/styles.css`، `src/ls214/theme.css`، `src/ls214/shell.py`، `src/ls214/build.py`.
 - الشارة: موضع `left:26px; top:22px` أصبح `left:30px; top:14px`، والحشو `9px 20px 10px` أصبح `6px 16px 7px`، والخلفية `#0F2E6B`. خط الشارة والفرعي Kufi بمقاسي 15.3px و8.5px.
 - أضيف اسم المادة أعلى اليمين عند `top:26px; right:30px`.
 - الفوتر: من `left:0; right:15px; height:62px` إلى عرض كامل وارتفاع `52px)، بخلفية `#DDE8FC` وحد علوي `1px #B9CBEC`، وحشو `26px/30px` بدل `40px/56px`.
