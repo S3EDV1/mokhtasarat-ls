@@ -5,7 +5,7 @@ AR = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
 CSS = """
 *{margin:0;padding:0;box-sizing:border-box}
 @page{size:A4;margin:0}
-.toc-c{width:794px;height:1122px;overflow:hidden;position:relative;background:#fff;color:#1B3A6B;direction:rtl;font-family:'Noto Kufi Arabic',sans-serif}
+.toc-c{width:794px;height:1122px;page-break-after:always;break-after:page;overflow:hidden;position:relative;background:#fff;color:#1B3A6B;direction:rtl;font-family:'Noto Kufi Arabic',sans-serif}
 .toc-c .scaler{width:1240px;height:1754px;transform:scale(.6403);transform-origin:top right;position:absolute;top:0;right:0}
 .toc-c .page{width:1240px;height:1754px;padding:52px 58px 96px;position:relative;overflow:hidden}
 .toc-c .head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
