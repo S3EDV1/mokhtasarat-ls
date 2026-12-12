@@ -4,7 +4,7 @@ import pymupdf as f
 ROOT=Path(__file__).resolve().parent
 S=json.loads((ROOT/'spec/all.json').read_text(encoding='utf-8')); O=f.open(); R=f.Rect
 A=f.Archive(os.environ.get('NOTO_FONT_DIR','/usr/share/fonts/truetype/noto')); ARB='NotoSansArabic-Regular.ttf'; BOLD='NotoSansArabic-Bold.ttf'; BLACK='NotoSansArabic-Black.ttf'; KUF='NotoKufiArabic-Black.ttf';
-P=(.980392,.980392,.960784); N=(.060,.180,.420); Sand=(.95,.89,.83); foot=(.8667,.9098,.9882); blue=(.78,.83,.96); tan=(.947,.93,.89); ink='152842'; TABLE_HEAD=(.060,.180,.420); TABLE_BODY=(.961,.945,.918); TABLE_BORDER=(.863,.827,.753); CELL_PAD=5; GAP_MAIN_BEFORE=2; GAP_BODY=8; num=str.maketrans('٠١٢٣٤٥٦٧٨٩','0123456789')
+P=(1.0,1.0,1.0); N=(.060,.180,.420); Sand=(.95,.89,.83); foot=(.8667,.9098,.9882); blue=(.78,.83,.96); tan=(.947,.93,.89); ink='152842'; TABLE_HEAD=(.060,.180,.420); TABLE_BODY=(.961,.945,.918); TABLE_BORDER=(.863,.827,.753); CELL_PAD=5; GAP_MAIN_BEFORE=2; GAP_BODY=8; num=str.maketrans('٠١٢٣٤٥٦٧٨٩','0123456789')
 def rect(p,box,fill,stroke=None,width=.5):p.draw_rect(R(box),fill=fill,color=stroke,width=width)
 def txt(p,box,t,size=8,align='right',font=ARB,c=ink,rtl=True,markup=False):
     if rtl: align={'left':'right','right':'left'}.get(align,align)
@@ -17,7 +17,7 @@ def txt(p,box,t,size=8,align='right',font=ARB,c=ink,rtl=True,markup=False):
 
 def frame(label,n,cold=False):
     n += 1  # page 2 is reserved for the shared TOC-C page
-    p=O.new_page(width=595,height=842); rect(p,p.rect,P); rect(p,(0,0,595,52),(0.949,0.890,0.827)); rect(p,(0,816,595,842),(0.867,0.910,0.988))
+    p=O.new_page(width=595,height=842); rect(p,p.rect,P); rect(p,(589,52,595,816),(.235,.545,.839)); rect(p,(585,64,589,210),(.235,.545,.839)); rect(p,(0,0,595,52),(0.949,0.890,0.827)); rect(p,(0,816,595,842),(0.867,0.910,0.988))
     rect(p,(20,9,100,45),(0.059,0.180,0.420));txt(p,(20,12,100,29),'الملخص',9,'center',KUF,'ffffff');txt(p,(20,29,100,42),label,6.5,'center',KUF,'ffffff');txt(p,(330,13,575,34),'LS211 · قواعد البيانات (1)',8,'right',KUF,'0F2E6B')
     txt(p,(20,819,45,839),str(n).translate(str.maketrans('0123456789','٠١٢٣٤٥٦٧٨٩')),9,'center',KUF,'0F2E6B');txt(p,(52,819,245,839),label,7,'left',KUF,'0F2E6B')
     txt(p,(330,819,575,839),'LS211 · قواعد البيانات (1)',7.5,'right',KUF,'0F2E6B')
@@ -37,8 +37,26 @@ def paras(p,y,texts,size=8,gap=GAP_BODY):
     for t in texts:y=para(p,y,t,size,gap)
     return y
 
+def _callout(p,y,title,t,size,fill,accent):
+    rect(p,(48,y,552,y+51),fill,accent,1.0)
+    rect(p,(48,y,51,y+51),accent)
+    txt(p,(57,y+2,545,y+18),title,7,'right',KUF,'0F2E6B')
+    txt(p,(57,y+18,545,y+50),t,size)
+    return y+60
+
+def definition(p,y,t,size=7):
+    return _callout(p,y,'تعريف',t,size,(.925,.953,.988),(.235,.545,.839))
+
+def example(p,y,t,size=7):
+    return _callout(p,y,'مثال',t,size,(.957,.965,.980),(.235,.545,.839))
+
 def note(p,y,t,size=7):
-    rect(p,(48,y,552,y+51),tan); txt(p,(55,y+2,545,y+18),'زي ما هي في السلايد',7,'right',BOLD); txt(p,(55,y+18,545,y+50),t,size); return y+60
+    return _callout(p,y,'ملاحظة',t,size,tan,(.235,.545,.839))
+
+def formula(p,y,t,size=9):
+    rect(p,(48,y,552,y+34),(.949,.965,.988),(.235,.545,.839),.8)
+    txt(p,(58,y+4,542,y+30),t,size,'center',ARB,'0F2E6B',rtl=False)
+    return y+42
 
 def table(p,y,headings,rows,widths,heights=None,size=8):
     assert sum(widths)==504; height=[19]+([22]*len(rows) if heights is None else heights)
