@@ -136,44 +136,45 @@ code.ic { font-family:'Liberation Mono',monospace; font-size:7pt; background:#F3
           padding:0 2pt; direction:ltr; unicode-bidi:isolate; }
 
 .cover { background:#FFFFFF; }
+/* ---- الغلاف: مواصفات الغلاف الموحّد (cover_spec.md) ---- */
 .cv-grey { position:absolute; top:0; left:135pt; width:460pt; height:842pt; background:#E6E7EB; }
 .cv-panel { position:absolute; top:0; left:135pt; width:460pt; height:842pt; background:#1D4ED7;
-            clip-path:polygon(0 0, 100% 0, 100% 60.93%, 0 71.50%); }
+            clip-path:polygon(0 0, 100% 0, 100% 61.08%, 0 71.65%); }
 .cv-f1 { position:absolute; left:14.1pt; top:14.4pt; width:431.5pt; height:700pt;
-         border:0.6pt solid rgba(255,255,255,.20); border-bottom:none; }
+         border:0.6pt solid rgba(255,255,255,.22); border-bottom:none; }
 .cv-f2 { position:absolute; left:20.6pt; top:20.6pt; width:418.8pt; height:700pt;
-         border:0.6pt solid rgba(255,255,255,.20); border-bottom:none; }
-.cv-logo { position:absolute; top:19.7pt; left:13.8pt; width:111.7pt; }
-.cv-inst { position:absolute; top:58.0pt; right:35.9pt; color:#fff; font-family:'Noto Sans Arabic';
+         border:0.6pt solid rgba(255,255,255,.22); border-bottom:none; }
+.cv-logo { position:absolute; top:30.7pt; left:20.9pt; width:93pt; }
+.cv-inst { position:absolute; top:57.5pt; right:35.6pt; color:#FFFFFF; font-family:'Noto Sans Arabic';
            font-weight:700; font-size:15.9pt; line-height:1; white-space:nowrap; }
-.cv-year { position:absolute; top:87.0pt; right:36.6pt; color:rgba(255,255,255,.88);
+.cv-year { position:absolute; top:86pt; right:35.4pt; color:rgba(255,255,255,.9);
            font-family:'Noto Sans Arabic'; font-weight:400; font-size:11.1pt; line-height:1; white-space:nowrap; }
 .cv-rule1 { position:absolute; top:117.2pt; left:149.1pt; width:431.5pt; height:0.7pt;
             background:rgba(255,255,255,.42); }
-.cv-pre { position:absolute; top:327.9pt; right:36.6pt; color:rgba(255,255,255,.92);
-          font-family:'Noto Sans Arabic'; font-weight:700; font-size:12.06pt; line-height:1; white-space:nowrap; }
-.cv-code { position:absolute; top:358.9pt; right:38.6pt; color:#fff; font-family:'Liberation Serif';
-           font-weight:700; font-size:17.0pt; line-height:1; letter-spacing:0; white-space:nowrap; }
-.cv-title { position:absolute; top:387.2pt; right:37.7pt; color:#fff; font-family:'Noto Sans Arabic';
-            font-weight:900; font-size:53.6pt; line-height:1.42; text-align:right; }
-.cv-trule { position:absolute; top:486pt; right:35.3pt; width:84.4pt; height:0.8pt;
-            background:rgba(255,255,255,.8); }
-.cv-inc { position:absolute; top:670.8pt; right:35.5pt; color:#12245C; font-family:'Noto Sans Arabic';
-          font-weight:700; font-size:12.85pt; line-height:1; white-space:nowrap; }
-.cv-inc2 { position:absolute; top:700.9pt; right:35.5pt; color:#2A3346; font-family:'Noto Sans Arabic';
+.cv-pre { position:absolute; top:266.9pt; right:34.6pt; color:rgba(255,255,255,.92);
+          font-family:'Noto Sans Arabic'; font-weight:700; font-size:12pt; line-height:1; white-space:nowrap; }
+.cvcode { position:absolute; top:297.8pt; right:36.8pt; color:#FFFFFF; font-family:'Liberation Serif';
+          font-weight:700; font-size:17.5pt; line-height:1; letter-spacing:0; white-space:nowrap;
+          background:transparent; border:0; padding:0; }
+.cv-title { position:absolute; top:338pt; left:135pt; width:460pt; color:#FFFFFF;
+            font-family:'Noto Kufi Arabic',sans-serif; font-weight:900; font-size:50.9pt;
+            line-height:1.1; text-align:center; }
+.cv-inc { position:absolute; top:670.7pt; right:34.3pt; color:#1A2430; font-family:'Noto Sans Arabic';
+          font-weight:700; font-size:12.9pt; line-height:1; white-space:nowrap; }
+.cv-inc2 { position:absolute; top:700.3pt; right:34.3pt; color:#1A2430; font-family:'Noto Sans Arabic';
            font-weight:400; font-size:11.9pt; line-height:1; white-space:nowrap; }
-.cv-rule2 { position:absolute; top:752.7pt; left:149.1pt; width:431.5pt; height:0.7pt; background:#CFD2DA; }
-.cv-sec { position:absolute; top:770.3pt; right:35.5pt; color:#3B4252; font-family:'Noto Sans Arabic';
-          font-weight:400; font-size:10.57pt; line-height:1; white-space:nowrap; }
-.cv-name { position:absolute; top:795.5pt; right:36.2pt; color:#12245C; font-family:'Noto Sans Arabic';
-           font-weight:700; font-size:14.06pt; line-height:1; white-space:nowrap; }
-.cv-footcode { position:absolute; top:746.2pt; left:21.7pt; color:#1D4ED7;
-               font-family:'Liberation Serif'; font-weight:700; font-size:32.8pt; line-height:1;
-               letter-spacing:0; white-space:nowrap; }
-.cv-footrule { position:absolute; top:793.2pt; left:37.7pt; width:59.7pt; height:1.7pt;
-               background:rgba(29,78,215,.45); }
-.cv-sub { position:absolute; top:797.2pt; left:21.6pt; color:#1F44A8; font-family:'Noto Sans Arabic';
-          font-weight:700; font-size:8.85pt; line-height:1; white-space:nowrap; }
+.cv-rule2 { position:absolute; top:724pt; left:170.7pt; width:388.3pt; height:0.65pt; background:#D0D1D5; }
+.cv-sec { position:absolute; top:736pt; right:34.3pt; color:#393E46; font-family:'Noto Sans Arabic';
+          font-weight:400; font-size:10.6pt; line-height:1; white-space:nowrap; }
+.cv-name { position:absolute; top:758pt; right:34.2pt; color:#1A2430; font-family:'Noto Sans Arabic';
+           font-weight:700; font-size:14pt; line-height:1; white-space:nowrap; }
+.cv-footcode { position:absolute; top:780pt; left:25pt; text-align:left; color:#1D4ED7;
+               font-family:'Liberation Serif'; font-weight:700; font-size:34pt; line-height:1;
+               letter-spacing:0; white-space:nowrap; background:transparent; border:0; padding:0; }
+.cv-footsub { position:absolute; top:822pt; left:25pt; text-align:left; color:#0C1425;
+              font-family:'Noto Sans Arabic'; font-weight:600; font-size:9.5pt; line-height:1.25; white-space:nowrap; }
+.cv-footrule { position:absolute; top:813.5pt; left:40.85pt; width:61.5pt; height:2.8pt;
+               background:rgba(29,78,215,.47); }
 /* Unified Arabic typography: Sans body, Kufi headings. */
 body, .out .lbl { font-family:'Noto Sans Arabic',sans-serif !important; }
 .bar, .sub, .cv-title { font-family:'Noto Kufi Arabic',sans-serif !important; }
@@ -297,9 +298,8 @@ def cover_html():
 <div class="cv-year">الفرقة الثانية، الفصل الدراسي الأول <span dir="ltr" style="unicode-bidi:isolate">(2026 / 2027)</span></div>
 <div class="cv-rule1"></div>
 <div class="cv-pre">المراجعة النهائية الشاملة في:</div>
-<div class="cv-code">{CODE}</div>
+<div class="cvcode">{CODE}</div>
 <div class="cv-title">القانون التجاري</div>
-<div class="cv-trule"></div>
 <div class="cv-inc">تشمل هذه المذكرة:</div>
 <div class="cv-inc2">شرح مبسط للمنهج بالكامل • أمثلة وتطبيقات عملية</div>
 <div class="cv-rule2"></div>
@@ -307,7 +307,7 @@ def cover_html():
 <div class="cv-name">إعداد وتنسيق: الطالب / ياسين عماد محمد رأفت</div>
 <div class="cv-footcode">{CODE}</div>
 <div class="cv-footrule"></div>
-<div class="cv-sub">القانون التجاري</div>
+<div class="cv-footsub">القانون التجاري</div>
 """
 
 def doc(body):
